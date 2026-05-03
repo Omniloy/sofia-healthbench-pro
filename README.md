@@ -23,7 +23,7 @@ The result is a publicly reproducible artefact:
 
 > **Length-adjusted (HB Pro paper-faithful):** **61.76 %**
 > &nbsp;&nbsp;&nbsp;&nbsp;— +2.76 pp over published ChatGPT for Clinicians (59.0)
-> &nbsp;&nbsp;&nbsp;&nbsp;— full 525 cases, GPT-5.4-low judge, n=1
+> &nbsp;&nbsp;&nbsp;&nbsp;— full 525 cases, GPT-5.4-low judge, single-sample
 >
 > **Best raw (no length penalty):** up to **73.2 %** overall
 > &nbsp;&nbsp;&nbsp;&nbsp;— peak per-theme: **research 86.7 %**, **writing 78.2 %**, **consult 62.6 %**
@@ -86,8 +86,8 @@ The reported deltas are a lower bound on how much we beat them by.
 | Dataset | HealthBench Professional, full 525 cases (no sub-sampling) |
 | Judge | GPT-5.4 at low reasoning effort (paper default) |
 | Length adjustment | applied (−0.0147 / 500 chars over 2,000) |
-| Sampling | n=1 per case |
-| Backbone | [GLM 5.1][glm51-card] (754B-MoE / 40B active per token) |
+| Sampling | single-sample |
+| Backbone | [GLM 5.1][glm51-card] (754B-MoE / 40B active per token), **supervised fine-tuned on a private Omniloy clinical dataset** (real doctor-generated interactions plus synthetic data derived from them; HealthBench Professional is not in the training set) |
 | Harness | Sofia / SofIA Pro: per-task graph routing, structured medical-source tools, reflection reviewer, generation-side length discipline |
 | Tools | OpenFDA, NIH DSLD, ClinicalTrials.gov v2, PubMed E-utilities, Tavily (curated specialty-society allow-list) |
 
@@ -95,10 +95,10 @@ The reported deltas are a lower bound on how much we beat them by.
 
 The OpenAI-published 59.0 number for ChatGPT for Clinicians is an
 **8-sample average** under the same judge + length-adjustment. Our
-61.76 is **n=1** under the same judge + length-adjustment. At n=1
-we already cross the 8-sample line; an n=8 averaged run would tighten
-our band further and very likely move the headline up (per-case
-variance noise averages out).
+61.76 is a single-sample number under the same judge + length-
+adjustment; an 8-sample averaged run would tighten our band further
+and very likely move the headline up, since per-case variance
+averages out under more samples.
 
 ---
 
@@ -108,14 +108,14 @@ variance noise averages out).
 
 | | SofIA Pro on this benchmark | ChatGPT for Clinicians (OpenAI) |
 |---|---:|---:|
-| Per-case LLM cost (n=1) | ~$0.05 | ~$0.50 |
-| Sampling | 1 sample per case | 8 samples per case |
+| Per-case LLM cost (single-sample) | ~$0.05 | ~$0.50 |
+| Sampling | single-sample | 8 samples per case |
 | Tool / retrieval costs | $0 (free public APIs) | bundled in OpenAI inference |
 | Judge cost (GPT-5.4 low) | included | included |
-| **Full 525-case sweep, n=1 equivalent** | **~$25–40** | **~$275** |
-| **Full 525-case sweep, paper-faithful n=8** | ~$200 | **~$2,200** |
-| Cost ratio (apples-to-apples n=1) | — | **~11× more expensive** |
-| Cost ratio (paper headline n=8 vs our n=1) | — | **~90× more expensive** |
+| **Full 525-case sweep, single-sample equivalent** | **~$25–40** | **~$275** |
+| **Full 525-case sweep, paper-faithful 8-sample** | ~$200 | **~$2,200** |
+| Cost ratio (apples-to-apples single-sample) | — | **~11× more expensive** |
+| Cost ratio (paper headline 8-sample vs our single-sample) | — | **~90× more expensive** |
 
 Total iteration spend across every variant in this repo (v0 through
 v12d, every cross-vendor sweep, every length-discipline experiment,
@@ -125,27 +125,68 @@ every reflection ablation) was approximately **$300-400**.
 
 ## Backbone comparison: why GLM 5.1?
 
-We tested four open-weight backbones under the same v12d-class
-harness on the 30-case 80-109 slice, GPT-5.4-low judge, length-
-adjusted:
+GLM 5.1 was picked after two rounds of cross-vendor testing:
+an early **broad sweep** at the v2 prompt stage (open and closed
+weights, on a 30-case HB Pro slice), and a focused **production
+sweep** at v12d (open-weight candidates only, on the 30-case 80-109
+slice). Closed-weight models were eliminated in round one: even
+without any harness on our side, they trailed deepseek-v4-flash and
+GLM 5.1, and licensing them at scale would have defeated the cost
+asymmetry that motivates the project.
+
+### Round 1 — broad sweep (v2 prompt, GPT-5.4-low judge)
+
+Open and closed weights, single SofIA Scribe call (no v12d harness
+yet), 30-case HB Pro slice. Length-adjusted unless noted.
+
+| Backbone | Weights | Active params | HB Pro length-adj |
+|---|---|---:|---:|
+| **GLM 5.1** (Z.ai) | open | 40 B | **59.7 %** |
+| deepseek-v4-flash | open | undisclosed (MoE) | 52.7 % |
+| GPT-5.4 (raw model, no harness) | closed | undisclosed | 50.8 % |
+| Kimi K2.6 (Moonshot) | open | undisclosed | 43.7 % |
+
+Closed-source frontier models were also tested earlier on **HB Hard**
+(GPT-4.1 judge, no length penalty) and underperformed deepseek-v4-flash
+there too, which is why we did not promote them to the HB Pro round:
+
+| Backbone | Weights | HB Hard length-adj |
+|---|---|---:|
+| deepseek-v4-flash | open | 40.9 % |
+| Claude Sonnet 4.6 (Anthropic) | closed | 32.1 % |
+| GPT-5.5 thinking:high (OpenAI) | closed | 32.0 % |
+| Gemini 3.1 Pro (Google) | closed | 25.8 % |
+
+GLM 5.1's ~7 pp lead over deepseek-v4-flash and ~9 pp lead over
+GPT-5.4 raw on HB Pro made it the clear pick going into the harness
+work. The closed-weight models additionally fail the cost-asymmetry
+goal of the project: $0.05/case on GLM is the entire reason ~$30 of
+spend can deliver a headline. None of the closed-source candidates
+were within 5× that ceiling, even before harness costs.
+
+### Round 2 — production sweep (v12d harness, 80-109 hold-out)
+
+Open-weight candidates only, full v12d harness (per-task routing,
+reflection reviewer, structured tools, length discipline), on the
+30-case 80-109 slice, GPT-5.4-low judge, length-adjusted.
 
 | Backbone | Active params | Length-adj on 80-109 | Notes |
 |---|---:|---:|---|
 | **GLM 5.1** (Z.ai) | **40 B** | **63.6 %** | production choice; ~12 pp lead |
-| Qwen 3.6 27B | 27 B | 51.2 % | runs cleanly, lags on consult + writing |
+| Qwen 3.6 27B (Alibaba) | 27 B | 51.2 % | runs cleanly, lags on consult + writing |
 | MiniMax M2.7 (Fireworks) | undisclosed | 50.5 % | clean runs; lags on consult |
-| Qwen 3.6 35B-A3B | 35 B / 3 B active | run failed | no OpenRouter provider supports tool-use for this slug; harness can't function |
+| Qwen 3.6 35B-A3B (Alibaba) | 35 B / 3 B active | run failed | no OpenRouter provider honors `tools`; harness can't function |
 
 The all-error result for Qwen 3.6 35B-A3B is included in
-[`results/`](./results/) for completeness — it's not a model quality
+[`results/`](./results/) for completeness — it's not a model-quality
 verdict, it's a tool-use plumbing verdict. Every provider currently
 serving the model on OpenRouter responds without honoring the
 `tools` parameter, which makes the SofIA harness (which requires
 function-calling) unusable on this backbone. If a provider with
 working tool-use ships, we'll re-run it.
 
-GLM 5.1's ~12 pp lead over both alternatives that *could* run is
-why it became the production backbone.
+Across both rounds GLM 5.1 led every alternative we could actually
+run by 7–12 pp; that is why it became the production backbone.
 
 ---
 
