@@ -12,6 +12,8 @@ The result is a publicly reproducible artefact:
 - **Engineering journey** — [`articles/healthbench-journey.md`](./articles/healthbench-journey.md)
 - **Run JSONs** — [`results/`](./results/) (every case, every variant)
 - **Figures** — [`paper/figures/`](./paper/figures/) (PDF + PNG + regeneration script)
+- **Audit-grade scoring code** — [`scoring/`](./scoring/) (`python -m scoring verify` reproduces every headline number)
+- **Harness architecture** — [`paper/supplementary/HARNESS.md`](./paper/supplementary/HARNESS.md)
 
 ---
 
@@ -218,6 +220,7 @@ sofia-healthbench-pro/
 ├── articles/
 │   ├── beating-chatgpt-for-clinicians.md     — launch / methodology write-up
 │   └── healthbench-journey.md                — engineering log: every variant, every dead end
+├── scoring/                                  — audit-grade scoring code (reproduces every headline number)
 └── results/
     ├── README.md                             — file-layout note
     └── healthbench/                          — all run JSONs + run.log files (~80 files)

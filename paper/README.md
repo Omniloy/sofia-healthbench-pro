@@ -8,7 +8,7 @@ materials.
 | [`PAPER.pdf`](./PAPER.pdf) | **Rendered preprint** (recommended reading view). |
 | [`PAPER.md`](./PAPER.md) | Pandoc source for the paper. References figures under `figures/` as `.pdf`. |
 | `figures/` | All paper figures in both `.pdf` (LaTeX-quality vector) and `.png` (web-friendly raster), plus [`make_figures.py`](./figures/make_figures.py) which regenerates them from the run JSONs in [`../results/`](../results/). |
-| `supplementary/` | Supporting materials referenced in the paper: architecture summary, NIST AI RMF 1.0 bias-audit summary, full references, and source tables. |
+| `supplementary/` | Supporting materials referenced in the paper: architecture summary (`ARCHITECTURE.md`), harness architecture + open/closed surface (`HARNESS.md`), NIST AI RMF 1.0 bias-audit summary (`BIAS_AUDIT.md`), full references (`REFERENCES.md`), source tables (`TABLES.md`). |
 
 ## Citation
 
