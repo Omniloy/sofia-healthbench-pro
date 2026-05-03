@@ -17,6 +17,8 @@ The result is a publicly reproducible artefact:
 
 ## Headline
 
+![HealthBench Professional leaderboard. Sofia v12d at the production length-adjusted operating point (61.8) and the developmental peak-raw ceiling (73.2), against ChatGPT for Clinicians (59.0), frontier closed-weight models, the specialty-matched physician baseline, and vertical clinical-AI products.](./paper/figures/fig1_headline.png)
+
 > 🟢 **Length-adjusted (HB Pro paper-faithful):** **61.76 %**
 > &nbsp;&nbsp;&nbsp;&nbsp;— +2.76 pp over published ChatGPT for Clinicians (59.0)
 > &nbsp;&nbsp;&nbsp;&nbsp;— full 525 cases, GPT-5.4-low judge, n=1
@@ -37,6 +39,8 @@ ChatGPT for Clinicians is comfortably outside noise.
 ---
 
 ## Per-theme breakdown
+
+![Per-theme breakdown. ChatGPT for Clinicians (length-adjusted) vs Sofia v12d (length-adjusted production) vs Sofia v12d raw (length-disciplined) vs Sofia peak raw (developmental ceiling). Medical-research peak hits 86.7 %.](./paper/figures/fig3_pertheme.png)
 
 ### Our system: raw and length-adjusted, side by side
 
@@ -97,6 +101,8 @@ variance noise averages out).
 ---
 
 ## Cost asymmetry
+
+![Cost vs accuracy on HealthBench Professional (log-scale x-axis). Sofia at ~$30 (length-adjusted production) and ~$55 (peak raw) vs ChatGPT for Clinicians at ~$2,200. Vertical clinical-AI products and frontier base models also plotted.](./paper/figures/fig4_cost_accuracy.png)
 
 | | SofIA Pro on this benchmark | ChatGPT for Clinicians (OpenAI) |
 |---|---:|---:|
