@@ -5,11 +5,13 @@ This repository documents Omniloy's run of **SofIA Pro** (codename
 all 525 cases, the same GPT-5.4-low judge OpenAI uses, the same
 length-adjustment penalty, no shortcuts.
 
-The result is a publicly reproducible artefact: every run JSON is
-under [`results/`](./results/), the engineering log is in
-[`articles/healthbench-journey.md`](./articles/healthbench-journey.md),
-and the launch write-up is in
-[`articles/beating-chatgpt-for-clinicians.md`](./articles/beating-chatgpt-for-clinicians.md).
+The result is a publicly reproducible artefact:
+
+- 📄 **Preprint paper (v1.6)** — [`paper/PAPER.pdf`](./paper/PAPER.pdf) ([Pandoc source](./paper/PAPER.md))
+- 📰 **Launch write-up** — [`articles/beating-chatgpt-for-clinicians.md`](./articles/beating-chatgpt-for-clinicians.md)
+- 🛠 **Engineering journey** — [`articles/healthbench-journey.md`](./articles/healthbench-journey.md)
+- 📦 **Run JSONs** — [`results/`](./results/) (every case, every variant)
+- 📊 **Figures** — [`paper/figures/`](./paper/figures/) (PDF + PNG + regeneration script)
 
 ---
 
@@ -201,6 +203,12 @@ journey article for full disclosure.
 sofia-healthbench-pro/
 ├── README.md                                 — this file
 ├── LICENSE                                   — CC-BY-4.0
+├── paper/
+│   ├── README.md                             — paper navigation note
+│   ├── PAPER.pdf                             — rendered preprint (v1.6)
+│   ├── PAPER.md                              — Pandoc source
+│   ├── figures/                              — fig1..fig5 + figS1 (.pdf + .png) + make_figures.py
+│   └── supplementary/                        — architecture, bias audit, references, tables
 ├── articles/
 │   ├── beating-chatgpt-for-clinicians.md     — launch / methodology write-up
 │   └── healthbench-journey.md                — engineering log: every variant, every dead end
