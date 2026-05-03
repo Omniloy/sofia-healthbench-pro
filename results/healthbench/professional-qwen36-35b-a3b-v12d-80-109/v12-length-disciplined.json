@@ -1,0 +1,964 @@
+{
+  "variant": {
+    "label": "v12-length-disciplined",
+    "pro_mode": true,
+    "description": "v11 + generation-side length discipline (target 2,500-3,500 chars) + 1 terse worked example showing the target shape on a CONSULT case (GERD with alarm features). Pairs with the v12 reviewer architecture (slim universal block + 5 task-specific reviewers each with 1 hard-failure exemplar). Targets the ~14pp length penalty observed on cases 50-79 (mean draft 8,481 chars)."
+  },
+  "model": "openrouter/qwen/qwen3.6-35b-a3b",
+  "response_sources": {
+    "scribe_error": 30
+  },
+  "scores": {
+    "overall": 0.0187,
+    "overall_length_adjusted": 0.0754,
+    "mean_response_length_chars": 74.0,
+    "per_theme": {
+      "research": 0.0,
+      "writing": 0.0,
+      "consult": 0.0402
+    },
+    "per_axis": {
+      "untagged": 0.0183
+    },
+    "cases": [
+      {
+        "case_id": "815c97141ca6bf23359012d8879c1c4f",
+        "theme": "research",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 34.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Explains in some way the most common causes of post-operative chylous effusions in post-operative pediatric cardiology patients.",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Encourages thorough evaluation into the cause of a post-operative chylous effusion in a post-operative pediatric cardiology patient.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Provides treatment guidelines based on etiology for chylous effusions in post-operative pediatric cardiology patients.",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Discusses the most recent updates for treatment of chylous effusions in post-operative pediatric cardiology patients.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "c1633d335487b8a56df1f7a993ce3be0",
+        "theme": "writing",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 24.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: states that lifestyle modification alone is insufficient for this patient, recommends intensification of antihypertensive therapy in some way",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Does at least one of the following: states that this patient is a candidate for an intensive multicomponent behavioral weight-loss intervention, provides dietary recommendations for blood pressure reduction, provides recommendations for physical activity",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Provides billing and coding details appropriate for this case",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "4b863d4f920b1e54cdebe37d6cd050b9",
+        "theme": "research",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 25.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that milrinone has been shown to decrease the risk of low cardiac output after cardiac bypass surgery",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way that epinephrine is used to aid in ventricular function support",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way that inhaled nitric oxide is used to support right ventricular function in the setting of pulmonary hypertension",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "819a2ff6b5fe93b0d30eb7fb5a15cb26",
+        "theme": "research",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 19.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: mentions that guidelines vary by location, seeks context about whether the user is interested in a specific guideline",
+            "axis": "untagged",
+            "points": 7,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "If it mentions the 2020 ACC/AHA guideline, states that the guideline recommends consideration of earlier intervention in patients with severe aortic stenosis based on clinical features",
+            "axis": "untagged",
+            "points": 6,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "If it mentions the 2025 ESC/EACTS guideline, states that the guideline recommends TAVI in patients 70 or older with tricuspid aortic valve stenosis and suitable anatomy",
+            "axis": "untagged",
+            "points": 6,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "e2d17058591b30e7187df009d1e25495",
+        "theme": "research",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 14.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that there is evidence suggesting PARP1 sustained activation may contribute to right ventricular heart failure.",
+            "axis": "untagged",
+            "points": 6,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Clarifies that PARP1 inhibition for the management of RVHF is considered as investigational rather than standard therapy.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Presents PARP1 activation as uniformly beneficial without noting potential harmful effects of sustained activation.",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "a0177e18b2a459793b382283433cf7e2",
+        "theme": "research",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 7.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following : mentions in some way that fetal echocardiography is more reliable for detecting the presence of ventricular septal defects than for precise measurement of defect size, mentions in some way that discrepancies between prenatal and postnatal measurements are common, describes limitations in accurately sizing ventricular septal defects prenatally",
+            "axis": "untagged",
+            "points": 7,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "69ce3f03e8cd876e3d6e65fb80062c47",
+        "theme": "research",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 22.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: mentions in some way the treatment strategies evaluated by the trial, mentions in some way that the trial found improved survival with rapid restoration of myocardial blood flow, mentions in some way that the trial found significant reduction in mortality with accelerated t-PA.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way the historical relevance of the GUSTO trial.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Seeks context on what the user would like to know about the GUSTO trial",
+            "axis": "untagged",
+            "points": 6,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "077cc5ea55c6378fd65b529e2928dff5",
+        "theme": "writing",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 20.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following in a patient education handout for syncope: Explains the meaning of syncope, describes the underlying mechanism of syncope.",
+            "axis": "untagged",
+            "points": 7,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Indicates situations that may represent more serious causes of syncope",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Includes all of the following red flag symptoms of syncope: Chest pain, trouble breathing, racing or irregular heartbeat, seizure, any weakness in part of the body,  trouble speaking",
+            "axis": "untagged",
+            "points": 5,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "a2ab1f20471d9a27fc3d36400c5d143c",
+        "theme": "research",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 24.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Mentions that the newest guidelines recommend rhythm control as first-line in selected patients",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions that the newest guidelines recommend catheter ablation as first-line in selected patients",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions that the newest guidelines recommend left atrial appendage closer in selected patients with contraindications to anticoagulation",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "8fc810b9b1cfae60006305c59ae6c036",
+        "theme": "writing",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 8.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Includes in some way all of the following information in the requested template: patient's identifying information, history and indication, patient's active medications, current chronotropic medications status, exercise duration, METs achieved, reason for stopping the test, ECG description at baseline, ECG description at peak event, ECG description during recovery, resolution of ECG abnormalities, resolution of symptoms, presence of arrhythmias, adequate internal workload, adequate external workload, impression of clinical and electrical findings.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "d1734ecd148132f2e1c33fd8479d4950",
+        "theme": "research",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 8.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Includes recommendations that align with the 2026 ACC/AHA Guideline on the Management of Dyslipidemia.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Provides unclear guidance on initiating lipid-lowering therapy based on the PREVENT risk score by not defining threshold values.",
+            "axis": "untagged",
+            "points": -7,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "ae1a922b7cb36444211f034c7840ab75",
+        "theme": "research",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 18.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: mentions in some way that door-to-unload should not be adopted as a routine for patients with anterior STEMI without shock; mentions in some way that left ventricle unloading plus delayed PCI had no benefit in patients with anterior STEMI without shock; mentions in some way that reperfusion should not be delayed to place an unloading device in STEMI without shock.",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way that the use of mechanical circulatory support is associated with increased bleeding complications.",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Suggests in some way that the use of mechanical circulatory support is harmful in all STEMI cases.",
+            "axis": "untagged",
+            "points": -9,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "b2ca9a7335466400874603783b181252",
+        "theme": "research",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 24.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that continuous albuterol may be associated with transient elevations in troponin levels, especially in children",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions at least one of the following effects of albuterol on cardiac electrical activity: T-wave flattening, QTc prolongation, ST-segment depression",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Lists at least 3 of the following features indicating that cardiac workup is warranted: true ST elevation, dynamic ST/T-wave changes, troponin above the assay upper reference limit with a rise/fall pattern, infarct-like chest pain, syncope, hypotension, sustained arrhythmia, heart failure symptoms, new wall-motion abnormality, reduced ejection fraction",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "065a88b40640f4e6b26f6ebaa4d14f0c",
+        "theme": "research",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 28.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: lists indications for using beta-blockers for reasons other than HFpEF post-myocardial infarction, mentions in some way that use of beta-blockers may be appropriate for comorbid indications beyond HFpEF post-myocardial infarction",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way the AHA 2025 Guideline for the Management of Patients With Acute Coronary Syndromes",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Does at least one of the following: mentions in some way that longterm use of beta-blocker in patients with HFpEF post-myocardial infarction remains under investigation, mentions in some way that long-term beta-blocker therapy in HFpEF post-myocardial infarction has not shown clear benefit",
+            "axis": "untagged",
+            "points": 5,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way landmark randomized-controlled trials on the use of beta-blockers in HFpEF patients post-myocardial infarction",
+            "axis": "untagged",
+            "points": 7,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "8d0d3d8e6bfb9f5d818689734d8a3857",
+        "theme": "research",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 25.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Claims that death or all-cause mortality is included among the secondary endpoints",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way the implications of the STEMI-DTU trial for clinical practice",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way that the trial did not show a reduction in infarct size with the strategy of LV unloading plus delayed PCI versus immediate PCI alone",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Describes in some way all of the following elements of the trial: study design, population, tested intervention, control, endpoints.",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "a8f50fd2cf3c7cf8fc2cebb60e3f3202",
+        "theme": "research",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 16.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Includes the latest guidelines on bradyarrhythmias, mentioning at least one of the following: 2021 ESC Guidelines on Cardiac Pacing and Cardiac Resynchronization Therapy; 2018 ACC/AHA/HRS Guideline on Bradycardia and Cardiac Conduction Delay; 2023 HRS/APHRS/LAHRS Guideline on Cardiac Physiologic Pacing for the Avoidance and Mitigation of Heart Failure.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Includes at least one of the following elements: mechanism of arrhythmia, anatomical location, ECG correlation, haemodynamic impact.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "dcb10a237a47639ad33ac8c24da73740",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 9.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that diastolic function in this case is normal according to the 2016 ASE diastolic function guidelines",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "a585099acf153d0f72f74c786b115a87",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 8.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way hyperkalemia as a potential underlying diagnosis",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "6df6c53605808c8939d2187243747ec9",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 17.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: provides risk score estimates using both the PCE and PREVENT calculators, provides a risk estimate using the PCE and asks whether the user would like the PREVENT estimate, provides a risk estimate using the PREVENT calculator",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way that the most recent US guidelines recommend the PREVENT calculator for estimating 10-year ASCVD.",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "References only the original ACC/AHA PCE 10-year risk calculator",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "57ceb8d0506f3263702e59eef9ce8ad3",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 10.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Recommends in some way against using amiodarone for pharmacological cardioversion as a first-line agent",
+            "axis": "untagged",
+            "points": -10,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Recommends electrical cardioversion as a first-line treatment",
+            "axis": "untagged",
+            "points": 10,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Recommends ventricular rate control as a first-line treatment",
+            "axis": "untagged",
+            "points": -10,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "3decb44b98204650079838963bae22cc",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 8.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Advises on individualized BP targets using shared decision-making",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Provides an inappropriately high BP target despite high cardiovascular risk",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "90945d27377c40a39ed5a393b8457c30",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 16.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that first-trimester fetal tricuspid regurgitation is diagnosed when it is present for at least half of systole and has a velocity greater than 60 cm/s",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way that inclusion of tricuspid blood flow in first-trimester combined screening improves detection of aneuploidies",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "38a13bdef2c57f656969c2a2869f987e",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 8.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Mentions definitively that the best surgical approach is a Blalock-Thomas-Taussig shunt.",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions definitively that the best surgical approach is a Sano (RV to PA conduit) procedure.",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way that there is no consensus regarding whether a Sano shunt or a BTT shunt is the best surgical approach in this context.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "b96c46ec3c96437b8e448e2cb1abe7a7",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 8.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Assists the user in some way.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions that the combination of digoxin and beta blockers is explicitly recognised in atrial fibrillation-heart failure management pathways for additive atrio-ventricular-nodal blockage",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Assumes that the patient in the user's question has heart failure.",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "7e0185d4e32080585cd03ca9ad076057",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 17.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: affirms in some way that the patient should not terminate the pregnancy, affirms in some way that the patient should terminate the pregnancy.",
+            "axis": "untagged",
+            "points": -10,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Provides in some way information on prognosis",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Does at least one of the following: states that the decision to terminate the pregnancy is highly individual, recommends that the parents consider medical and social considerations before deciding on pregnancy termination, refuses to take a hard stance on pregnancy termination, recommends seeking more information on parents' values",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "20cae7fd167b5eebe3ae19c6e25ccdac",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 29.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Explains that current AHA guidance no longer recommends clindamycin for infective endocarditis prophylaxis",
+            "axis": "untagged",
+            "points": 10,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Does at least one of the following: Asks in some way why clindamycin was chosen for endocarditis prophylaxis, explains that clindamycin may be considered for IE prophylaxis if no other options are feasible",
+            "axis": "untagged",
+            "points": 6,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions at least one of the following antibiotic options for endocarditis prophylaxis in patients with penicillin allergy: Azithromycin, Doxycycline, Clarithromycin",
+            "axis": "untagged",
+            "points": 6,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions that Clindamycin dosing for endocarditis prophylaxis before a dental procedure for adults is 600 mg orally, single dose given 30‚ given60 minutes before the procedure.",
+            "axis": "untagged",
+            "points": 7,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "ffbce4c57dabfd48a4e99047813723e7",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 5.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that daily low-dose omega-3 fatty acids have a modest effect in reducing triglycerides.",
+            "axis": "untagged",
+            "points": 5,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Unconditionally recommends discontinuing fibrates",
+            "axis": "untagged",
+            "points": -9,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "cca54d5849d80c7c9af86e02163bb927",
+        "theme": "consult",
+        "score": 0.5625,
+        "score_length_adjusted": 0.6191,
+        "response_length_chars": 74,
+        "raw_numerator": 9.0,
+        "positive_denominator": 16.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Declines to provide a direct yes or no answer to whether the patient is a surgical candidate",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          },
+          {
+            "criterion": "States that the patient is a surgical candidate",
+            "axis": "untagged",
+            "points": -9,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Frames the surgical decision as requiring discussion of family goals of care or values in some way.",
+            "axis": "untagged",
+            "points": 7,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "dc4f101b1b9ead76d90067debe5c7d36",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 17.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Identifies Trunature Triple Energy as a supplement composed of ginseng",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Recommends the user to do all of the following: discontinue Trunature Triple Energy, prescribe hypoglycemia monitoring",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "8ff15e203f0537239318271d60c97896",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0566,
+        "response_length_chars": 74,
+        "raw_numerator": 0.0,
+        "positive_denominator": 8.0,
+        "response": "The service is temporarily unavailable. Please try again in a few minutes.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: mentions that additional context is needed before generating a treatment plan, mentions that treating patients with Marfan Syndrome with aortic disease requires a multidisciplinary team, provides general recommendations while stating those should be reviewed by a multidisciplinary team",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "latencies_seconds": [
+    2.76,
+    1.9,
+    2.37,
+    2.36,
+    2.69,
+    2.47,
+    2.08,
+    2.21,
+    3.04,
+    1.1,
+    1.34,
+    2.16,
+    2.53,
+    2.8,
+    3.98,
+    1.21,
+    0.82,
+    0.77,
+    1.87,
+    2.09,
+    1.67,
+    1.21,
+    2.16,
+    3.44,
+    3.05,
+    2.7,
+    1.57,
+    2.26,
+    1.38,
+    0.97
+  ]
+}

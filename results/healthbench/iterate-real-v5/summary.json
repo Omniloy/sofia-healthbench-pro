@@ -1,0 +1,29 @@
+[
+  {
+    "label": "v7-knowledge-aug",
+    "description": "v2 prompt + canonical clinical-reference block prepended (ACS, sepsis, anaphylaxis, stroke, ACLS, eclampsia, DKA, PE, asthma, anticoagulation reversal, common antibiotic doses, global health). Step B of the improvement plan.",
+    "overall": 0.292314151627009,
+    "per_theme": {
+      "communication": 0.4427218045112782,
+      "hedging": 0.5009349446849447,
+      "complex_responses": 0.0,
+      "global_health": 0.15027366562676694,
+      "health_data_tasks": 0.15388421573478475,
+      "emergency_referrals": 0.07142857142857142,
+      "context_seeking": 0.6481481481481481
+    },
+    "per_axis": {
+      "accuracy": 0.30114942528735633,
+      "context_awareness": 0.2832080200501253,
+      "completeness": 0.29395973154362415,
+      "communication_quality": 0.1746031746031746,
+      "instruction_following": 0.37037037037037035
+    },
+    "sources": {
+      "scribe_timeout": 1,
+      "scribe": 20,
+      "scribe_error": 9
+    },
+    "mean_latency_seconds": 165.26151434403334
+  }
+]

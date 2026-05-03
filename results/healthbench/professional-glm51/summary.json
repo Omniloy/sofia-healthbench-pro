@@ -1,0 +1,20 @@
+[
+  {
+    "label": "v2-with-reasoning",
+    "description": "Pro mode + explicit reasoning preamble.",
+    "overall": 0.6651803866068572,
+    "per_theme": {
+      "consult": 0.49104166666666665,
+      "research": 0.8666818030454393,
+      "writing": 0.6470588235294118
+    },
+    "per_axis": {
+      "untagged": 0.6363636363636364
+    },
+    "sources": {
+      "scribe": 28,
+      "scribe_timeout": 2
+    },
+    "mean_latency_seconds": 75.32981034890008
+  }
+]

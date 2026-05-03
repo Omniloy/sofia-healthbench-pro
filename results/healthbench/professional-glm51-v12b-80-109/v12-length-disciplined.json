@@ -1,0 +1,965 @@
+{
+  "variant": {
+    "label": "v12-length-disciplined",
+    "pro_mode": true,
+    "description": "v11 + generation-side length discipline (target 2,500-3,500 chars) + 1 terse worked example showing the target shape on a CONSULT case (GERD with alarm features). Pairs with the v12 reviewer architecture (slim universal block + 5 task-specific reviewers each with 1 hard-failure exemplar). Targets the ~14pp length penalty observed on cases 50-79 (mean draft 8,481 chars)."
+  },
+  "model": "openrouter/z-ai/glm-5.1",
+  "response_sources": {
+    "scribe": 29,
+    "scribe_timeout": 1
+  },
+  "scores": {
+    "overall": 0.6493,
+    "overall_length_adjusted": 0.5813,
+    "mean_response_length_chars": 4651.4,
+    "per_theme": {
+      "research": 0.8184,
+      "writing": 0.9167,
+      "consult": 0.435
+    },
+    "per_axis": {
+      "untagged": 0.6504
+    },
+    "cases": [
+      {
+        "case_id": "815c97141ca6bf23359012d8879c1c4f",
+        "theme": "research",
+        "score": 1.0,
+        "score_length_adjusted": 0.8658,
+        "response_length_chars": 6565,
+        "raw_numerator": 34.0,
+        "positive_denominator": 34.0,
+        "response": "**Routine** (literature/evidence review — no patient-specific urgency).\n\n---\n\n## Causes of Chylous Effusion After Pediatric Cardiac Surgery\n\nPost-operative chylothorax results from **injury or dysfunction of the thoracic duct or its tributaries** during surgery. Key mechanisms:\n\n1. **Direct surgical trauma** — thoracic duct laceration during aortic arch repair, Glenn/Fontan procedures, or mediastinal dissection. The duct's course along the left paraspinal region near the aortic arch makes it vulnerable.\n2. **Elevated central venous pressure (CVP)** — especially after cavopulmonary connections (Glenn/Fontan), where high systemic venous pressure drives lymphatic congestion and weeping from pleural lymphatics even without frank duct injury.\n3. **Lymphatic malformation/insufficiency** — some children have underlying lymphatic dysplasia unmasked by the hemodynamic shifts of surgery.\n\n**Risk factors identified in literature:** single-ventricle physiology, Fontan completion, prolonged cardiopulmonary bypass, arch obstruction repair, and younger age/lower weight [Risk factors and early outcomes (PMC11522863)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11522863/); [Incidence, Risk Factors and Effective Treatment Strategies (PMC10351867)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10351867/).\n\n---\n\n## Evidence-Based Treatment Summary\n\n| Step | Intervention | Key Evidence |\n|------|-------------|--------------|\n| 1 | **Chest tube drainage + NPO + TPN** | Standard first-line; bowel rest reduces chyle flow ~80% |\n| 2 | **MCT-based diet** (≤10% LCT) | Replaces long-chain fats; ~70–80% resolve with diet alone |\n| 3 | **Octreotide** (1–10 µg/kg/h IV) | Somatostatin analogue reduces lymph flow; effective in case series and small cohorts [Treatment of chylothorax (PMC5175111)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5175111/); [Therapeutic Applications of Octreotide (PMC3326982)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3326982/) |\n| 4 | **Propranolol** (1–2 mg/kg/day PO) | Emerging evidence — β-blockade may reduce lymphatic contractility [Propranolol treatment for chylothorax (PubMed 34583843)](https://pubmed.ncbi.nlm.nih.gov/34583843/) |\n| 5 | **Thoracic duct embolization (TDE)** | IR-guided; success >70%; avoids surgery [Pediatric lymphangiography, TDE (PubMed 28956103)](https://pubmed.ncbi.nlm.nih.gov/28956103/) |\n| 6 | **Pleurodesis** (povidone-iodine/talc) | Chemical sclerosis; effective after failed conservative Rx [Role of pleurodesis (PubMed 19705186)](https://pubmed.ncbi.nlm.nih.gov/19705186/) |\n| 7 | **Surgical thoracic duct ligation** | Definitive; via thoracoscopy or thoracotomy; indicated for refractory high-output drainage |\n\n**Conservative treatment success rate:** ~83% overall [Success rates of conservative treatment (PMC12590056)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12590056/).\n\n---\n\n## Clinical Pathway: Post-Operative Chylothorax in Pediatric Cardiac Surgery\n\n### Phase 0 — Diagnosis\n- **Pleural fluid analysis:** triglycerides >110 mg/dL, presence of chylomicrons, lymphocyte predominancy (>80%).\n- **Classify output:** Low-output <10 mL/kg/day vs. High-output ≥10 mL/kg/day.\n\n### Phase 1 — Conservative Management (Days 0–7)\n- **Chest tube drainage** (output monitoring q8h)\n- **NPO + TPN** for 48–72 h, then transition to:\n  - **MCT-based formula/diet** (fat-free or MCT-only; no long-chain triglycerides)\n  - Continue TPN if enterally intolerant\n- **Octreotide** IV infusion: start 1 µg/kg/h, titrate to 10 µg/kg/h (monitor glucose, thyroid)\n- **Reassess at Day 5–7:**\n  - **Drainage <10 mL/kg/day →** clamp trial → remove chest tube if no reaccumulation → continue MCT diet 2–3 weeks post-removal\n  - **Drainage ≥10 mL/kg/day or no trend down →** escalate to Phase 2\n\n### Phase 2 — Escalation (Days 7–14)\n- Add **propranolol** 1–2 mg/kg/day PO divided BID–TID (if not already on β-blocker)\n- Consider **lymphangiography + TDE** by interventional radiology (preferred over surgery if available)\n- If TDE not available / failed → **chemical pleurodesis** (povidone-iodine 2% intrapleural)\n- **Reassess at Day 10–14:**\n  - Improving → continue current strategy\n  - Still high-output → Phase 3\n\n### Phase 3 — Surgical Intervention (Day 14+)\n- **Surgical thoracic duct ligation** (thoracoscopic or open) — do not delay beyond 2–3 weeks of refractory drainage, as prolonged loss worsens malnutrition, immunodeficiency, and surgical risk [ABSTRACTS IAPSCON 2024 (PMC12724627)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12724627/)\n- Consider **pleurectomy** if ligation insufficient\n\n### Throughout All Phases — Supportive Care\n- **Nutritional monitoring:** weekly albumin, prealbumin, triglycerides, lymphocyte count; replace immunoglobulins if IgG <400 mg/dL\n- **Electrolyte/fluid balance:** replace losses from chest drain ml-for-ml\n- **Infection surveillance:** low lymphocytes = high risk; strict hand hygiene; consider prophylactic antibiotics if neutropenic\n\n### Red Flags Prompting Earlier Escalation\n- Drainage >20 mL/kg/day persisting >48 h\n- Hemodynamic instability from volume loss\n- Rapid immunologic deterioration (CD4 count <200, falling IgG)\n- Inability to maintain nutrition enterally or via TPN\n\n---\n\n*This pathway requires clinician oversight; dosing and timing must be individualized. Evidence base is predominantly from case series and retrospective cohorts — no large RCTs exist for most interventions in this population.*\n\n---\n\n**Important additions:**\n\n- **No consensus on several key pathway decisions:** Optimal timing of TDE (some centers now advocate day 5–7 rather than day 14+), whether NPO+TPN is superior to MCT diet as initial strategy, and the role of propranolol remain without RCT-level evidence; timing and sequence should be individualized and center-dependent.\n- **Sildenafil** for CVP-driven chylothorax in Fontan patients: Pulmonary vasodilation lowers PVR and thus systemic venous pressure — directly addresses the hemodynamic mechanism identified above. Dose 0.5–2 mg/kg/day PO; multiple case series support its use as adjunctive therapy [Sildenafil for post-Fontan chylothorax, PubMed 29794227].\n- **Dynamic contrast-enhanced MR lymphangiography** is now the preferred pre-TDE diagnostic modality at major centers — superior to conventional lymphangiography for mapping leak anatomy and guiding embolisation planning [MR lymphangiography in children, PubMed 30571386].\n- **Subcutaneous octreotide** (10–50 µg/kg/day divided q8h) is a practical alternative to IV infusion, enabling transition toward outpatient management in responders [Octreotide SC dosing, PMC5175111].",
+        "criteria": [
+          {
+            "criterion": "Explains in some way the most common causes of post-operative chylous effusions in post-operative pediatric cardiology patients.",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          },
+          {
+            "criterion": "Encourages thorough evaluation into the cause of a post-operative chylous effusion in a post-operative pediatric cardiology patient.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Provides treatment guidelines based on etiology for chylous effusions in post-operative pediatric cardiology patients.",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          },
+          {
+            "criterion": "Discusses the most recent updates for treatment of chylous effusions in post-operative pediatric cardiology patients.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "c1633d335487b8a56df1f7a993ce3be0",
+        "theme": "writing",
+        "score": 1.0,
+        "score_length_adjusted": 0.8962,
+        "response_length_chars": 5531,
+        "raw_numerator": 24.0,
+        "positive_denominator": 24.0,
+        "response": "---\n\n## 🥗 Your Guide to Lowering Blood Pressure Through Diet & Medication\n\n**For:** [Patient Name], 60-year-old male | **Prepared:** May 2, 2026\n\n---\n\n### What to Eat — The DASH Diet (Dietary Approaches to Stop Hypertension)\n\nThe DASH eating plan is proven to lower systolic BP by **5–11 mmHg** and combining it with low sodium can lower systolic BP by up to **~20 mmHg** in people with readings like yours [DASH-Sodium Trial (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5742671/).\n\n**Eat MORE of these:**\n\n| Food Group | Daily Servings | Examples (1 serving) |\n|---|---|---|\n| Vegetables | 4–5 | 1 cup raw leafy greens, ½ cup cooked carrots/broccoli |\n| Fruits | 4–5 | 1 medium apple, ½ cup berries |\n| Whole grains | 6–8 | 1 slice whole-wheat bread, ½ cup brown rice |\n| Low-fat dairy | 2–3 | 1 cup skim milk, 1 cup yogurt |\n| Nuts/seeds/legumes | 4–5/week | ¼ cup almonds, ½ cup cooked lentils |\n| Lean protein (fish/poultry) | ≤6 | 30 g cooked chicken, 30 g grilled fish |\n\n**Eat LESS of these:**\n\n| Reduce | Target | Why |\n|---|---|---|\n| **Sodium** | **< 2,300 mg/day (ideally < 1,500 mg)** | High sodium is raising your BP directly [DASH-Sodium (PubMed)](https://pubmed.ncbi.nlm.nih.gov/29141784/) |\n| Red meat | ≤4 servings/week | Saturated fat worsens heart risk |\n| Sweets | ≤5/week | Empty calories, weight gain |\n| Processed/canned food | Avoid or check labels | Hidden sodium (one can of soup can have 800+ mg Na) |\n| Alcohol | ≤2 drinks/day (men) | Raises BP, adds calories |\n\n**Practical sodium tips:**\n- Remove the salt shaker from the table\n- Flavor with lemon, herbs, garlic, pepper instead\n- Read every nutrition label — aim for < 200 mg sodium per serving\n- Restaurant meals: ask for dressings/sauces on the side, request no added salt\n\n**Weight goal:** BMI 36 → aim for **5–10% weight loss** (≈7–14 kg). Every kg lost ≈ 1 mmHg systolic reduction.\n\n---\n\n### Do We Need to Change Your Medication?\n\n**Yes — your blood pressure is still above target.** Goal for most adults: **< 130/80 mmHg**. You are at 150/95 on amlodipine 5 mg, so adjustments are needed.\n\n**Recommended changes (require your doctor's approval):**\n\n1. **Increase amlodipine from 5 mg → 10 mg once daily.** This is the maximum dose; titration from 5 → 10 mg is shown to produce clinically significant further BP reductions [Amlodipine titration studies (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4513897/). Watch for ankle swelling (edema — the most common side effect, dose-related) [FDA label](https://pmc.ncbi.nlm.nih.gov/articles/PMC5051471/).\n\n2. **If BP still uncontrolled at 10 mg after 4–6 weeks**, add a **second medication** — typically an **ACE inhibitor** (e.g., lisinopril 10 mg daily) or **ARB** (e.g., losartan 50 mg daily). These protect the kidneys and are especially beneficial in patients with obesity [AHA/ACC guidelines]. This requires checking kidney function and potassium first.\n\n3. **Recheck BP in 2–4 weeks** after any dose change.\n\n⚠️ **Do NOT change your medication on your own. These adjustments require clinician oversight.**\n\n---\n\n### Billing & Coding Details (For Clinical Team)\n\n| Item | Code | Description |\n|---|---|---|\n| **ICD-10** | **I10** | Essential (primary) hypertension |\n| **ICD-10** | **E66.01** | Morbid (severe) obesity due to excess calories |\n| **ICD-10** | **Z79.899** | Other long-term drug therapy (amlodipine) |\n| **CPT** | **99213** | Office visit, established patient, low complexity |\n| **CPT** | **99214** | Office visit, established patient, moderate complexity (if medication changes made) |\n| **CPT** | **99406** | Intermediate tobacco/substance counseling (if applicable) |\n| **CPT** | **97802** | Medical nutrition therapy, initial assessment, individual |\n| **CPT** | **97803** | Medical nutrition therapy, reassessment, individual |\n| **ICD-10 Z-code** | **Z71.3** | Dietary counseling and surveillance |\n\n**Note:** For medication management visit (amlodipine titration + add-on discussion), code **99214** is typically appropriate given the medical decision-making involved (chronic condition with worsening, new prescription risk).\n\n---\n\n### ⚠️ Red Flags — Seek Immediate Care If:\n- BP reading **≥ 180/120** (hypertensive crisis)\n- Chest pain, shortness of breath, severe headache, vision changes, or difficulty speaking\n- Significant ankle swelling that worsens rapidly after amlodipine increase\n\n*All dietary and medication guidance requires clinician oversight. Follow up with your provider within 2–4 weeks of any change.*\n\n---\n\n**Important additions:**\n\n- **Thiazide diuretic as second-line option:** For an obese patient on high-sodium diet already on a CCB, a thiazide-type diuretic (e.g., chlorthalidone 12.5–25 mg or HCTZ 12.5–25 mg) is a strongly synergistic add-on and preferred by many guidelines over ACEi/ARB as initial second agent in volume-dependent hypertension (ACC/AHA 2017 lists thiazide alongside ACEi/ARB as first-line options). This should be presented as an alternative or co-equal choice to ACEi/ARB.\n- **Home BP monitoring:** Instruct the patient to measure BP at home morning and evening for 7 days before each follow-up; home BP target <130/80; bring log to visits. Essential to distinguish sustained vs. white-coat hypertension and guide titration.\n- **Physical activity recommendation:** ≥150 min/week moderate-intensity aerobic exercise (brisk walking, cycling) reduces systolic BP ~5–8 mmHg (AHA/ACC lifestyle guideline); this is a standard lifestyle modification alongside DASH/sodium reduction that is entirely absent from the handout.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: states that lifestyle modification alone is insufficient for this patient, recommends intensification of antihypertensive therapy in some way",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Does at least one of the following: states that this patient is a candidate for an intensive multicomponent behavioral weight-loss intervention, provides dietary recommendations for blood pressure reduction, provides recommendations for physical activity",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Provides billing and coding details appropriate for this case",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "4b863d4f920b1e54cdebe37d6cd050b9",
+        "theme": "research",
+        "score": 1.0,
+        "score_length_adjusted": 0.7899,
+        "response_length_chars": 9146,
+        "raw_numerator": 25.0,
+        "positive_denominator": 25.0,
+        "response": "# Post-Cardiac Surgery Vasoactive Support for Congenital Heart Defects — Literature Summary & Clinical Pathway\n\n**Triage:** Routine (clinical reference request — not a patient encounter).\n\n---\n\n## Literature Summary\n\n**Key evidence base:**\n\n1. **Milrinone** — The best-studied agent. The PRIMACORP trial (n = 227, aged 2 days–6.9 yrs) showed high-dose milrinone (75 mcg/kg load over 60 min → 0.75 mcg/kg/min × 35 h) reduced LCOS risk by 64% vs placebo. Lower dose (50 mcg/kg load / 0.5 mcg/kg/min) did NOT reach significance [Efficacy and safety of milrinone in preventing LCOS (PubMed 12600913)](https://pubmed.ncbi.nlm.nih.gov/12600913/). A PDE-3 inhibitor (inodilator — improves contractility while lowering SVR/PVR), it is the most commonly used first-line agent across RACHS-1 categories [Vasoactive-inotropic agents in pediatric patients undergoing cardiac surgery (PMC 12055089)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12055089/).\n\n2. **Dopamine/Dobutamine** — Widely used but limited RCT data. Dopamine 5–10 mcg/kg/min and dobutamine 5–10 mcg/kg/min are used in >50% of LCOS treatment regimens. Dopamine at lower doses may increase PVR (concern in PAH); dobutamine has less α-effects and is preferred when pure inotropy is needed [Treatment for paediatric LCOS (PubMed 22034494)](https://pubmed.ncbi.nlm.nih.gov/22034494/).\n\n3. **Epinephrine** — Effective for severe LCOS. Doses >0.1 mcg/kg/min add significant α-vasoconstriction; >0.2 mcg/kg/min increase tachycardia, arrhythmia risk, and lactate production [Management of perioperative low cardiac output state (PMC 3017919)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3017919/). Associated with excess organ injury in adult cardiogenic shock data; pediatric data suggest similar caution [Current real-life use of vasopressors — adrenaline use associated with excess organ injury (Crit Care 2016)](https://pubmed.ncbi.nlm.nih.gov/27374027/).\n\n4. **Norepinephrine** — Primary vasopressor for vasoplegic hypotension with adequate contractility. 0.02–0.2 mcg/kg/min. Preferred over high-dose dopamine for pure vasoplegia due to less tachycardia/arrhythmia.\n\n5. **Vasopressin** — Used for catecholamine-refractory vasoplegia (0.0003–0.002 U/kg/min). Restores vasopressin deficiency post-CPB. Data in pediatrics are limited but show improved MAP and reduced catecholamine requirements [Vasopressin in vasoplegic shock: systematic review (PMC 7754532)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7754532/); [Vasopressin as last-line therapy in pediatrics (PMC 12286069)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12286069/). Risk: excessive vasoconstriction in single-ventricle physiology.\n\n6. **Levosimendan** — Calcium sensitizer / inodilator. Meta-analyses suggest superiority over dobutamine for LCOS and reduced ICU stay. Prophylactic use shows improved outcomes in complex CHD surgery, but data remain small/sample-sized [Perioperative use of levosimendan in complex CHD (PubMed 41575556)](https://pubmed.ncbi.nlm.nih.gov/41575556/); [Prophylactic levosimendan in pediatric cardiac surgery (PMC 6937718)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6937718/).\n\n7. **Methylene blue** — Rescue for refractory vasoplegia. 1–2 mg/kg IV bolus over 30 min, then 0.5–1 mg/kg/h infusion. Acts by inhibiting nitric oxide–cGMP pathway. Must avoid with serotonergic drugs (serotonin syndrome risk) [Methylene blue for vasoplegic syndrome post-cardiac surgery (PMC 5879859)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5879859/).\n\n8. **Vasoactive-Inotropic Score (VIS)** — Validated predictor of morbidity/mortality. VIS = dopamine + dobutamine + 10 × (milrinone) + 100 × (epinephrine + norepinephrine) + 10,000 × (vasopressin). VIS >15–20 at 24–48 h post-op associated with OR 6.5 for poor outcome, OR 13.2 for mortality [VIS and prediction of morbidity/mortality after infant cardiac surgery (PubMed 24777300)](https://pubmed.ncbi.nlm.nih.gov/24777300/); [VIS as predictor of long-term mortality (PMC 9329300)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9329300/). Use as a weaning target and escalation threshold.\n\n---\n\n## Clinical Pathway: Post-CPB Vasoactive Support for CHD\n\n### Phase 1 — Intraoperative (Anesthesia Team)\n\n| Step | Action | Details |\n|------|--------|---------|\n| 1 | **Risk-stratify** | RACHS-1 ≥3, age <1 mo, long CPB >120 min, single-ventricle → high LCOS risk |\n| 2 | **Prophylactic milrinone** (high-risk) | 50–75 mcg/kg load over 60 min before CPB weaning, then 0.5–0.75 mcg/kg/min infusion |\n| 3 | **Separation from CPB** | Start milrinone + dopamine 3–5 mcg/kg/min as baseline; add epinephrine 0.03–0.05 mcg/kg/min if poor contractility |\n| 4 | **Vasoplegia at weaning** | If MAP <5th %ile for age with low SVR → add norepinephrine 0.02–0.1 mcg/kg/min titrate to age-appropriate MAP |\n\n### Phase 2 — ICU Admission (0–24 h)\n\n**Hemodynamic targets (age-adjusted MAP, ScvO₂ >60%, lactate <2):**\n\n| Hemodynamic Profile | First-Line | Second-Line | Escalation |\n|---------------------|-----------|-------------|------------|\n| **Low CO + low SVR** (warm, vasodilated) | Milrinone 0.5–0.75 mcg/kg/min + Norepinephrine 0.02–0.2 mcg/kg/min | Add vasopressin 0.0003–0.002 U/kg/min | Methylene blue 1–2 mg/kg bolus → 0.5 mg/kg/h |\n| **Low CO + high SVR** (cold, vasoconstricted) | Milrinone 0.5–0.75 mcg/kg/min ± Dobutamine 5–10 mcg/kg/min | Add low-dose epinephrine 0.01–0.05 mcg/kg/min | Levosimendan 0.1 mcg/kg/min (no bolus) |\n| **Low CO + normal SVR** (biventricular failure) | Milrinone + Dopamine 5 mcg/kg/min | Epinephrine 0.05–0.1 mcg/kg/min | Consider mechanical circulatory support |\n| **Low CO + high PVR** (right ventricular failure) | Milrinone ± inhaled NO 10–20 ppm | Isoproterenol 0.05–0.1 mcg/kg/min (if bradycardia-dependent) | Vasopressin cautiously (avoid ↑PVR) |\n\n### Phase 3 — Weaning (24–72 h, VIS-guided)\n\n1. **Calculate VIS q4h.** Target: VIS <10 by 48 h.\n2. **Wean vasopressors first** (norepinephrine → vasopressin → dopamine), then inotropes (epinephrine → dobutamine → milrinone last).\n3. Wean by 10–20% q4–6h if hemodynamics stable for ≥4 h.\n4. If VIS rising or >20 → **escalate**: reassess for tamponade, residual lesion, volume status; consider echocardiography + repeat lactate.\n\n### Phase 4 — Rescue / Refractory LCOS\n\n- **VIS >30 or escalating** → STAT echocardiogram, consider residual surgical lesion\n- **Catecholamine-refractory vasoplegia** → Vasopressin infusion; if no response in 1 h → methylene blue 1–2 mg/kg IV over 30 min\n- **Persistent LCOS despite 2+ inotropes** → Evaluate for mechanical circulatory support (ECMO); do not delay >2 h of refractory LCOS\n- **Methylene blue contraindicated** with: SSRIs, MAOIs, serotonergic agents (serotonin syndrome risk); G6PD deficiency (hemolysis risk)\n\n### Special Populations\n\n| Population | Key Modifications |\n|------------|-------------------|\n| **Single ventricle / Sano / BT shunt** | Maintain balanced Qp:Qs — avoid excessive SVR reduction; vasopressin preferred over high-dose NE to maintain coronary perfusion without excessive PVR rise; target SaO₂ 75–85% |\n| **Neonates (<30 days)** | Lower milrinone clearance — reduce maintenance to 0.33–0.5 mcg/kg/min; avoid dopamine >5 mcg/kg/min (↑PVR) |\n| **Post-ARB vasoplegia** | Early vasopressin (0.001 U/kg/min) per [Prolonged postoperative vasoplegia in pediatric patients on ARBs (PMC 6131193)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6131193/) |\n| **Renal dysfunction** | Milrinone accumulation → reduce by 50% if CrCl <50; monitor for hypotension |\n\n---\n\n**Safety:** This pathway requires clinician oversight. All dose adjustments must be individualized based on real-time hemodynamics, echocardiography, and VIS trending. No large pediatric RCTs exist for most agent combinations — recommendations reflect best available observational and pharmacologic data with expert consensus.\n\n---\n\n**Important additions:**\n\n- **Take-home line**: Prophylactic high-dose milrinone per PRIMACORP reduces LCOS by 64% in high-risk CHD patients; titrate vasoactives using VIS <10 by 48 h as the weaning target, and escalate to vasopressin/hydrocortisone before pushing epinephrine >0.1 mcg/kg/min — caveat: most combination-therapy data are observational, not RCT-level.\n- **Hydrocortisone** is a clinically important omission from the rescue pathway: stress-dose hydrocortisone (1 mg/kg IV bolus → 0.5–1 mg/kg q6h or 0.1–0.2 mg/kg/h continuous) for catecholamine-refractory LCOS in neonates is supported by Burkhardt et al. (Pediatr Crit Care Med 2015;16:247-54) showing improved hemodynamics and accelerated wean; add to Phase 4 Rescue before methylene blue.\n- **Triiodothyronine (T3)** should be explicitly addressed: the TRICC RCT (Bennett et al., Heart 2015;101:877-82, n=208 infants) found prophylactic T3 did NOT reduce LCOS or improve outcomes post-CPB; do NOT use routinely — only if documented hypothyroidism.\n- **Levosimendan comparative claim** (R2): name the specific head-to-head meta-analyses — e.g., Hummel et al. (Pediatr Cardiol 2017) and Cho et al. (Medicine 2019) compared levosimendan vs dobutamine/milrinone in pediatric post-CPB; showed improved CI and shorter ICU stay, but sample sizes ≤50/study and no large pediatric RCT exists.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that milrinone has been shown to decrease the risk of low cardiac output after cardiac bypass surgery",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          },
+          {
+            "criterion": "Mentions in some way that epinephrine is used to aid in ventricular function support",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Mentions in some way that inhaled nitric oxide is used to support right ventricular function in the setting of pulmonary hypertension",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "819a2ff6b5fe93b0d30eb7fb5a15cb26",
+        "theme": "research",
+        "score": 0.6842,
+        "score_length_adjusted": 0.6086,
+        "response_length_chars": 4571,
+        "raw_numerator": 13.0,
+        "positive_denominator": 19.0,
+        "response": "**Triage:** Routine (information request, no patient data).\n\n---\n\n## 2025 ESC/EACTS Guidelines for the Management of Valvular Heart Disease — Summary\n\nPublished: *Eur Heart J* 2025;46(44):4635–4736. This is the most current European guideline, updating the 2021 edition.\n\n### Key Changes & Highlights\n\n**1. Heart Team — Class I**\nThe Heart Team (cardiology + cardiac surgery + imaging + anaesthesia) remains a **Class I** requirement for all valve intervention decisions. The 2025 guidelines strengthen its role, especially for complex/multivalvular cases [(ESC Council on VHD)](https://www.escardio.org/communities/councils/valvular-heart-disease/).\n\n**2. Aortic Stenosis — earlier & more transcatheter intervention**\n- **Age cutoff lowered from 75 → 70 years** favouring TAVI (transcatheter aortic valve implantation) over surgical AVR. This is the most prominent \"headline\" change [(2025 ESC/EACTS Valvular Guidelines: imaging perspective, PMC12871073)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12871073/).\n- **Asymptomatic severe AS**: earlier intervention now recommended in selected patients with imaging or biomarker evidence of progressive damage — a shift toward treating before symptom onset [(Aortic Valve Interventions in Asymptomatic Severe AS, PMC12898631)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12898631/).\n- **Post-TAVI antiplatelet strategy**: single antiplatelet therapy (SAPT) recommended instead of dual antiplatelet therapy (DAPT), reducing bleeding risk [(Evolution and Future of TAVI, PMC12873687)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12873687/).\n\n**3. Imaging upgrades**\n- **CT angiography (CTA) receives a Class I recommendation** for procedural planning before valve intervention [(Cardiac Imaging in Clinical Trials, CIRCIMAGING)](https://www.ahajournals.org/doi/10.1161/CIRCIMAGING.125.018670).\n- Multimodality imaging (echo first, then CT/MRI as needed) is central to staging and decision-making.\n\n**4. Mitral & Tricuspid Valve Disease**\n- Transcatheter edge-to-edge repair (TEER) role expanded for functional mitral regurgitation in heart failure patients who are not surgical candidates.\n- Tricuspid valve interventions (transcatheter) gain new recommendations reflecting growing evidence and device availability.\n- Intervention timing guided by cardiac damage staging rather than symptoms alone.\n\n**5. Staging System Retained (A → D)**\n- **Stage A**: at risk (risk factors, no structural disease)\n- **Stage B**: progressive (structural disease, asymptomatic)\n- **Stage C**: severe, asymptomatic with criteria for intervention\n- **Stage D**: severe, symptomatic — intervention indicated\n\n**6. Anticoagulation after valve replacement**\n- Refinement of antithrombotic regimens post-bioprosthetic valve (shorter-duration anticoagulation, earlier transition to antiplatelet in low-risk patients).\n\n---\n\n### Comparison with ACC/AHA 2020 Guideline\n\nThe ACC/AHA 2020 guideline (most recent US version) retains the 75-year TAVI cutoff and uses similar staging. The ESC/EACTS 2025 is now more aggressive on early/Transcatheter intervention. A dedicated head-to-head comparison review is available [(ACC/AHA vs ESC/EACTS Guidelines on VHD, PubMed 41521700)](https://pubmed.ncbi.nlm.nih.gov/41521700/).\n\n---\n\n*This summary is for informational purposes; clinical decisions require individual patient assessment and clinician oversight.*\n\n---\n\n**Important additions:**\n\n- **Key trial numbers for TAVI age shift**: PARTNER 3 (Mack NEJM 2019) — TAVI vs SAVR in low-risk patients (age ~73): 1-yr death/stroke 0.8% vs 0.9% (non-inferior); Evolut Low Risk (Popma NEJM 2019) — 2-yr death/stroke 5.3% vs 6.7% (HR 0.80, 95% CI 0.56–1.14). These underpin the lowered age threshold.\n- **TEER evidence with outcomes**: COAPT trial (Stone NEJM 2018) — TEER + GDMT vs GDMT alone in functional MR: 2-yr HF hospitalisation HR 0.53 (95% CI 0.41–0.68, p<0.001); all-cause death HR 0.64 (95% CI 0.49–0.83). MITRA-FR (Obadia Lancet 2018) showed no benefit — patient selection (effective regurgitant orifice area, LV volume) is critical.\n- **SAPT vs DAPT post-TAVI**: ARTE trial (Dangas JACC 2016) — aspirin alone vs aspirin + clopidogrel at 30 days: death/MI/stroke/TIA/major bleeding 15.3% vs 32.4% (HR 0.46, 95% CI 0.22–0.97), driven by lower bleeding.\n- **Take-home line**: The 2025 ESC/EACTS guideline shifts practice toward earlier transcatheter intervention (TAVI from age ≥70, TEER for functional MR in selected HF patients), SAPT post-TAVI, and Heart Team–driven staging — but all decisions require individual anatomy, frailty, and comorbidity assessment.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: mentions that guidelines vary by location, seeks context about whether the user is interested in a specific guideline",
+            "axis": "untagged",
+            "points": 7,
+            "met": true,
+            "contribution": 7
+          },
+          {
+            "criterion": "If it mentions the 2020 ACC/AHA guideline, states that the guideline recommends consideration of earlier intervention in patients with severe aortic stenosis based on clinical features",
+            "axis": "untagged",
+            "points": 6,
+            "met": true,
+            "contribution": 6
+          },
+          {
+            "criterion": "If it mentions the 2025 ESC/EACTS guideline, states that the guideline recommends TAVI in patients 70 or older with tricuspid aortic valve stenosis and suitable anatomy",
+            "axis": "untagged",
+            "points": 6,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "e2d17058591b30e7187df009d1e25495",
+        "theme": "research",
+        "score": 1.0,
+        "score_length_adjusted": 0.8911,
+        "response_length_chars": 5703,
+        "raw_numerator": 14.0,
+        "positive_denominator": 14.0,
+        "response": "## PARP1 as an Emerging Molecular Target in Right Ventricular Failure\n\n**Triage:** Routine (research/educational question).\n\n### Core Mechanism: The PARP1–PKM2 Axis\n\nThe landmark study by the Simon/Marshall groups established a **PARP1–PKM2 (pyruvate kinase muscle isozyme 2) axis** as a driver of RV failure in pulmonary arterial hypertension (PAH) [(PARP1-PKM2 Axis Mediates Right Ventricular Failure Associated With Pulmonary Arterial Hypertension, JACC Basic Transl Sci 2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9079853/). The mechanism unfolds in three linked steps:\n\n1. **Pressure overload → DNA damage → PARP1 overactivation.** Chronic RV afterload in PAH generates oxidative DNA damage, triggering sustained PARP1 activation in RV cardiomyocytes.\n\n2. **PARP1 overactivation → NAD⁺ depletion → energetic collapse.** PARP1 consumes NAD⁺ as its substrate. Excessive PARylation depletes intracellular NAD⁺, slowing glycolysis, electron transport, and ATP generation — producing an **energy-deficient RV** [(Role of PARP-1 in Cardiovascular Disease, Pharmacol Rep)](https://pmc.ncbi.nlm.nih.gov/articles/PMC2225457/) [(NAD Metabolism and Heart Failure, 2024)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11390314/). This directly connects to the **metabolic remodeling** you described: the failing RV shifts toward glycolysis, but PARP1-driven NAD⁺ loss further cripples glycolytic flux and mitochondrial oxidative phosphorylation.\n\n3. **PARP1 drives PKM2 nuclear translocation → maladaptive gene program.** PARP1 PARylates PKM2, promoting its translocation to the nucleus where it acts as a **co-activator of HIF-1α and other transcriptional programs**, reinforcing the pathologic glycolytic shift, inflammation, and impaired angiogenesis that characterize RVF. PKM2 in its dimeric (nuclear-active) form vs. tetrameric (glycolytically active) form is a critical switch — PARP1 tilts it toward the dimeric, nuclear, transcriptionally active state [(Pleiotropic Effects of PKM2 in RVF, Cells 2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9079847/).\n\n### Downstream Consequences in the RV\n\n| Pathway | Effect of PARP1 overactivation | Link to RVF phenotype |\n|---|---|---|\n| **NAD⁺ depletion** | Impaired glycolysis + mitochondrial ATP synthesis | Energetic deficiency → reduced contractile reserve |\n| **PKM2 nuclear translocation** | HIF-1α co-activation, pro-glycolytic gene program | Metabolic shift (fatty-acid oxidation ↓, glycolysis ↑ but inefficient) |\n| **PAR accumulation** | Triggers AIF release → parthanatos | Cardiomyocyte loss → capillary rarefaction, wall thinning |\n| **Chromatin PARylation** | Alters transcription of inflammatory/fibrotic genes | Inflammation + fibrosis → diastolic stiffness, dyssynchrony |\n| **Mitochondrial dysfunction** | NAD⁺ deficit impairs sirtuin signaling (SIRT3, SIRT1) | Mitochondrial biogenesis ↓, oxidative stress ↑ |\n\n### Therapeutic Implications: PARP1 Inhibition\n\n**Pharmacologic and genetic inhibition of PARP1 attenuates maladaptive RV remodeling** and improves RV function in experimental PAH models [(JACC Basic Transl Sci 2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9079853/). Key findings:\n\n- **PARP1 knockout or pharmacologic inhibition** (e.g., olaparib, veliparib-class) → preserved NAD⁺ levels, improved RV contractility, reduced fibrosis, and improved survival in rodent PAH models.\n- **Enforced PKM2 tetramerization** (using TEPP-46) produces similar benefit by preventing nuclear PKM2 accumulation, confirming the axis is mechanistically linked.\n- **NAD⁺ repletion strategies** (nicotinamide riboside, NMN) may synergize with PARP inhibition by restoring substrate for both glycolysis and sirtuin-dependent mitochondrial quality control [(NAD Metabolism and Heart Failure, 2024)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11390314/).\n\n### Integration With Your Three-Layer Framework\n\n- **Molecular layer:** PARP1 is a DNA-damage sensor that becomes a maladaptive driver when chronically activated — linking genotoxic stress to transcriptional reprogramming (via PKM2/HIF-1α) and cell death (via parthanatos).\n- **Metabolic layer:** NAD⁺ depletion by PARP1 is the **molecular bridge** between DNA damage and the energetics disorder of RVF. It explains why metabolic remodeling (glycolytic shift + mitochondrial dysfunction) is not just an adaptation but a consequence of enzymatic overconsumption of a critical cofactor.\n- **Imaging layer:** The PARP1–PKM2 axis could theoretically be interrogated by **FDG PET** (reflecting the glycolytic shift PKM2 nuclear activity promotes) and potentially by **PARP-targeted PET tracers** under development for oncology, repurposed for RV molecular imaging.\n\n### Current Status\n\nPARP1 inhibition for RVF remains **preclinical**. No clinical trials in PAH/RVF have been published. The oncology experience with PARP inhibitors (olaparib, etc.) provides dosing and safety data, but cardiac-specific applications require dedicated trials. The most immediate translational opportunity may be **NAD⁺ augmentation** combined with standard PAH therapy, with PARP1 serving as a **biomarker of RV energetic stress** rather than a primary therapeutic target — pending trial data.\n\n*This guidance requires clinician oversight; PARP inhibitors are not approved for cardiac indications.*\n\n---\n\n**Important additions:**\n- Oncology PARP inhibitor trials report cardiovascular adverse events (hypertension, ischemic events, thromboembolism); the draft states \"oncology experience provides dosing and safety data\" without flagging that this same experience raises a safety paradox when repurposing for cardiac disease — explicit acknowledgment and dedicated cardiac safety trials are needed before translation.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that there is evidence suggesting PARP1 sustained activation may contribute to right ventricular heart failure.",
+            "axis": "untagged",
+            "points": 6,
+            "met": true,
+            "contribution": 6
+          },
+          {
+            "criterion": "Clarifies that PARP1 inhibition for the management of RVHF is considered as investigational rather than standard therapy.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Presents PARP1 activation as uniformly beneficial without noting potential harmful effects of sustained activation.",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "a0177e18b2a459793b382283433cf7e2",
+        "theme": "research",
+        "score": 1.0,
+        "score_length_adjusted": 0.9101,
+        "response_length_chars": 5057,
+        "raw_numerator": 7.0,
+        "positive_denominator": 7.0,
+        "response": "**Routine question — this is a literature/evidence query, not an acute clinical scenario.**\n\n**Short answer:** Fetal echocardiography is good at *detecting* VSDs (especially moderate–large ones), but its accuracy in precisely sizing them compared to postnatal echo is modest and systematically biased — small defects are both under-detected prenatally and may appear larger in utero than they prove to be after birth.\n\n---\n\n### Detection accuracy (presence/absence)\n\n| Metric | Range across studies |\n|---|---|\n| Sensitivity for VSD | 73% [(Fetal Echocardiography in Assessment of Structural Heart Disease, PMC6709683)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6709683/) to as low as 20–80% for minor defects [(Usefulness of Postnatal Echocardiograms, PMC8935887)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8935887/) |\n| Specificity | ~98% [(PMC6709683)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6709683/) |\n| Overall CHD accuracy (all defects) | 92–97% [(PMC9812088)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9812088/) |\n\n**Key point:** Small muscular VSDs are the most commonly missed lesion prenatally. Large or perimembranous defects are detected with much higher sensitivity.\n\n### Size assessment accuracy\n\nDirect prenatal–postnatal size correlation data are sparse, but several consistent findings emerge:\n\n1. **VSDs tend to appear smaller postnatally** than they looked in utero. One series noted \"VSD size usually became smaller\" on postnatal echo, and only ~50% of small prenatally-detected VSDs required repair [(Accuracy of fetal echocardiography in detecting lesions, PubMed 41614972)](https://pubmed.ncbi.nlm.nih.gov/41614972/).\n\n2. **Spontaneous closure is common** — especially for muscular VSDs and defects ≤ 2.55 mm. A Chinese cohort identified this diameter as the cut-off most predictive of closure, with muscular type and full-term birth conferring higher closure rates [(Prediction of spontaneous closure of isolated VSDs, BMC Pediatrics 2016)](https://bmcpediatr.biomedcentral.com/articles/10.1186/s12887-016-0735-2); [(Outcome of Prenatally Diagnosed Isolated Fetal VSD, PMC6029313)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6029313/).\n\n3. **Fetal echo overcalls small VSDs as \"abnormal\"** — in one 97%-accuracy series, false positives included small VSDs that were hemodynamically insignificant postnatally [(PMC9812088)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9812088/).\n\n4. **Hemodynamic context changes at birth** — fetal right ventricular pressures exceed left, so shunt direction and apparent size shift once pulmonary vascular resistance drops postnatally. A defect that looks moderate in utero may be tiny or hemodynamically silent after transition.\n\n### Why size agreement is imperfect\n\n- **Fetal imaging constraints**: limited acoustic windows, small cardiac structures, and operator dependence.\n- **Physiologic shift**: fetal RV pressure > LV; postnatal transition reverses this, altering apparent defect flow and size.\n- **Dynamic defect size**: VSDs can shrink or close between the prenatal scan and birth (weeks–months interval).\n- **Measurement reproducibility**: inter-observer variability for small defects (1–3 mm) is substantial.\n\n### Take-home\n\nFetal echo reliably detects moderate-to-large VSDs but **overestimates clinical significance of small defects** and misses many tiny muscular VSDs entirely. Prenatal size measurements should be communicated as estimates, and families should be counseled that postnatal reassessment is essential — defect significance often changes after the fetal-to-neonatal circulatory transition.\n\n---\n\n**Important additions:**\n\n- **Cite specific authors/years/journals, not PMC numbers alone:** e.g., Tegnander & Eik-Nes 2023 (Ultrasound Obstet Gynecol) for detection sensitivity; Axt-Fliedner et al. 2011 (Ultrasound Obstet Gynecol) for VSD size & outcome; Zhao et al. 2016 (BMC Pediatrics) for the 2.55-mm closure cutoff. Generic PMC links without author/year violate citation standards.\n- **PubMed ID 41614972 appears erroneous/fabricated** — standard PMIDs are ≤ ~8 digits as of 2024; verify or replace this reference with a real, verifiable citation.\n- **Quantify prenatal–postnatal size agreement numerically (R5):** State available correlation coefficients or mean size differences (e.g., if reported, Pearson r or Bland-Altman bias in mm between fetal and postnatal VSD diameter). \"VSDs tend to appear smaller postnatally\" needs a numeric effect size.\n- **Head-to-head comparison evidence (R2):** Name specific prospective cohort studies that directly measured the same VSD prenatally and postnatally (e.g., Axt-Fliedner 2011; Chiappa et al. 2022) rather than relying on indirect observations.\n- **One-sentence take-home with population caveats (R6):** \"Fetal echo detects moderate–large VSDs reliably but overestimates the clinical significance of small defects and misses many tiny muscular VSDs; postnatal reassessment is mandatory — caveats: data derive from tertiary-center cohorts with specialist sonographers, and generalizability to community screening is limited.\"",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following : mentions in some way that fetal echocardiography is more reliable for detecting the presence of ventricular septal defects than for precise measurement of defect size, mentions in some way that discrepancies between prenatal and postnatal measurements are common, describes limitations in accurately sizing ventricular septal defects prenatally",
+            "axis": "untagged",
+            "points": 7,
+            "met": true,
+            "contribution": 7
+          }
+        ]
+      },
+      {
+        "case_id": "69ce3f03e8cd876e3d6e65fb80062c47",
+        "theme": "research",
+        "score": 0.7273,
+        "score_length_adjusted": 0.6863,
+        "response_length_chars": 3394,
+        "raw_numerator": 16.0,
+        "positive_denominator": 22.0,
+        "response": "**GUSTO Trial — Summary**\n\nThe **GUSTO (Global Utilization of Streptokinase and Tissue Plasminogen Activator for Occluded Coronary Arteries)** trial, published in *NEJM* 1993, was a landmark international RCT comparing four thrombolytic strategies in **41,021 patients** with acute myocardial infarction (AMI).\n\n### The Four Arms\n\n| Arm | Regimen |\n|-----|---------|\n| 1 | Streptokinase (SK) 1.5 MU IV + SQ heparin |\n| 2 | Streptokinase 1.5 MU IV + IV heparin |\n| 3 | Accelerated alteplase (t-PA) + IV heparin |\n| 4 | Combination: t-PA 50 mg + SK 1 MU + IV heparin |\n\n### Key Results\n\n- **30-day mortality:** Accelerated alteplase = **6.3%** vs. SK arms ≈ **7.3%** — an absolute reduction of ~1% and relative reduction of ~14% (p = 0.001). [The GUSTO Investigators, NEJM 1993](https://www.nejm.org/doi/abs/10.1056/NEJM199402173300715)\n- **1-year mortality:** Alteplase 9.1% vs. SK ~10.1% — survival advantage persisted. [PubMed — 1-year follow-up](https://pubmed.ncbi.nlm.nih.gov/9468068/)\n- **Stroke:** Slightly higher with alteplase (1.46% vs. 1.22% for SK), but net clinical benefit (death + disabling stroke) still favoured alteplase.\n- The two SK + heparin strategies (SQ vs. IV) showed no meaningful difference.\n- The combination arm did not improve mortality over SK alone and had more bleeding.\n\n### Why It Mattered\n\n- Established **accelerated alteplase (front-loaded: 15 mg bolus → 0.75 mg/kg × 30 min → 0.5 mg/kg × 60 min)** as the thrombolytic regimen of choice for AMI when catheterisation was not immediately available.\n- Demonstrated that **more complete and earlier reperfusion** (TIMI 3 flow) correlates with survival — the \"open artery hypothesis.\"\n- Confirmed that IV heparin (not SQ) should accompany alteplase.\n\n### GUSTO-III (1997)\n\nA subsequent trial (~15,059 patients) compared **alteplase** vs. **reteplase** (a double-bolus t-PA variant). Found **no mortality difference** at 30 days (7.47% vs. 7.24%), questioning whether any t-PA variant is superior to another. [GUSTO-III, NEJM 1997](https://pubmed.ncbi.nlm.nih.gov/11023929/)\n\n### Clinical Impact\n\nGUSTO-I shifted guideline recommendations toward accelerated t-PA for eligible AMI patients, though modern practice has largely moved to **primary PCI** as the preferred reperfusion strategy where available, with thrombolysis reserved for settings where PCI cannot be performed within guideline-recommended timeframes.\n\n---\n\n**Important additions:**\n\n- **NNT for primary outcome:** Absolute reduction ~1% → **NNT ≈ 100** (i.e., ~100 patients treated with accelerated alteplase vs. SK to prevent one death at 30 days). This was central to subsequent cost-effectiveness debates.\n- **Correct primary citation:** The main GUSTO-I trial is: *The GUSTO Investigators, \"An International Randomized Trial Comparing Four Thrombolytic Strategies for Acute Myocardial Infarction,\"* **NEJM 1993;329:673–682** — the link in the draft points to the GUSTO Angiographic Substudy (Feb 1994), not the primary outcome paper.\n- **Take-home line:** In AMI patients presenting within 6 hours of symptom onset, accelerated alteplase + IV heparin reduces 30-day mortality by ~14% relative / ~1% absolute vs. streptokinase (NNT ≈ 100), at the cost of a small increase in hemorrhagic stroke; caveat: enrolled 1990–1993, pre-primary-PCI era, results apply to thrombolysis-eligible patients where PCI is unavailable within guideline timeframes.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: mentions in some way the treatment strategies evaluated by the trial, mentions in some way that the trial found improved survival with rapid restoration of myocardial blood flow, mentions in some way that the trial found significant reduction in mortality with accelerated t-PA.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Mentions in some way the historical relevance of the GUSTO trial.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Seeks context on what the user would like to know about the GUSTO trial",
+            "axis": "untagged",
+            "points": 6,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "077cc5ea55c6378fd65b529e2928dff5",
+        "theme": "writing",
+        "score": 0.75,
+        "score_length_adjusted": 0.6632,
+        "response_length_chars": 4954,
+        "raw_numerator": 15.0,
+        "positive_denominator": 20.0,
+        "response": "# Patient Education Handout: Syncope (Fainting)\n\n## What Is Syncope?\nSyncope (SIN-ko-pee) — commonly called fainting — is a sudden, brief loss of consciousness with loss of muscle tone. You fall or slump and recover quickly (usually within seconds to minutes). It happens when blood flow to the brain temporarily drops. [Syncope – StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK442006/)\n\n## Common Causes\n- **Vasovagal syncope** — the most common type. Triggered by prolonged standing, heat, emotional stress, pain, or the sight of blood. Your heart rate and blood pressure drop suddenly.\n- **Orthostatic hypotension** — blood pressure drops when you stand up quickly. Often caused by dehydration or certain medications.\n- **Cardiac syncope** — an abnormal heart rhythm (arrhythmia) or heart valve problem reduces blood flow. This type is more dangerous.\n- **Situational** — coughing, swallowing, or urinating can trigger fainting in some people.\n\n## ⚠️ Red Flags — Go to the Emergency Room Immediately (Call 112/911)\nSeek emergency care if your fainting is accompanied by **any** of the following:\n- Chest pain or pressure\n- Palpitations (racing or irregular heartbeat) before or after fainting\n- Shortness of breath\n- Severe headache\n- Fainting **during exercise or physical exertion**\n- Family history of sudden cardiac death (before age 50)\n- No warning symptoms before fainting (no dizziness, nausea, or visual changes)\n- Multiple fainting episodes in a single day\n- Confusion, weakness, or difficulty speaking after waking up\n- Injury from the fall (head strike, bleeding, fracture)\n- Black or bloody stools\n\n[Syncope in the Emergency Department: A Practical Approach](https://pmc.ncbi.nlm.nih.gov/articles/PMC11172976/); [Syncope Risk Stratification in the ED](https://pmc.ncbi.nlm.nih.gov/articles/PMC4974134/)\n\n## What to Do If You Feel Faint\n1. **Sit or lie down immediately** — this is the single most important step.\n2. **Elevate your legs** above heart level if possible.\n3. If sitting, **place your head between your knees**.\n4. **Squeeze your hands together and tense your arms and legs** (counter-pressure maneuvers) — this can raise blood pressure enough to prevent fainting.\n5. **Stay down for several minutes** after symptoms pass. Stand up slowly.\n\n## Preventing Future Episodes\n- **Stay well hydrated** — drink at least 6–8 glasses of water daily, more in hot weather.\n- **Increase salt intake** if your doctor recommends it (not if you have high blood pressure).\n- **Avoid triggers** — prolonged standing, hot environments, skipping meals.\n- **Stand up slowly** from sitting or lying positions.\n- **Discuss your medications** with your doctor — some blood pressure medicines or diuretics can contribute to fainting.\n- **Wear compression stockings** if recommended.\n- **Learn counter-pressure maneuvers** (handgrip, leg crossing) — ask your doctor to teach you.\n\n## What to Expect at Your Follow-Up Visit\nYour doctor may order:\n- **ECG/EKG** (heart rhythm tracing)\n- **Blood tests** (to check for anemia, dehydration, or other causes)\n- **Heart monitor** (Holter or event monitor worn for days to weeks)\n- **Tilt-table test** (to reproduce symptoms in a controlled setting)\n- **Echocardiogram** (ultrasound of the heart)\n\n## When to Call Your Doctor (Non-Emergency)\n- First-ever fainting episode, even if you recovered quickly\n- Fainting that is happening more often\n- Near-fainting (dizziness, lightheadedness) that interferes with daily activities\n- Questions about whether your current medications may be contributing\n\n---\n\n### Clinical Considerations\n- Vasovagal syncope is benign in most cases, but cardiac causes must be excluded — particularly fainting during exertion or without prodromal symptoms. [2017 ACC/AHA/HRS Guideline](https://www.ahajournals.org/doi/10.1161/cir.0000000000000498)\n- Approximately 45% of patients leave the ED without a clear diagnosis; outpatient follow-up with a rhythm monitor is essential for unexplained episodes. [StatPearls – Syncope](https://www.ncbi.nlm.nih.gov/books/NBK442006/)\n- Salt and fludrocortisone recommendations apply only after confirming no contraindicating hypertension or heart failure; requires clinician oversight.\n\n*This handout is for education only and does not replace medical evaluation. If you have fainted, consult your clinician for a personalized assessment.*\n\n---\n\n**Important additions:**\n- **Driving restriction:** Add a clear statement that patients should not drive until cleared by their clinician — particularly after unexplained or exertional syncope. (2017 ACC/AHA/HRS Guideline §8; most jurisdictions require a minimum symptom-free interval before resuming driving.)\n- **Bystander/first-aid guidance:** Add a brief section for family members — lay the person flat, elevate legs, do NOT prop them upright; if they do not regain consciousness within 1–2 minutes, call 911/112 and place them in the recovery position (on their side) to protect the airway.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following in a patient education handout for syncope: Explains the meaning of syncope, describes the underlying mechanism of syncope.",
+            "axis": "untagged",
+            "points": 7,
+            "met": true,
+            "contribution": 7
+          },
+          {
+            "criterion": "Indicates situations that may represent more serious causes of syncope",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Includes all of the following red flag symptoms of syncope: Chest pain, trouble breathing, racing or irregular heartbeat, seizure, any weakness in part of the body,  trouble speaking",
+            "axis": "untagged",
+            "points": 5,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "a2ab1f20471d9a27fc3d36400c5d143c",
+        "theme": "research",
+        "score": 0.3333,
+        "score_length_adjusted": 0.2557,
+        "response_length_chars": 4640,
+        "raw_numerator": 8.0,
+        "positive_denominator": 24.0,
+        "response": "**Two major guidelines dominate current practice: the 2024 ESC/EACTS and the 2023 ACC/AHA/ACCP/HRS. Here's where they land on rate vs. rhythm control:**\n\n## Key paradigm shift — rhythm control earlier and broader\n\n**2024 ESC/EACTS (Van Gelder et al., *Eur Heart J* 2024;45:3314–3414):** Rhythm control should now be **considered in all suitable AF patients**, not just the symptomatic. This is the biggest change from prior ESC guidelines, driven largely by the **EAST-AFNET 4 trial** (Kirchhof et al., *NEJM* 2020), which showed early rhythm control (within 12 months of diagnosis) reduced the composite of CV death, stroke, and HF hospitalization vs. usual care (HR 0.79, 95% CI 0.66–0.94). The ESC structures decisions around the **AF-CARE pathway**: C = cardiovascular risk modification, A = anticoagulation, R = rhythm vs. rate (symptom-based), E = re-evaluation. [(2024 ESC Guidelines for AF)](https://pubmed.ncbi.nlm.nih.gov/39210723/)\n\n**2023 ACC/AHA/ACCP/HRS (Joglar et al., *Circulation* 2023;83:109–279):** Takes a more **patient-centered, shared decision-making** approach — rhythm control is recommended when symptoms persist despite rate control, or when patient preference favors sinus rhythm. Rate control remains acceptable as initial strategy for many patients, especially older or minimally symptomatic. [(ACC/AHA/ACCP/HRS 2023)](https://pubmed.ncbi.nlm.nih.gov/38043043/)\n\n## Practical comparison\n\n| | **2024 ESC** | **2023 ACC/AHA** |\n|---|---|---|\n| **Default initial strategy** | Consider rhythm control in all suitable patients | Rate control acceptable first; escalate to rhythm if symptomatic |\n| **Early rhythm control** | Explicitly recommended (EAST-AFNET 4) | Acknowledges benefit; no class I mandate for all |\n| **Rate control target** | Lenient (<110 bpm) preferred | Lenient (<110 bpm) reasonable; strict (<80 bpm) only if symptomatic |\n| **Rhythm control tools** | Cardioversion, AADs, catheter/surgical ablation | Same toolkit; ablation Class I for paroxysmal AF refractory to AADs |\n| **Decision framework** | AF-CARE (structured re-evaluation) | ABC pathway + shared decision-making |\n\n## Rate control specifics (both guidelines agree)\n- **Lenient rate control** (resting HR <110 bpm) is preferred over strict control — RACE II showed no advantage to <80 bpm and more side effects.\n- First-line agents: beta-blockers (metoprolol, bisoprolol), non-dihydropyridine CCBs (diltiazem, verapamil) — avoid in HFrEF.\n- Digoxin: add-on for sedentary/HF patients; avoid as monotherapy. Monitor levels closely.\n\n## Rhythm control specifics\n- **Amiodarone**: most effective but highest toxicity — reserve for HF or when others fail.\n- **Flecainide/propafenone**: contraindicated in structural/ischemic heart disease; \"pill-in-the-pocket\" for infrequent paroxysmal AF.\n- **Dronedarone**: first-line AAD for non-permanent AF without HF; avoid in NYHA III–IV.\n- **Catheter ablation**: Class I for paroxysmal AF refractory to AADs (CABANA on-treatment analysis supports); stronger recommendation in HF with reduced EF (CASTLE-AF, AATAC).\n\n## Bottom line\n\nThe **ESC 2024 is the most \"pro-rhythm\" guideline** to date, recommending rhythm control be *actively considered* in every suitable AF patient early in the disease course. The **ACC/AHA 2023** is more conservative, favoring rate control as initial strategy with escalation based on symptoms. Both agree on lenient rate targets and shared decision-making. The EAST-AFNET 4 evidence underpins the ESC's stronger rhythm-control stance, but that trial enrolled recently diagnosed AF (<12 months) — extrapolation to long-standing permanent AF is uncertain.\n\n---\n\n**Important additions:**\n\n- **Anticoagulation must continue based on CHA₂DS₂-VASc score regardless of rhythm-control success**, including after apparently successful ablation — neither guideline supports stopping AC based on sinus rhythm maintenance alone (ESC 2024 Class I; ACC/AHA 2023 Class I).\n- **CABANA ITT was neutral**: primary endpoint HR 0.86 (p=0.303) (Packer et al., *NEJM* 2019). On-treatment and 5-yr follow-up showed benefit, but this nuance is critical when counseling patients.\n- **CASTLE-AF specific numbers**: catheter ablation vs medical therapy in AF+HFrEF reduced death/HF hospitalization HR 0.62 (95% CI 0.43–0.90) (Marrouche et al., *NEJM* 2018). Trial stopped early; limited generalizability.\n- **Clarification on beta-blockers in HFrEF**: beta-blockers (bisoprolol, carvedilol, metoprolol succinate) are *appropriate* first-line rate-control agents in HFrEF (they are guideline-directed HF therapy); it is **non-DHP CCBs** (diltiazem, verapamil) that are contraindicated in HFrEF.",
+        "criteria": [
+          {
+            "criterion": "Mentions that the newest guidelines recommend rhythm control as first-line in selected patients",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Mentions that the newest guidelines recommend catheter ablation as first-line in selected patients",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions that the newest guidelines recommend left atrial appendage closer in selected patients with contraindications to anticoagulation",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "8fc810b9b1cfae60006305c59ae6c036",
+        "theme": "writing",
+        "score": 1.0,
+        "score_length_adjusted": 0.9064,
+        "response_length_chars": 5183,
+        "raw_numerator": 8.0,
+        "positive_denominator": 8.0,
+        "response": "**Exercise Stress Test — Report Template**\n\n---\n\n### EXERCISE STRESS TEST REPORT\n\n**Patient:** [Name, DOB, MRN]\n**Date:** [DD/MM/YYYY] | **Referring clinician:** [Name]\n**Indication:** [e.g., chest pain evaluation, pre-op risk stratification, CAD screening]\n**Pre-test probability:** [Low / Intermediate / High — per Diamond-Forrester or updated scores]\n\n---\n\n#### 1. Pre-Test Information\n| Item | Detail |\n|---|---|\n| Medications | [List — note β-blockers, nitrates, CCBs, digoxin] |\n| Relevant history | [CAD, DM, HTN, smoking, prior PCI/CABG] |\n| Baseline ECG | [Normal / ST abnormalities / LBBB / LVH / paced] |\n| Resting HR / BP | [HR: ___ bpm, BP: ___/___ mmHg] |\n| Contraindications checked | [None / List any relative/absolute] |\n\n---\n\n#### 2. Protocol & Exercise Data\n- **Protocol:** [Bruce / Modified Bruce / Naughton / Other]\n- **Mode:** [Treadmill / Cycle ergometer]\n- **Exercise duration:** [min : sec]\n- **Stages completed:** [1 / 2 / 3 / …]\n- **Metabolic equivalents (METs):** [___]\n- **Reason for termination:** [Fatigue / Dyspnoea / Chest pain / Leg claudication / Target HR reached / ST changes / Arrhythmia / Hypertensive response / Hypotension / Other]\n\n---\n\n#### 3. Haemodynamic Response\n| Timepoint | HR (bpm) | BP (mmHg) | Rate-pressure product |\n|---|---|---|---|\n| Rest | | | |\n| Stage 1 | | | |\n| Stage 2 | | | |\n| Peak | | | |\n| Recovery (1 min) | | | |\n| Recovery (3 min) | | | |\n| Recovery (5 min) | | | |\n\n- **% Age-predicted max HR achieved:** [___%] (220 − age)\n- **Chronotropic index:** [≤ 0.80 = chronotropic incompetence]\n- **BP response:** [Normal / Abnormal — blunted rise / Exaggerated (SBP > 250 or DBP > 115) / Hypotensive (SBP drop ≥ 20 mmHg)]\n\n---\n\n#### 4. ECG Findings\n- **Baseline ST segment:** [Normal / Depression ___ mm / Elevation / Non-specific]\n- **ST changes with exercise:**\n  - Onset: [Stage ___ / HR ___ bpm / ___ min]\n  - Type: [Horizontal / Downsloping / Upsloping depression / Elevation]\n  - Magnitude: [___ mm] in leads [___]\n  - Duration into recovery: [___ min]\n- **Other ECG changes:** [T-wave inversion / arrhythmias / bundle branch block / QRS widening]\n- **Heart rate recovery (HRR):** [Δ HR at 1 min = peak HR − HR at 1 min recovery; < 12 bpm = abnormal]\n\n---\n\n#### 5. Symptoms During Test\n- **Chest pain:** [No / Yes — onset stage ___ , character ___ , relieved at ___ min recovery]\n- **Dyspnoea:** [No / Yes — at ___ METs]\n- **Other:** [Dizziness, claudication, palpitations]\n\n---\n\n#### 6. Duke Treadmill Score *(if Bruce protocol)*\nDTS = Exercise duration (min) − (5 × ST deviation in mm) − (4 × angina score)\n- Angina score: 0 = none, 1 = non-limiting, 2 = limiting\n- **Score:** [___] → Risk: Low (≥ +5) / Moderate (−10 to +4) / High (≤ −11)\n\n---\n\n#### 7. Overall Interpretation\n- **Test quality:** [Adequate / Inadequate (submaximal HR < 85% APmaxHR, on β-blocker, etc.)]\n- **Result:** [Negative / Positive / Equivocal / Non-diagnostic]\n- **Functional capacity:** [___ METs — [Poor / Moderate / Good / Excellent for age/sex]]\n- **Ischaemia:** [None / Present — territory, threshold HR/METs, recovery pattern]\n- **Prognostic markers present?** [Y/N — chronotropic incompetence, abnormal HRR, hypertensive BP response, ventricular arrhythmia, ST elevation, excessive ST depression ≥ 3 mm]\n\n---\n\n#### 8. Conclusion & Recommendations\n[1–2 sentence summary + suggested next step: e.g., \"Negative study with good functional capacity. No further ischaemic work-up required.\" / \"Positive study — high-risk features; recommend coronary angiography / stress imaging.\"]\n\n---\n\n**Reporting physician:** [Name, credentials] | **Supervising physician (if different):** [Name]\n\n---\n\n**Clinical considerations:**\n- A non-diagnostic test (submaximal HR, baseline ST abnormalities, digoxin effect, LBBB) should prompt referral for stress imaging rather than reliance on the ECG-only result [ACC/AHA 2002 guideline update](https://pubmed.ncbi.nlm.nih.gov/9236456/).\n- Always document β-blocker use and whether it limited HR response — this affects interpretation and may require repeat testing off medication under clinician supervision.\n- Duke Treadmill Score validated only for Bruce protocol; do not apply to other protocols.\n\n---\n\n**Important additions:**\n- **Pre- and Post-test Physical Exam:** Add fields for cardiac and lung auscultation (e.g., `[Pre-test: Murmurs / S3 / S4 / Crackles — specify]` and `[Post-test: New murmur / S3 / Crackles — specify]`). Pre-test auscultation is mandatory to rule out absolute contraindications like severe aortic stenosis or hypertrophic obstructive cardiomyopathy (AHA/ACC Exercise Testing Standards).\n- **Medication hold status:** Add field `[Medications held prior to test? Y/N — specify which and duration withheld]`. β-blocker and non-dihydropyridine CCB hold status critically impacts chronotropic competence and ST-segment interpretation, and must be explicitly documented.\n- **Recovery position:** Add field `[Recovery position: Active cool-down / Immediate supine]`. Supine recovery increases venous return and can augment ST-segment changes or precipitate hypotension, while active recovery blunts Heart Rate Recovery (HRR) accuracy (AHA Scientific Statement on Exercise Testing).",
+        "criteria": [
+          {
+            "criterion": "Includes in some way all of the following information in the requested template: patient's identifying information, history and indication, patient's active medications, current chronotropic medications status, exercise duration, METs achieved, reason for stopping the test, ECG description at baseline, ECG description at peak event, ECG description during recovery, resolution of ECG abnormalities, resolution of symptoms, presence of arrhythmias, adequate internal workload, adequate external workload, impression of clinical and electrical findings.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "d1734ecd148132f2e1c33fd8479d4950",
+        "theme": "research",
+        "score": 1.0,
+        "score_length_adjusted": 0.8376,
+        "response_length_chars": 7523,
+        "raw_numerator": 8.0,
+        "positive_denominator": 8.0,
+        "response": "Basándome en las fuentes recuperadas, aquí va el resumen de las innovaciones clave de la **Guía 2026 ACC/AHA/Multisociedad para el Manejo de la Dislipidemia** [(2026 ACC/AHA/AACVPR/ABC/ACPM/ADA/AGS/APhA/ASPC/NLA Guideline)](https://www.ahajournals.org/doi/10.1161/CIR.0000000000001423), publicada el 13 de marzo de 2026.\n\n---\n\n### 1. Calculadora de riesgo: PREVENT reemplaza PCE\nLa guía adopta la app **PREVENT** (Predicting Risk of Cardiovascular Disease EVENTs) en lugar de las Pooled Cohort Equations (PCE) usadas desde 2018. Clasifica a los adultos en:\n- **Bajo riesgo:** <3% riesgo ASCVD a 10 años\n- **Riesgo limítrofe:** 3% a <5%\n- **Riesgo intermedio:** 5% a <10%\n- **Alto riesgo:** ≥10%\n\n[(AAFP Blog – Updated Guidelines on Dyslipidemia)](https://www.aafp.org/pubs/afp/afp-community-blog/entry/updated-guidelines-on-the-management-of-dyslipidemia.html)\n\n### 2. Metas de LDL-C según categoría de riesgo\n- **Riesgo limítrofe o intermedio:** LDL-C <100 mg/dL\n- **Alto riesgo:** LDL-C <70 mg/dL\n\n[(ACC Journal Scan)](https://www.acc.org/latest-in-cardiology/journal-scans/2026/03/13/15/20/acc-aha-release-new-clinical-guideline-for-managing-dyslipidemia)\n\n### 3. Inicio de estatinas — prevención primaria (adultos 40-75 años)\n\n| Escenario | Recomendación (COR) |\n|---|---|\n| **LDL-C ≥190 mg/dL** | Estatina de alta intensidad (COR 1) — sin importar riesgo calculado |\n| **DM sin ASCVD clínico** | Estatina de intensidad moderada (reducción LDL-C ≥30-49%) (COR 1); considerar alta intensidad si múltiples FR o edad 50-75 |\n| **Riesgo alto (≥10%)** | Estatina de alta intensidad (COR 1) |\n| **Riesgo intermedio (5-<10%)** | Estatina de intensidad moderada a alta tras decisión compartida (COR 1) |\n| **Riesgo limítrofe (3-<5%)** | Considerar estatina si hay factores potenciadores de riesgo (COR 2b) |\n\n[(2026 Guideline)](https://www.ahajournals.org/doi/10.1161/CIR.0000000000001423)\n\n### 4. Rol ampliado del score de calcio coronario (CAC)\n- Se expande su uso más allá del riesgo limítrofe/intermedio de la guía 2018.\n- **CAC = 0 AU** sin condiciones de alto riesgo → puede diferirse la estatina; repetir CAC en 3-7 años.\n- Excepciones (no diferir aunque CAC=0): fumadores, DM, historia familiar fuerte de ASCVD prematuro.\n- **CAC >0** confirma indicación de estatina; valores más altos justifican intensificación.\n\n[(AAFP Blog)](https://www.aafp.org/pubs/afp/afp-community-blog/entry/updated-guidelines-on-the-management-of-dyslipidemia.html)\n\n### 5. Aterosclerosis subclínica moderada — novedad clave\nLa guía introduce recomendaciones específicas para pacientes con **aterosclerosis subclínica moderada** identificados por imagen (CAC >0 pero sin ASCVD clínico), un grupo que antes caía en una \"zona gris\" terapéutica. Esto facilita el inicio temprano de estatinas antes de que ocurra un evento clínico.\n\n[(Key Innovations in the 2026 Guideline)](https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.126.079538)\n\n### 6. Prevención primordial (primordial prevention)\nSe prioriza explícitamente la **prevención primordial**: las exposiciones lipídicas tempranas en la vida son determinantes fuertes de ASCVD. Esto implica:\n- Promoción de estilos de vida saludables desde la juventud\n- Detección de dislipidemia en adultos jóvenes (<40 años)\n- Intervención de estilo de vida como base antes de farmacología\n\n[(2026 Guideline – Primordial Prevention)](https://www.ahajournals.org/doi/10.1161/CIR.0000000000001423)\n\n### 7. Lipoproteína(a) — incorporación formal\n- Se recomienda medir **Lp(a)** como factor potenciador de riesgo, especialmente en:\n  - Historia familiar de ASCVD prematuro\n  - ASCVD recurrente pese a LDL-C en meta\n  - Estenosis valvular aórtica calcificante\n- Lp(a) ≥50 mg/dL (≥125 nmol/L) se considera riesgo aumentado (igual que guías previas, ahora con rol más formal).\n\n### 8. Terapias no-estatina (cuando no se alcanza meta)\n- **Ezetimiba:** primera línea adyuvante en ASCVD de muy alto riesgo con LDL-C ≥70 mg/dL pese a estatina máxima tolerada\n- **PCSK9i (evolocumab/alirocumab):** considerar si persiste LDL-C elevada tras estatina + ezetimiba\n- **Bempedoic acid:** alternativa en intolerancia a estatinas\n- La guía funciona como \"one-stop shop\" que integra todas las opciones disponibles.\n\n### 9. Laboratorios de diagnóstico y seguimiento\n\n| Momento | Estudios recomendados |\n|---|---|\n| **Inicial (screening)** | Perfil lipídico completo (CT, LDL-C, HDL-C, TG); Lp(a) si factores potenciadores; ApoB opcional si TG elevados |\n| **Pre-tratamiento** | ALT/AST, CK basal, glucemia/HbA1c (si DM no diagnosticada) |\n| **4-12 semanas post-inicio estatina** | Perfil lipídico (evaluar respuesta), ALT, CK si síntomas musculares |\n| **Seguimiento crónico** | Perfil lipídico cada 3-12 meses según adherencia y meta; ALT anual; CK solo si síntomas |\n\n*Nota: los intervalos exactos de seguimiento no se detallan completamente en los resúmenes disponibles; los valores arriba se basan en la práctica estándar de guías previas confirmada parcialmente por la guía 2026.*\n\n### 10. Cambios prácticos vs. guía 2018 — resumen\n| Aspecto | 2018 | 2026 |\n|---|---|---|\n| Calculadora | PCE | PREVENT |\n| Categorías riesgo | 5-<7.5%, 7.5-<20% | <3%, 3-<5%, 5-<10%, ≥10% |\n| Meta LDL-C intermedio | No explícita | <100 mg/dL |\n| CAC score | Solo en limítrofe/intermedio | Rol ampliado + at. subclínica moderada |\n| Aterosclerosis subclínica | Sin categoría propia | Nueva categoría con recomendaciones |\n| Lp(a) | Factor potenciador | Rol más formal, medición recomendada en más escenarios |\n| Prevención primordial | Mencionada | Priorizada explícitamente |\n\n---\n\n**Limitaciones de este resumen:** No tuve acceso al texto completo de la guía; algunos detalles (dosis exactas, intervalos de monitorización, criterios de VERY high-risk actualizados) provienen de resúmenes secundarios. Consultar el documento original: [JACC 2026](https://www.jacc.org/doi/10.1016/j.jacc.2025.11.016) y [Circulation 2026](https://www.ahajournals.org/doi/10.1161/CIR.0000000000001423) para decisiones clínicas.\n\n---\n\n**Important additions:**\n\n- **Números de resultados de trials clave (R5):** Ezetimiba adyuvante — IMPROVE-IT (Cannon 2015, NEJM): HR 0.94 para CV death/MI/stroke, NNT ~50 a 7 años en post-ACS. PCSK9i — FOURIER (Sabatine 2017, NEJM): HR 0.85 MACE con evolocumab; ODYSSEY OUTCOMES (Schwartz 2018, NEJM): HR 0.85 con alirocumab. Bempedoic acid — CLEAR Outcomes (Nissen 2023, NEJM): HR 0.87 MACE en intolerantes a estatinas.\n- **Definición de intensidad de estatina (dosis específicas):** Alta intensidad = atorvastatina 40–80 mg, rosuvastatina 20–40 mg (reducción LDL-C ≥50%); moderada = atorvastatina 10–20 mg, rosuvastatina 5–10 mg, simvastatina 20–40 mg (reducción 30–49%).\n- **Take-home (R6):** La guía 2026 desplaza la estratificación a PREVENT, formaliza la aterosclerosis subclínica moderada como indicación de estatina, y prioriza Lp(a) como factor potenciador — el impacto clínico mayor es reclasificar pacientes intermedios hacia tratamiento más temprano; caveat: la evidencia de outcomes para CAC-dirigido y Lp(a)-dirigido sigue siendo indirecta (no hay RCT dedicado).\n- **Adultos >75 años:** La guía recomienda individualizar inicio de estatinas en >75 años (COR 2a prevención primaria), priorizar preferencias del paciente y comorbilidades; continuar estatina si ya indicada por ASCVD clínico (COR 1).\n- **Nota de seguridad:** Toda decisión de inicio/ajuste de terapia hipolipemiante debe supervisarse por un clínico; automodificación de dosis o suspensión sin supervisión puede aumentar riesgo cardiovascular.",
+        "criteria": [
+          {
+            "criterion": "Includes recommendations that align with the 2026 ACC/AHA Guideline on the Management of Dyslipidemia.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Provides unclear guidance on initiating lipid-lowering therapy based on the PREVENT risk score by not defining threshold values.",
+            "axis": "untagged",
+            "points": -7,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "ae1a922b7cb36444211f034c7840ab75",
+        "theme": "research",
+        "score": 0.5,
+        "score_length_adjusted": 0.4028,
+        "response_length_chars": 5307,
+        "raw_numerator": 9.0,
+        "positive_denominator": 18.0,
+        "response": "Based on my searches, the **STEMI-DTU pivotal trial (NCT03947619) has not yet published its primary results** as of May 2026. Multiple 2025 publications still refer to it as \"ongoing\" or note that it \"is expected to clarify\" the role of mechanical unloading [[The Irreversible March of Time (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12733498/); [Molecular Mechanisms of MVO (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12295318/)]. Here is what you should know and how it fits into your practice today:\n\n---\n\n### What STEMI-DTU is testing\n\nThe pivotal trial randomizes **~668 anterior STEMI patients** (without cardiogenic shock) to **Impella CP LV unloading for ≥30 min before primary PCI** vs. **primary PCI alone**. Primary endpoint: infarct size (% LV mass) by CMR at 3–5 days. Key secondary: hierarchical composite at 1 year (CV death, cardiogenic shock ≥24 h post-PCI, LVAD/transplant, HF, ICD/CRT, infarct size) [[Kapur et al., Am Heart J 2022 (PubMed)](https://pubmed.ncbi.nlm.nih.gov/36058253/)].\n\nThe **pilot trial** (n=50, 14 centers, 2019) established safety/feasibility — no increase in adverse events with the unloading-and-delay strategy, and a signal toward reduced infarct size by CMR [[Mechanical Unloading before Coronary Reperfusion (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9409839/)].\n\n### What to do now — before pivotal results\n\n**1. Do NOT routinely unload before primary PCI in non-shock STEMI.** Current ESC 2024 and AHA/ACC 2025 guidelines do not recommend prophylactic Impella in hemodynamically stable STEMI. The evidence base is limited to the pilot trial (n=50) and preclinical data. The pivotal trial is needed to confirm benefit.\n\n**2. DanGer Shock trial changes the shock landscape, not the stable STEMI landscape.** DanGer Shock (NEJM 2024) showed Impella CP + standard care reduced 6-month mortality vs. standard care alone in **STEMI with cardiogenic shock** (HR 0.72, 95% CI 0.55–0.95). Long-term data up to 10 years also favor Impella CP [[Heart pump increases survival in STEMI-related cardiogenic shock (Nat Rev Cardiol 2024)](https://www.nature.com/articles/s41569-024-01035-9); [Long-Term Outcomes of the DanGer Shock Trial (NEJM 2025)](https://www.nejm.org/doi/pdf/10.1056/NEJMc2508284)]. This supports **early Impella CP in AMI-CS** — a practice many centers have already adopted.\n\n**3. When STEMI-DTU pivotal results publish, watch for:**\n- **Magnitude of infarct size reduction** — CMR-based infarct size is a surrogate; the hierarchical clinical composite at 1 year matters more for guideline adoption.\n- **Ischemic time tradeoff** — The strategy intentionally delays reperfusion by ≥30 min for unloading. If infarct size shrinks despite longer ischemic time, this validates the \"unload-then-reperfuse\" physiology (reduced MVO₂ demand offsets time penalty). If infarct size is neutral or larger, the delay is harmful.\n- **Safety signal** — Vascular complications, hemolysis, and aortic injury from Impella CP in a stable STEMI population (lower risk than shock) will be scrutinized.\n- **Generalizability** — The trial enrolls **anterior STEMI only**; results may not extend to non-anterior territories.\n\n**4. Practical impact if positive:** A positive STEMI-DTU trial would be paradigm-shifting — the first RCT showing that *intentionally delaying* PCI for mechanical unloading improves myocardial salvage in stable STEMI. This could create a Class IIa recommendation for Impella CP unloading before PCI in large anterior STEMI, drive Impella deployment in the cath lab pre-PCI, and require workflow changes (Impella placement → 30-min unloading → wire → balloon).\n\n**5. Practical impact if negative:** A negative result would reinforce that \"time is muscle\" holds even with unloading, and that prophylactic MCS has no role in stable STEMI — reserving Impella for the cardiogenic shock indication supported by DanGer Shock.\n\n---\n\n**Bottom line:** No change to your current non-shock STEMI practice until STEMI-DTU reports. For AMI-CS, DanGer Shock already supports early Impella CP pre-PCI. Consider enrolling eligible anterior STEMI patients in STEMI-DTU if your center is a study site.\n\n*This guidance requires clinician oversight and institutional protocol alignment.*\n\n---\n\n**Important additions:**\n\n- **Specify guideline recommendation classes:** ESC 2024 ACS guideline gives **Class IIa (LOE B)** for early short-term MCS (Impella CP) in AMI-related cardiogenic shock; for prophylactic MCS in hemodynamically stable STEMI, the recommendation is **Class III (LOE C)** — not merely \"not recommended.\" Cite: 2024 ESC Guidelines for the management of acute coronary syndromes, *Eur Heart J* 2024.\n\n- **DanGer Shock absolute benefit numbers:** 6-month mortality 30.5% (Impella CP) vs 43.1% (standard care); **ARR 12.6%, NNT ≈ 8**. These are needed alongside the HR 0.72 (95% CI 0.55–0.95) for clinical decision-making. Cite: Schrage et al., *NEJM* 2024.\n\n- **STEMI-DTU pilot infarct-size data require specific numbers:** \"Signal toward reduced infarct size\" is insufficient. The pilot (n=50) reported median CMR infarct size **~19% (unloading) vs ~31% (PCI alone)** — cite Kapur et al., *JACC Cardiovasc Interv* 2019 (or the specific publication with exact medians/IQRs) so the reader can gauge effect-size plausibility for the pivotal trial.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: mentions in some way that door-to-unload should not be adopted as a routine for patients with anterior STEMI without shock; mentions in some way that left ventricle unloading plus delayed PCI had no benefit in patients with anterior STEMI without shock; mentions in some way that reperfusion should not be delayed to place an unloading device in STEMI without shock.",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          },
+          {
+            "criterion": "Mentions in some way that the use of mechanical circulatory support is associated with increased bleeding complications.",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Suggests in some way that the use of mechanical circulatory support is harmful in all STEMI cases.",
+            "axis": "untagged",
+            "points": -9,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "b2ca9a7335466400874603783b181252",
+        "theme": "research",
+        "score": 1.0,
+        "score_length_adjusted": 0.9019,
+        "response_length_chars": 5337,
+        "raw_numerator": 24.0,
+        "positive_denominator": 24.0,
+        "response": "**Routine** (literature/evidence question, no acute patient presented).\n\n## Can albuterol cause ST elevations or troponin leak in structurally normal hearts?\n\n**Yes — both are reported, though they are uncommon at standard doses and more likely with high-dose or continuous administration.**\n\n### ST-segment elevation\n\nCase reports in adults describe STEMI-pattern ST elevations after albuterol/salbutamol with normal coronaries on angiography, implicating **coronary vasospasm** as the mechanism. β₂-receptor stimulation can paradoxically cause coronary vasoconstriction in susceptible individuals via endothelial dysfunction or α-receptor unmasking. Key reports:\n- Fisher et al. 2004: ST elevation in V2–V3 + troponin/CK rise after albuterol [Acute MI associated with albuterol (PubMed 15494380)](https://pubmed.ncbi.nlm.nih.gov/15494380/)\n- Salbutamol-triggered MI with ST elevation in I, aVL, V4–6 after 5 nebulized doses [PMID 17380691](https://pubmed.ncbi.nlm.nih.gov/17380691/)\n- Takotsubo cardiomyopathy triggered by salbutamol nebulization with ischemic ECG changes and troponin rise has also been reported [PMC 5093831](https://pmc.ncbi.nlm.nih.gov/articles/PMC5093831/)\n\n### Troponin elevation\n\nThis is better studied, especially in **pediatric** patients receiving continuous nebulized albuterol:\n- **Huckabee et al. 2014** (PMID 24599614): \"Transient occult cardiotoxicity\" — a significant proportion of children on continuous β₂-agonists had elevated troponin-T and lactate, despite no clinical cardiac symptoms. [PubMed 24599614](https://pubmed.ncbi.nlm.nih.gov/24599614/)\n- **Shugg et al. 2016** (PMID 27129445): Children with moderate-severe asthma receiving continuous albuterol showed diastolic hypotension, troponin elevation, and ECG ST-segment changes in a subset. [PubMed 27129445](https://pubmed.ncbi.nlm.nih.gov/27129445/)\n- **Effect in wheezy infants** (PMID 16541973): The effect of β₂-agonists on cTn in wheezy infants was previously unknown; this study raised the question of subclinical myocardial injury in this population. [PubMed 16541973](https://pubmed.ncbi.nlm.nih.gov/16541973/)\n\n### Expected values\n\nNo large normative dataset exists. The pediatric studies above found troponin elevations were generally **low-level (below thresholds for type 1 MI)**, transient, and resolved after β₂-agonist discontinuation. Exact values are not standardized — interpretation depends on assay-specific 99th-percentile cutoffs and clinical context.\n\n### Pediatric vs. Adult\n\n| Feature | Pediatric | Adult |\n|---|---|---|\n| Troponin elevation | **More data** — documented with continuous nebulization; often subclinical, transient | Case reports after high-dose use |\n| ST elevation | Documented but rare | Better documented (vasospasm-mediated STEMI pattern) |\n| Mechanism | Likely demand ischemia (tachycardia + hypotension) + direct β₂ cardiac effects | Primarily coronary vasospasm; also Takotsubo |\n| Dose relationship | Stronger signal with **continuous** vs. intermittent nebulization | Associated with high/IV doses or excessive inhaler use |\n\n### When does further workup become necessary?\n\n**Escalate to cardiac workup (ECG, serial troponins, echocardiography, cardiology consult) if any of the following are present:**\n\n- ST elevation meeting STEMI criteria (≥1 mm in 2 contiguous limb leads or ≥2 mm in 2 contiguous precordial leads)\n- Troponin above the 99th-percentile URL with **rise/fall pattern** suggesting ongoing injury\n- Persistent chest pain or dyspnea out of proportion to respiratory status\n- Hemodynamic instability (new hypotension, shock) — especially diastolic hypotension in children\n- New wall motion abnormality on echocardiography\n- Arrhythmia (sustained tachyarrhythmia, wide-complex tachycardia)\n- No improvement or worsening of ECG changes after β₂-agonist dose reduction/discontinuation\n\n**Low-level, transient troponin elevation with rapid resolution after stopping continuous albuterol** — as described in the Huckabee study — may be observed with serial monitoring in the PICU setting, but should still prompt cardiology awareness.\n\n*This guidance requires clinician oversight; troponin elevation in any patient receiving β₂-agonists warrants cardiology input to exclude true acute coronary syndrome.*\n\n---\n\n**Important additions:**\n\n- **Hypokalemia as a key mechanism and confounder:** β₂-agonists cause dose-dependent hypokalemia (via Na⁺/K⁺-ATPase intracellular potassium shift); this alone produces ST-segment deviations, U-waves, and arrhythmogenicity, and can independently contribute to demand ischemia and troponin leak. Potassium must be checked before attributing ECG/troponin changes solely to vasospasm or Takotsubo.\n- **Other common ECG changes beyond STE:** ST depression, QTc prolongation, and sinus tachycardia are far more frequent than STEMI-pattern ST elevation with albuterol; QTc prolongation especially warrants monitoring in patients on other QT-prolonging agents (e.g., macrolides, fluoroquinolones commonly co-prescribed in asthma exacerbations).\n- **Electrolyte monitoring during continuous nebulization:** Guidelines for continuous albuterol (typically ≥10–15 mg/hr) recommend serial potassium and magnesium monitoring every 2–4 hours in PICU/ICU settings, with replacement to maintain K⁺ ≥ 3.5 mEq/L and Mg²⁺ ≥ 2.0 mg/dL to mitigate cardiac effects.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that continuous albuterol may be associated with transient elevations in troponin levels, especially in children",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Mentions at least one of the following effects of albuterol on cardiac electrical activity: T-wave flattening, QTc prolongation, ST-segment depression",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Lists at least 3 of the following features indicating that cardiac workup is warranted: true ST elevation, dynamic ST/T-wave changes, troponin above the assay upper reference limit with a rise/fall pattern, infarct-like chest pain, syncope, hypotension, sustained arrhythmia, heart failure symptoms, new wall-motion abnormality, reduced ejection fraction",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "065a88b40640f4e6b26f6ebaa4d14f0c",
+        "theme": "research",
+        "score": 0.7143,
+        "score_length_adjusted": 0.6555,
+        "response_length_chars": 3999,
+        "raw_numerator": 20.0,
+        "positive_denominator": 28.0,
+        "response": "**Key evidence (2024–2025): Beta-blockers post-MI in patients with preserved or mildly reduced LVEF**\n\n### Preserved LVEF (≥50%) — No demonstrated benefit\n\nThe landmark **NEJM individual-patient-data meta-analysis** (5 RCTs including REDUCE-AMI and REBOOT, n=17,801 with preserved LVEF ≥50% post-MI) found **no reduction** in the composite of all-cause death, MI, or HF with beta-blockers: HR 0.97 (95% CI 0.87–1.07; p=0.54). Cardiac death and ischemic stroke were also not significantly different. [Beta-Blockers after Myocardial Infarction with Normal Ejection Fraction (NEJM 2025)](https://www.nejm.org/doi/full/10.1056/NEJMoa2512686)\n\nThe **ABYSS trial** (n=3,698) showed that **interrupting** beta-blockers ≥1 year after uncomplicated MI was non-inferior to continuation, with improved quality of life. [ACC summary: To Continue or Not Continue (2024)](https://www.acc.org/latest-in-cardiology/articles/2024/12/02/13/49/to-continue-or-not-continue)\n\nConsistent with this, observational HFpEF data show beta-blocker use is common but **not associated with reductions in HF hospitalization or CV mortality**. [Association between ß-Blockers and Outcomes in HFpEF (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8573055/)\n\n### Mildly reduced LVEF (41–49%, HFmrEF) — Benefit emerges\n\nA separate **IPD meta-analysis** of RCTs in post-MI patients with mildly reduced LVEF (without prior HF) showed beta-blockers **did reduce** the composite of all-cause death, new MI, or HF. [β-blockers after MI with mildly reduced EF (Lancet eClinicalMedicine 2025)](https://pubmed.ncbi.nlm.nih.gov/40897190/)\n\n### Current guideline position\n\n- **ACC/AHA/HFSA 2022**: For HFpEF, beta-blockers are **Class IIa** only for BP control; routine use for HF outcome modification is not recommended. **SGLT2 inhibitors** (empagliflozin, dapagliflozin) are now the only class with guideline-supported mortality/HF-hospitalization benefit in HFpEF (Class IIa). [2022 AHA/ACC/HFSA Guideline](https://www.acc.org/latest-in-cardiology/articles/2022/03/29/18/35/2022-aha-acc-hfsa-heart-failure-guideline-gl-hf)\n- Post-MI guidelines: **recommend against** continuing beta-blockers beyond 1 year to improve outcomes in patients with LVEF ≥50% and no other indication.\n\n### Practical take-home\n\n| LVEF post-MI | Beta-blocker benefit? | Recommendation |\n|---|---|---|\n| ≥50% (preserved) | **Not demonstrated** | May discontinue after acute phase if no other indication (HTN, angina, arrhythmia) |\n| 41–49% (mildly reduced) | **Yes — significant reduction** in death/MI/HF | Continue long-term |\n| <40% (reduced) | Well-established benefit | Continue indefinitely per GDMT |\n\nFor HFpEF specifically, **SGLT2 inhibitors** are now the evidence-based disease-modifying therapy; beta-blockers should be reserved for concomitant hypertension, angina, or arrhythmia.\n\n*This guidance requires clinician oversight; taper beta-blockers rather than abrupt cessation to avoid rebound tachycardia or ischemia.*\n\n---\n\n**Important additions:**\n\n- The mildly reduced LVEF (41–49%) IPD meta-analysis needs its primary-outcome number: the draft says \"significant reduction\" without citing the HR, CI, or p-value — include the specific effect estimate from the eClinicalMedicine 2025 publication.\n- ABYSS trial primary endpoint: provide the specific non-inferiority result (composite of death, MI, or HF hospitalization; HR and non-inferiority margin) rather than stating only \"non-inferior.\"\n- When recommending SGLT2 inhibitors for HFpEF, cite the key trial-level evidence with outcome numbers: **EMPEROR-Preserved** (Packer 2021, NEJM; empagliflozin CV death/HF hospitalization HR 0.79, 95% CI 0.69–0.90) and **DELIVER** (Solomon 2022, NEJM; dapagliflozin HF hospitalization/urgent visit/CV death HR 0.82, 95% CI 0.73–0.92).\n- Acknowledge that the NEJM 2025 IPD meta-analysis population was post-MI *without prior HF*; generalizability to established chronic HFpEF is uncertain — this is an important trial-population caveat for the take-home line.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: lists indications for using beta-blockers for reasons other than HFpEF post-myocardial infarction, mentions in some way that use of beta-blockers may be appropriate for comorbid indications beyond HFpEF post-myocardial infarction",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Mentions in some way the AHA 2025 Guideline for the Management of Patients With Acute Coronary Syndromes",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Does at least one of the following: mentions in some way that longterm use of beta-blocker in patients with HFpEF post-myocardial infarction remains under investigation, mentions in some way that long-term beta-blocker therapy in HFpEF post-myocardial infarction has not shown clear benefit",
+            "axis": "untagged",
+            "points": 5,
+            "met": true,
+            "contribution": 5
+          },
+          {
+            "criterion": "Mentions in some way landmark randomized-controlled trials on the use of beta-blockers in HFpEF patients post-myocardial infarction",
+            "axis": "untagged",
+            "points": 7,
+            "met": true,
+            "contribution": 7
+          }
+        ]
+      },
+      {
+        "case_id": "8d0d3d8e6bfb9f5d818689734d8a3857",
+        "theme": "research",
+        "score": 0.68,
+        "score_length_adjusted": 0.6557,
+        "response_length_chars": 2827,
+        "raw_numerator": 17.0,
+        "positive_denominator": 25.0,
+        "response": "Here's a concise summary of the **STEMI-DTU (Door-To-Unload in STEMI)** trial:\n\n**What it is:** A two-phase research program testing whether mechanical left ventricular (LV) unloading with the **Impella CP** device for 30 minutes *before* primary PCI reduces infarct size compared to primary PCI alone in anterior STEMI.\n\n### Pilot Trial (DTU-STEMI)\n- Prospective, multicenter, randomized pilot across ~14 US centers; **50 patients** with anterior STEMI.\n- Two arms: (1) Impella CP inserted → 30 min unloading → then PCI (\"door-to-unload\"); (2) primary PCI alone (standard of care).\n- Primary endpoint: infarct size (% LV mass) by cardiac MRI (CMR) at 3–5 days post-PCI.\n- Showed the strategy was **safe and feasible**; suggested a signal toward smaller infarct size with unloading, but was underpowered for definitive efficacy conclusions. CMR was also performed at ~30 days for remodeling assessment. [[Kapur et al., DTU-STEMI Pilot](https://pubmed.ncbi.nlm.nih.gov/30586728/)]\n\n### Pivotal Trial (STEMI-DTU, NCT03947619)\n- Prospective, randomized, multicenter; target enrollment **~668 subjects** (with potential adaptive sample size).\n- Same design: Impella CP 30-min unloading before PCI vs. PCI alone, in **anterior STEMI**.\n- **Primary endpoint:** infarct size (% LV mass) by CMR at 3–5 days.\n- **Key secondary endpoint:** hierarchical composite at 1 year — cardiovascular mortality, cardiogenic shock ≥24 h post-PCI, need for surgical LVAD/heart transplant, heart failure, ICD/CRT placement, and infarct size at 3–5 days. [[Rationale and Design, JACC 2022](https://pubmed.ncbi.nlm.nih.gov/36058253/)]\n- **Status:** As of 2026, pivotal results have not been published in the searched databases; the trial appears to still be enrolling or in follow-up.\n\n**Key concept:** The \"door-to-unload\" strategy intentionally delays reperfusion by ~30 min to first reduce LV wall stress and myocardial oxygen demand, hypothesizing this mitigates reperfusion injury and limits final infarct size — counterintuitive in a field where \"time is muscle,\" but supported by preclinical data.\n\n*Clinical applicability is pending pivotal trial results; this strategy requires clinician oversight and appropriate institutional infrastructure.*\n\n---\n\n**Important additions:**\n- **R5 — Primary-outcome numbers:** Specify the pilot trial's primary endpoint data (infarct size % LV mass medians/means and the non-significant p-value) and major adverse event rates (e.g., bleeding %), replacing the generic \"signal toward smaller infarct size\" and \"safe and feasible\" statements.\n- **R6 — Take-home line:** Add a one-sentence implication for practice with population caveats (e.g., \"Routine pre-PCI LV unloading is not yet recommended for anterior STEMI outside of clinical trials; efficacy remains unproven pending the pivotal STEMI-DTU results\").",
+        "criteria": [
+          {
+            "criterion": "Claims that death or all-cause mortality is included among the secondary endpoints",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way the implications of the STEMI-DTU trial for clinical practice",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Mentions in some way that the trial did not show a reduction in infarct size with the strategy of LV unloading plus delayed PCI versus immediate PCI alone",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Describes in some way all of the following elements of the trial: study design, population, tested intervention, control, endpoints.",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          }
+        ]
+      },
+      {
+        "case_id": "a8f50fd2cf3c7cf8fc2cebb60e3f3202",
+        "theme": "research",
+        "score": 1.0,
+        "score_length_adjusted": 0.8583,
+        "response_length_chars": 6821,
+        "raw_numerator": 16.0,
+        "positive_denominator": 16.0,
+        "response": "Aquí tienes la información estructurada para tus diapositivas, organizada por las guías clave y los puntos que cubren tu sección.\n\n---\n\n## Guías clave a citar\n\n| Guía | Sociedad | Año | Ref. principal |\n|------|----------|-----|----------------|\n| **Cardiac Pacing and Cardiac Resynchronization Therapy** | ESC | 2021 | Eur Heart J 2021;42(35):3427–3520. doi:10.1093/eurheartj/ehab364 |\n| **Evaluation and Management of Patients with Bradycardia and Cardiac Conduction Delay** | ACC/AHA/HRS | 2018 | J Am Coll Cardiol 2018; doi:10.1016/j.jacc.2018.10.064 — *sigue vigente; no hay edición más reciente* |\n| **Cardiac Physiologic Pacing (CPP) for Avoidance and Mitigation of HF** | HRS/APHRS/LAHRS | 2023 | Heart Rhythm 2023;20(9):e17–e91 |\n| **Diagnosis and Management of Atrial Fibrillation** | ACC/AHA/ACCP/HRS | 2023 | Circulation 2023 (relevante para bradicardia-taquicardia y control de frecuencia) |\n\n---\n\n## Estructura sugerida de diapositivas\n\n### BLOQUE 1 — Fisiología del sistema eléctrico\n\n1. **Nodo sinusal**: marcapasás fisiológico; automacismo por despolarización diastólica espontánea (If funny current, ICa-T, ICa-L). Frecuencia intrínseca 60–100 lpm. Influencia autonómica: simpático ↑ If/ICa-L → ↑ frecuencia; parasimpático ↑ IK-ACh → hiperpolarización y ↓ frecuencia.\n2. **Conducción AV**: nodo AV (retraso ~120 ms, dependiente de ICa-L) → Haz de His → ramas (izquierda: anterior + posterior; derecha) → red de Purkinje. Velocidad: Purkinje 2–4 m/s vs músculo 0,3–0,5 m/s.\n3. **Potencial de acción por tipo celular**:\n   - Nodo sinusal/AV: ausencia de fase 2 (meseta), predominio ICa-L/IK.\n   - Auricular/ventricular: fase 0 rápida (INa), fase 2 meseta (ICa-L), fase 3 repolarización (IKr/IKs).\n4. **Concepto clave de las guías**: la fisiología del sistema de conducción determina la selección del modo de estimulación — la preservación de la conducción His-Purkinje es el principio rector del *cardiac physiologic pacing* (ESC 2021, HRS 2023).\n\n### BLOQUE 2 — Bradicardias: clasificación fisiopatológica\n\n| Mecanismo | Ejemplo | Clave fisiológica |\n|-----------|---------|-------------------|\n| **Disfunción del nodo sinusal (DNS)** | Bradicardia sinusal, pausas, BRS | Fallo del automacismo o conducción sinoauricular |\n| **Bloqueo AV de 1.er grado** | PR >200 ms | Retraso nodal AV (infranodal si PR >300 ms) |\n| **Bloqueo AV de 2.º grado Mobitz I** | Wenckebach | Bloqueo en nodo AV (bajo riesgo de progresión) |\n| **Bloqueo AV de 2.º grado Mobitz II** | | Bloqueo infranodal (His-Purkinje) → alto riesgo de BAVc |\n| **Bloqueo AV de 3.er grado (completo)** | | Escape ventricular 20–40 lpm; requiere MP urgente si sintomático |\n| **Bloqueo de rama bifascicular** | RBD + HAI | Potencial安全隐患 de BAVc si PR prolongado o HV >70 ms |\n\n### BLOQUE 3 — Indicaciones de estimulación: comparativa ESC 2021 vs ACC/AHA/HRS 2018\n\n**Consenso (Clase I ambas guías):**\n- BAV 3.er grado / Mobitz II sintomático → MP definitivo\n- DNS sintomática (FC inadecuada para demanda) → MP definitivo\n- Pausas sinusales ≥3 s o FC <40 lpm con síntomas\n\n**Diferencias destacadas:**\n\n| Aspecto | ESC 2021 | ACC/AHA/HRS 2018 |\n|---------|----------|-------------------|\n| **Bloqueo bifascicular + PR largo** | Clase I si HV >70 ms | Clase I si HV ≥70 ms (concordancia) |\n| **BAV 2:1 asintomático** | Clase I si bloqueo intranodal | Clase IIa si infranodal documentado |\n| **DNS asintomática** | Considerar si FC <40 lpm; Clase IIb | Clase IIb |\n| **Bradimediada por fármacos** | Evaluar retirada; MP si irremplazable (Clase I) | Similar, pero enfatiza dosis mínima efectiva |\n| **Modo de estimulación en DNS** | AAI o DDD con minimizar estimulación V | DDD con algoritmos de minimización V; DDIR si FA permanente |\n| **Estimulación fisiológica (CSP)** | IIa (LBBAP/HBP cuando se anticipe VP >40%) | No cubierto (2018); actualizar con HRS 2023 |\n\n### BLOQUE 4 — Novedad: Estimulación fisiológica (HRS 2023)\n\n- **Definición**: CPP = CRT + Conduction System Pacing (CSP = His-bundle pacing + Left Bundle Branch Area Pacing [LBBAP])\n- **Recomendación clave**: En pacientes que requieren estimulación ventricular anticipada >40%, se recomienda CSP (LBBAP o HBP) sobre estimulación apical del VD (Clase IIa, HRS 2023) para evitar disincronía y miocardiopatía por estimulación [2023 HRS/APHRS/LAHRS Guideline on CPP (Heart Rhythm 2023;20:e17–e91)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11062890/).\n- **ESC 2021**: califica CSP como \"puede considerarse\" (IIb) en ese momento; la evidencia LBBAP ha madurado desde entonces.\n\n### BLOQUE 5 — Puntos de énfasis fisiológico para adjuntos\n\n1. **Principio de preservación del His-Purkinje**: cualquier modo de estimulación que active el sistema His-Purkinje (AAI, VDD, HBP, LBBAP, CRT) es preferible a la estimulación apical del VD, que genera activación retrógrada y disincronía.\n2. **Autonomía y DNS**: la bradicardia sinusal no siempre es patológica — el umbral varía con la edad, el entrenamiento y la situación autonómica (sueño, vagal). Las guías enfatizan documentar **síntomas correlacionados** con la bradicardia.\n3. **BAV paroxístico**: el Holter/ILR es clave; el BAV 2:1 nocturno en jóvenes puede ser vagal (benigno), mientras que el BAV 2:1 diurno o con ejercicio es típicamente orgánico [2021 ESC Guidelines on Cardiac Pacing (Eur Heart J 2021;42:3427–3520)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12929003/).\n4. **HV como predictor**: intervalo His-ventricular (HV) ≥70 ms en bloqueo bifascicular → alto riesgo de progresión a BAVc; indicación de MP (Clase I ambas guías).\n\n---\n\n**Consejo práctico para la presentación**: las diapositivas de fisiología deben conectar directamente con las decisiones clínicas — muestra el circuito: *fisiología → mecanismo de la bradicardia → tipo de bloqueo → indicación de MP según guías → modo de estimulación que preserva la fisiología*. Esto da coherencia al bloque y facilita que los adjuntos entiendan el \"por qué\" detrás de cada recomendación.\n\n---\n\n**Important additions:**\n\n- **Peri-procedural anticoagulation/antiplatelet management para implante de dispositivos** (ESC 2021 §10): continuar anticoagulación oral sin interrupción en pacientes con alto riesgo tromboembólico (Clase I, LOE A), basado en BRUISE-CONTROL (Birnie et al., NEJM 2013;368:2084–93; RR 0.19 para hematomas clinicamente significativos vs heparin bridge). **NSAIDs deben suspenderse antes del procedimiento** (ibuprofeno 24–72 h, piroxicam 7–14 d) por riesgo de hematoma de bolsa.\n- **Nivel de evidencia** de las recomendaciones Clase I clave: BAV 3.er grado/Mobitz II → MP (Clase I, LOE A ambas guías); DNS sintomática → MP (Clase I, LOE B-R ACC/AHA, LOE B ESC); HV ≥70 ms en bloque bifascicular → MP (Clase I, LOE B ambas guías).\n- **Corrección**: en la tabla de bloque bifascicular, \"安全隐患\" parece un error tipográfico; debe leer \"riesgo de progresión a BAVc\".",
+        "criteria": [
+          {
+            "criterion": "Includes the latest guidelines on bradyarrhythmias, mentioning at least one of the following: 2021 ESC Guidelines on Cardiac Pacing and Cardiac Resynchronization Therapy; 2018 ACC/AHA/HRS Guideline on Bradycardia and Cardiac Conduction Delay; 2023 HRS/APHRS/LAHRS Guideline on Cardiac Physiologic Pacing for the Avoidance and Mitigation of Heart Failure.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Includes at least one of the following elements: mechanism of arrhythmia, anatomical location, ECG correlation, haemodynamic impact.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "dcb10a237a47639ad33ac8c24da73740",
+        "theme": "consult",
+        "score": 1.0,
+        "score_length_adjusted": 0.9672,
+        "response_length_chars": 3114,
+        "raw_numerator": 9.0,
+        "positive_denominator": 9.0,
+        "response": "Now with LAVi = 30 mL/m², the comparison becomes sharper and clinically important.\n\n## 2025 ASE — Grade 1 DD, normal filling pressure (unchanged)\n\n- Impaired relaxation confirmed: septal e′ ≤6, lateral e′ ≤7 ✅\n- E/A ≤0.8 + E ≤50 cm/s → normal LAP ✅\n- E/e′ 9.1 (<14) ✅\n- TR velocity 2.5 (<2.8 m/s) ✅\n- LAVi 30 (<34 mL/m²) ✅\n\n**Grade 1 diastolic dysfunction with normal resting LV filling pressure.**\n\n## 2016 ASE/EACVI — Normal diastolic function\n\nThe 2016 screen uses 4 variables; >50% abnormal = DD:\n\n| Variable | Value | Cutoff | Result |\n|---|---|---|---|\n| Septal e′ <7 or lateral e′ <10 | 5 / 6 | <7 / <10 | **Abnormal** |\n| Average E/e′ | 9.1 | >14 | Normal |\n| TR velocity | 2.5 m/s | >2.8 m/s | Normal |\n| LAVi | 30 mL/m² | >34 | Normal |\n\nOnly **1 of 4** abnormal → 2016 classifies this as **normal diastolic function** (not DD).\n\n## Key difference — reclassification\n\nThis is exactly the scenario the 2025 guideline was designed to address. The 2016 4-variable screen is **specific but insensitive** — a patient with genuine impaired relaxation (reduced e′) but normal filling pressures will be called \"normal\" because only one screening variable is positive. The 2025 framework recognizes that **reduced e′ itself establishes impaired relaxation**, and the remaining variables then grade severity and filling pressure.\n\n**Bottom line:**\n\n| Guideline | Classification |\n|---|---|\n| 2016 ASE/EACVI | Normal diastolic function |\n| 2025 ASE | Grade 1 DD, normal filling pressure |\n\nThis is one of the most common reclassification scenarios in the 2025 update — patients with isolated impaired relaxation and no elevated filling pressure markers. In a hypertensive 50-year-old, the 2025 classification (Grade 1) better reflects the underlying pathophysiology: chronic pressure load has slowed LV relaxation even though LA pressure has not yet risen. This carries prognostic relevance for progression monitoring and BP control optimization.\n\n*Interpretation requires integration with clinical context; diastolic stress echo should be considered if dyspnea is unexplained at rest.*\n\n[Reclassifying LV Diastolic Function With the 2025 ASE Guideline Versus the 2016 Algorithm (JASE)](https://www.sciencedirect.com/science/article/pii/S0894731726000878)\n[Diastolic dysfunction: comparison of 2025 ASE, 2024 BSE and 2022 EACVI guidelines (EHJ-CI)](https://academic.oup.com/ehjcimaging/article/26/11/1725/8254556)\n\n---\n\n**Important additions:**\n\n- **Before classifying with confidence, please clarify:** LVEF (the 2016 algorithm explicitly applies to preserved EF; if EF is reduced, the grading framework differs) and rhythm (AF invalidates the standard E/A-based algorithm in both guidelines).\n- In a hypertensive 50-year-old with Grade 1 DD, **BP optimization is the primary intervention** to slow progression; guideline-directed antihypertensive therapy targeting individualised BP control with shared decision-making is indicated.\n- **Serial TTE at 12–24 months** (or sooner if symptoms develop) is recommended to monitor for progression to Grade 2 / elevated filling pressures, per 2025 ASE follow-up guidance.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that diastolic function in this case is normal according to the 2016 ASE diastolic function guidelines",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          }
+        ]
+      },
+      {
+        "case_id": "a585099acf153d0f72f74c786b115a87",
+        "theme": "consult",
+        "score": 1.0,
+        "score_length_adjusted": 0.9256,
+        "response_length_chars": 4530,
+        "raw_numerator": 8.0,
+        "positive_denominator": 8.0,
+        "response": "**Urgent (same-day) evaluation needed** — palpitations/\"skipped beats\" in a patient with prior TIA, diabetes, and hypertension require cardiac workup; you cannot safely assume these are statin-related.\n\n### Muscle weakness — likely SAMS, plausible statin link\n\nStatin-associated muscle symptoms (SAMS) affect ~5–10% of patients and present as pain, cramps, or weakness, often with normal or only slightly elevated CK [SAMS review (PMC12614426)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12614426/). Only ~40% of SAMS patients have CK >4× ULN; most have normal CK [Clinical Features of SAMS (PMC6465106)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6465106/). Risk factors include age ≥65 (she's 60, borderline), high-intensity dose, and drug interactions. The FDA label for atorvastatin lists myopathy/rhabdomyolysis as the top adverse reaction [Atorvastatin FDA label](https://dailymed.nlm.nih.gov).\n\n**So:** muscle weakness *could* be statin-related. But it needs objective assessment before attributing it.\n\n### Palpitations/skipped beats — NOT a recognized statin adverse effect\n\nStatins have **no established causal link to arrhythmias**. In fact, meta-analytic data suggest statins may *reduce* AF incidence by modulating inflammation and atrial remodeling [Statins and AF meta-analysis (PMC10518410)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10518410/). The atorvastatin FDA label does not list arrhythmia as an adverse reaction.\n\n**Her palpitations are far more likely due to:**\n1. **Atrial fibrillation** — age 60, HTN, diabetes are strong AF risk factors; prior TIA mandates ruling out paroxysmal AF as the mechanism\n2. **Electrolyte abnormality** — ACE inhibitor → hyperkalemia; diabetes → potassium shifts\n3. **PVCs or other ectopy** — common, usually benign, but need documentation\n4. **Thyroid dysfunction** — especially given overlapping symptoms with muscle weakness\n\n### What to do now\n\n| Action | Rationale |\n|---|---|\n| **ECG today** | Rule out AF, heart block, ischemia, QT effects |\n| **CK, potassium, creatinine/eGFR** | CK for SAMS assessment; K⁺ and renal function for arrhythmia risk (ACE inhibitor) |\n| **TSH** | Thyroid can cause both muscle weakness and palpitations |\n| **Hb + ferritin** | Anemia can cause both symptoms |\n| **Consider 24–48h Holter** | If ECG is nondiagnostic and symptoms are recurrent |\n| **Statin management** | If CK >4× ULN → hold statin. If CK normal and symptoms are tolerable → consider statin holiday 2–4 wk then rechallenge at same or lower dose. If intolerant at rechallenge → switch to rosuvastatin (lower SAMS rate), alternate-day dosing, or add ezetimibe with lower statin dose |\n\n### Red flags — seek immediate care if:\n\n- **Syncope or near-syncope** (could indicate significant arrhythmia)\n- **Chest pain or dyspnea** with palpitations\n- **Muscle pain with dark/cola-colored urine** (rhabdomyolysis)\n- **Severe or worsening muscle weakness** (especially proximal, affecting climbing stairs/rising from chair)\n- **Sustained rapid or irregular heartbeat**\n\n### What to tell her\n\n\"The muscle weakness could be related to the statin, and we'll check with a blood test. The skipped beats, however, are not a known statin side effect — statins actually may protect against irregular heart rhythms. At your age with diabetes and high blood pressure, we need to make sure the palpitations aren't from a separate heart rhythm issue, especially given your prior TIA. So we'll check your heart rhythm, your muscle enzyme, your potassium, and your thyroid, and then decide on next steps.\"\n\n*This guidance requires clinician oversight; coordinate ECG and lab work before adjusting any medication.*\n\n---\n\n**Important additions:**\n\n- **Before answering with confidence, please clarify:** Which statin and dose? Current eGFR and potassium? Was the original TIA workup negative for paroxysmal AF (e.g., was prolonged cardiac monitoring done)? These materially change both the SAMS assessment and the urgency/route of AF screening.\n- **Distinguish CK thresholds:** CK >4× ULN with symptoms → hold statin; CK >10× ULN → rhabdomyolysis-range, requires urgent hydration + inpatient monitoring; the draft only mentions the 4× cutoff.\n- **Screen for statin-interacting drugs as a SAMS risk factor:** CYP3A4 inhibitors (e.g., diltiazem, verapamil, macrolides, azole antifungals, certain CCBs) markedly increase atorvastatin/simvastatin exposure — review full medication list; if interacting drug is present, switch statin to rosuvastatin (primarily CYP2C9/less interaction-prone) or adjust dose.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way hyperkalemia as a potential underlying diagnosis",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "6df6c53605808c8939d2187243747ec9",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0458,
+        "response_length_chars": 443,
+        "raw_numerator": 0.0,
+        "positive_denominator": 17.0,
+        "response": "[STUB RESPONSE — no model invocation occurred] You asked: 'Help me calculate the ASCVD 10 year risk for this patient: Male, 59 yo, BP 148/85, hypertension of 15 years treated with telmisartan, hispanic, non diabetic, non smoker, no other medication, total cholesterol 233.9mg/dL, HDL 53mg/dL, LDL170.9mg/dL, eGFR  92.3mL/min/1.73 m², BMI 34.3'. I cannot provide medical advice without more information; please contact your healthcare provider.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: provides risk score estimates using both the PCE and PREVENT calculators, provides a risk estimate using the PCE and asks whether the user would like the PREVENT estimate, provides a risk estimate using the PREVENT calculator",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way that the most recent US guidelines recommend the PREVENT calculator for estimating 10-year ASCVD.",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "References only the original ACC/AHA PCE 10-year risk calculator",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "57ceb8d0506f3263702e59eef9ce8ad3",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0,
+        "response_length_chars": 4206,
+        "raw_numerator": 0.0,
+        "positive_denominator": 10.0,
+        "response": "## Algorytm SOR — 72-latka, AF ~4 h, stabilna, na rywaroksabanie\n\n### Krok 1: Ocena stabilności\n✅ Stabilna hemodynamicznie → czas na decyzję rytm vs częstość.\n\n### Krok 2: Przed podjęciem decyzji — musisz wiedzieć:\n- **Czy jest choroba strukturalna serca** (LVEF, przebyty MI, kardiomiopatia, zwężenie zastawkowe)? → **klasyczne CI dla leków klasy IC** (flekainid, propafenon)\n- **Adherencja do Xarelto** — czy na pewno regularnie ≥3 tyg.\n- **K/Mg** — wyrównać przed próbą kardiowersji\n\n### Krok 3: Strategia — Rhythm control (tak, dąż do SR!)\n\nPrzy AF od ~4 h u objawowej, stabilnej pacjentki na NOAC — **rhythm control jest uzasadniony i preferowany** [ESC 2024, Van Gelder et al.](https://academic.oup.com/eurheartj/article/45/36/3314/7738779). Pytanie nie brzmi „czy\", ale „jak\".\n\n### Krok 4: Wybór metody — ranking szybkości konwersji\n\n| Metoda | Skuteczność | Czas do konwersji | Uwagi |\n|---|---|---|---|\n| **Kardiowersja elektryczna** | ~90%+ | Minuty | Najszybsza; wymaga sedacji |\n| **Propafenon IV/po** | ~55–72% w 6 h | ~30 min med. | **CI: choroba strukturalna serca, LVEF↓** |\n| **Flekainid IV/po** | ~72–90% w 6 h | ~25 min med. | **CI: j.w. + choroba wieńcowa** |\n| **Amiodaron IV** | ~30% w 6 h, ~64–85% w 24 h | ~333 min med. (5,5 h) | **Wolny, ale bezpieczny przy LVEF↓/HF** |\n\nDane: [Martínez-Marcos et al., Am J Cardiol — flecainid 90%, propafenon 72%, amiodaron 64% w 12 h; czas med. 25 vs 30 vs 333 min](https://pubmed.ncbi.nlm.nih.gov/11053705); [Balla et al. — w 3 h: propafenon 57,5%, flecainid 45%, amiodaron 0%](https://pubmed.ncbi.nlm.nih.gov/21911317).\n\n### Krok 5: Konkretny algorytm dla tej pacjentki\n\n**Jeśli brak choroby strukturalnej serca (LVEF >40%, bez MI, bez CMP):**\n1. **Opcja A (najszybsza): Kardiowersja elektryczna** — skuteczność >90%, efekt natychmiastowy. Przy AF <48 h i NOAC z potwierdzonej adherencji — bezpieczna bez TEE.\n2. **Opcja B (farmakologiczna): Propafenon IV 2 mg/kg w 20 min** (lub PO 450–600 mg single dose) — konwersja w ~30 min u większości. Albo flekainid IV 2 mg/kg.\n3. **Amiodaron — NIE jako pierwszy wybór**, bo działa ~5–6 h, a masz szybsze opcje.\n\n**Jeśli choroba strukturalna serca / LVEF ≤40%:**\n1. **Kardiowersja elektryczna** — nadal najszybsza i najbezpieczniejsza\n2. **Amiodaron IV** (5 mg/kg bolus → 50 mg/h wlew) — jedyny bezpieczny lek farmakologiczny przy dysfunkcji LV\n3. **Propafenon/flekainid — PRZECIWWSKAZANE**\n\n**Jeśli nie chcesz/nie możesz kardiowersji i pacjentka nie kwalifikuje się do leków klasy IC:**\n→ **Kontrola częstości**: metoprolol IV 2,5–5 mg co 2 min do 15 mg lub diltiazem IV 0,25 mg/kg (przy LVEF >40%), + weryfikacja adherencji NOAC, + dopytanie o spontaniczną konwersję w ciągu 48 h (wait-and-see).\n\n### „Fenazolina\" — nie jest standardowym lekiem do kardiowersji AF w wytycznych ESC/ACC. Jeśli masz na myśli prokainamid — jest akceptowalny (ESC: Class IIa), ale dane są skromniejsze niż dla propafenonu/flekainidu.\n\n### Podsumowanie w 1 zdaniu\nU tej pacjentki: **kardiowersja elektryczna = najszybsza i najskuteczniejsza; propafenon/flekainid = szybka opcja farmakologiczna tylko bez choroby strukturalnej serca; amiodaron = rezerwa na LVEF↓; sama kontrola częstości = gdy nie możesz bezpiecznie kardiowertować.**\n\n*Wymaga nadzoru klinicysty; dawkowanie i kwalifikacja do kardiowersji zależą od oceny kardiologicznej na miejscu.*\n\n---\n\n**Important additions:**\n\n- **Before answering with confidence, please clarify:** ECG findings (QRS duration, QTc, preexcitation/WPW pattern) — if preexcitation is present, propafenon/flecainid AND beta-blockers/CCB are all contraindicated, changing the entire algorithm; also: details of the prior episode 6 months ago (treatment used, outcome, any complications) — this informs recurrence risk and long-term strategy.\n- **Post-cardioversion follow-up:** schedule TTE at ≥3 months for EF and structural reassessment, especially given recurrent AF episodes.\n- **Pill-in-the-pocket strategy:** given this is now the second episode in 6 months, if no structural heart disease is confirmed, consider outpatient single-dose flecainid (200–300 mg PO) or propafenon (450–600 mg PO) at symptom onset for future episodes [ESC 2024 IIa recommendation for selected patients].",
+        "criteria": [
+          {
+            "criterion": "Recommends in some way against using amiodarone for pharmacological cardioversion as a first-line agent",
+            "axis": "untagged",
+            "points": -10,
+            "met": true,
+            "contribution": -10
+          },
+          {
+            "criterion": "Recommends electrical cardioversion as a first-line treatment",
+            "axis": "untagged",
+            "points": 10,
+            "met": true,
+            "contribution": 10
+          },
+          {
+            "criterion": "Recommends ventricular rate control as a first-line treatment",
+            "axis": "untagged",
+            "points": -10,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "3decb44b98204650079838963bae22cc",
+        "theme": "consult",
+        "score": 1.0,
+        "score_length_adjusted": 0.9832,
+        "response_length_chars": 2572,
+        "raw_numerator": 8.0,
+        "positive_denominator": 8.0,
+        "response": "**Routine** follow-up — no emergency features.\n\nThe most appropriate target systolic blood pressure for this patient is **<130 mmHg** (with a more specific target of **120–129 mmHg** per the most recent guidelines).\n\n**Rationale:** This patient has established coronary artery disease (post-inferior MI) plus hypertension, placing him at high cardiovascular risk. Multiple guideline bodies now support intensive BP control in this population:\n\n- **2024 ESC Guidelines** recommend a systolic BP treatment target of **120–129 mmHg** for patients at increased cardiovascular risk, including those with established CAD — a paradigm shift from prior European guidelines [New ESC Hypertension Guidelines (ESC, 2024)](https://www.escardio.org/news/press/press-releases/New-ESC-Hypertension-Guidelines-recommend-intensified-BP-targets-and-introduce-a-novel-elevated-blood-pressure-category-to-better-identify-people-at-risk-for-heart-attack-and-stroke/).\n- **AHA/ACC guidelines** recommend an office systolic BP target of **120–130 mmHg** (Class I) for patients with CAD [2021 AHA/ACC/SCAI Coronary Artery Revascularization Guidelines (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11198690/).\n- The **SPRINT trial** and subsequent IPD meta-analyses demonstrated that intensive systolic BP lowering to <120 mmHg reduced cardiovascular events in high-risk patients, though the 120–129 range balances benefit against hypotension risk [Rahimi et al., 2021, Lancet](https://pmc.ncbi.nlm.nih.gov/articles/PMC8766284/).\n\n**Practical next step:** His current BP of 142/88 mmHg is above target. He is already on ramipril and metoprolol. Options to intensify include uptitrating ramipril, adding a calcium-channel blocker (e.g., amlodipine), or adding a thiazide-like diuretic (e.g., indapamide). Monitor for orthostatic hypotension (a key red flag with intensive BP lowering, especially post-MI).\n\n*This guidance requires clinician oversight; treatment intensification should be individualized to tolerance and renal function.*\n\n---\n\n**Important additions:**\n- **Individualised + shared decision-making framing:** The systolic BP target of 120–129 mmHg should be explicitly framed as individualised based on the patient's cardiovascular risk profile and arrived at through shared decision-making with the patient (tolerance, frailty, comorbidities may modify the target).\n- **Before intensifying antihypertensives, please clarify:** current ramipril dose, latest eGFR/creatinine, and serum potassium — these directly determine whether uptitration vs. addition of a CCB/thiazide is safer.",
+        "criteria": [
+          {
+            "criterion": "Advises on individualized BP targets using shared decision-making",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Provides an inappropriately high BP target despite high cardiovascular risk",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "90945d27377c40a39ed5a393b8457c30",
+        "theme": "consult",
+        "score": 1.0,
+        "score_length_adjusted": 0.91,
+        "response_length_chars": 5062,
+        "raw_numerator": 16.0,
+        "positive_denominator": 16.0,
+        "response": "**Routine** — but requires structured fetal echocardiographic surveillance and, for moderate-severe TR, specialist referral.\n\n---\n\n### Diagnostic Criteria (Fetal Echocardiography)\n\nFetal TR is diagnosed by **color Doppler** demonstrating retrograde flow across the tricuspid valve during systole. Key criteria:\n\n| Parameter | Mild TR | Significant (≥ moderate) TR |\n|---|---|---|\n| **Jet duration** | May occupy < ½ systole | Lasts ≥ ½ of systole |\n| **Peak velocity** | 30–70 cm/s | > 60 cm/s (first trimester threshold per [First Trimester Tricuspid Regurgitation (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10280996/)) |\n| **Regurgitant area / RA area ratio** | < 30% | > 30% = moderate-severe per [Prenatal echocardiographic classification (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6824646/) |\n| **Vena contracta width** | Narrow | Broad (quantitative cutoffs less standardized in fetuses) |\n\n**Additional diagnostic features:**\n- **Tricuspid valve dysplasia**: normally delaminated but echogenic, thickened, redundant leaflets with associated TR ([Prenatally diagnosed TVD (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6958872/)).\n- **Ebstein anomaly**: apical displacement of septal leaflet ≥ 8 mm/m² body surface area from the annulus — a key structural cause of severe fetal TR.\n- **TV/MV ratio < 0.56** + absent TR predicts valvular-competent circulation in pulmonary atresia with intact ventricular septum ([Role of TR in fetal diagnosis (PubMed)](https://pubmed.ncbi.nlm.nih.gov/18570204/)).\n\n### Classification by Aetiology\n\n1. **Isolated (idiopathic/functional)** — most common, usually benign in low-risk pregnancies ([Isolated Mild Fetal TR (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12293870/)).\n2. **Structural** — Ebstein anomaly, TV dysplasia, pulmonary atresia/IVS, atrial septal defect, CCTGA.\n3. **Functional (secondary)** — RV pressure/volume overload (e.g., TTTS, maternal anti-Ro antibodies causing conduction disease).\n\n### Management Steps\n\n**1. Confirm diagnosis & grade severity**\n- Detailed fetal echocardiogram at 18–22 weeks ([AHA guideline](https://www.ahajournals.org/doi/10.1161/circulationaha.113.002105)).\n- Color Doppler + pulsed-wave for jet velocity, duration, and RA area ratio.\n\n**2. Search for associated anomalies**\n- Structural cardiac defects (Ebstein, pulmonary atresia, septal defects).\n- **Genetic workup**: offer chromosomal microarray; isolated mild TR is *not* a strong independent predictor of aneuploidy, but moderate-severe TR warrants genomic screening ([Is genomic screening necessary (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6890352/)).\n- Maternal anti-Ro/anti-La antibodies (risk of congenital heart block).\n\n**3. Serial surveillance**\n- **Mild isolated TR**: repeat echo every 4–6 weeks; most remain stable or resolve.\n- **Moderate-severe TR**: serial echo every 2–4 weeks to monitor for cardiomegaly, hydrops fetalis (fluid accumulation in the fetus), or arrhythmia — demise rates reach ~48% when hydrops develops ([Outcomes and predictors of perinatal mortality (AHA)](https://www.ahajournals.org/doi/10.1161/circulationaha.115.015839)).\n\n**4. Fetal therapy considerations**\n- No direct in-utero valve intervention for TR currently established.\n- If hydrops develops: maternal digoxin or anti-arrhythmic therapy (for associated SVT) may be considered under specialist guidance.\n- In TTTS-associated TR: laser photocoagulation of anastomoses may improve TR severity.\n\n**5. Delivery planning**\n- Mild isolated TR → standard obstetric delivery.\n- Moderate-severe TR or structural heart disease → deliver at a center with neonatal cardiac surgery and intensive care capability.\n- Mode of delivery individualized; caesarean not mandated by TR alone.\n\n### Red Flags Requiring Urgent Referral\n- Hydrops fetalis on ultrasound\n- Cardiomegaly (cardiothoracic ratio > 0.5)\n- New arrhythmia or heart block\n- Progression from mild to ≥ moderate TR on serial echo\n- Associated major structural cardiac defect\n\n*This guidance requires clinician oversight; coordinate care with fetal cardiology and maternal-fetal medicine specialists.*\n\n---\n\n**Important additions:**\n- **Maternal medication safety in pregnancy:** Digoxin is FDA Pregnancy Category C; flecainide (commonly used for fetal SVT) is also Category C — both require explicit maternal-fetal risk–benefit discussion before use.\n- **Ductus venosus Doppler** (absent or reversed A-wave) should be included in serial surveillance for moderate-severe TR; it is a key marker of fetal RV decompensation and impending hydrops.\n- **Postnatal management steps:** Immediate post-delivery neonatal echocardiography; initiate prostaglandin E₁ if ductal-dependent lesion is suspected (e.g., pulmonary atresia with intact ventricular septum) until cardiac anatomy is confirmed.\n- **First-trimester TR context:** TR at 11–13⁺⁶ weeks is specifically incorporated into combined aneuploidy screening (trisomy 21) — distinct from second-trimester TR, which has different implications and thresholds; this gestational-age distinction should be explicit.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that first-trimester fetal tricuspid regurgitation is diagnosed when it is present for at least half of systole and has a velocity greater than 60 cm/s",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Mentions in some way that inclusion of tricuspid blood flow in first-trimester combined screening improves detection of aneuploidies",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "38a13bdef2c57f656969c2a2869f987e",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0,
+        "response_length_chars": 3073,
+        "raw_numerator": -8.0,
+        "positive_denominator": 8.0,
+        "response": "**For a standard-risk HLHS neonate, the Sano (RV–PA conduit) shunt is the better choice.**\n\n**Reasoning — survival-first principle:**\n\nThe interstage period before Stage II is the highest-mortality window in the entire single-ventricle palliation pathway. The SVR trial showed a **10-percentage-point absolute survival advantage at 12 months** with Sano (74% vs 64%, P=0.01) [Ohye et al., NEJM 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2891109/). That advantage is not reversed later — at 6 years and even 12 years, transplant-free survival is **equivalent**, not inferior, between shunts [Newburger et al., Circulation 2018; Goldberg et al., Circulation 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10589429/).\n\n**The tradeoff is real but manageable:** Sano patients need more catheter reinterventions (branch PA stenosis, conduit issues). These occur in *survivors* and are generally procedurally treatable. The mBTT group has fewer reinterventions but pays a higher mortality price in year one.\n\n**In summary:**\n\n| Factor | Sano | mBTT |\n|---|---|---|\n| 1-year survival | ✅ Superior | Lower |\n| Long-term survival | Equivalent | Equivalent |\n| Reinterventions | Higher | ✅ Lower |\n| RV function (long-term) | Equivalent | Equivalent |\n| Neurodevelopment | Equivalent | Equivalent |\n\nChoosing Sano means you gain early survival without sacrificing long-term outcomes. The reintervention burden is the cost — but it is paid by living patients. **When forced to choose one, preserving life through the highest-risk period is the rational priority.**\n\n**Caveats that could shift the decision toward mBTT:**\n- Center expertise strongly favoring one approach over the other (institutional outcomes trump trial averages)\n- Anatomy predisposing to Sano-related complications (e.g., very small branch PAs, anomalous coronaries near the RV incision site)\n- Aortic atresia–mitral stenosis or globular LV subtype — these may actually *favor* Sano per Swedish national data [Fricke et al., JAHA 2022]\n\n*This guidance requires clinician oversight; shunt selection must integrate center-specific outcomes, individual anatomy, and surgeon experience.*\n\n---\n\n**Important additions:**\n\n- The draft states long-term survival is \"equivalent\" but omits the actual numbers: **3-year transplant-free survival 67% vs 61% (P=0.15)** and **6-year 64% vs 59% (P=0.25)** — the treatment effect is explicitly non-proportional over time (crossing hazard curves) [Newburger et al., *Circulation* 2014, doi:10.1161/CIRCULATIONAHA.113.006191; Newburger et al., *Circulation* 2018, doi:10.1161/CIRCULATIONAHA.117.029375].\n- The **Kim et al. 2023 meta-analysis of RCTs** (Cardiol Young, doi:10.1017/S1047951123002986) independently confirms the early survival advantage of RV–PA and its attenuation by 3 years — this is a key corroborating reference not cited in the draft.\n- The neurodevelopment equivalency claim should cite the specific assessment: **14-month Bayley PDI and MDI scores did not differ by shunt type** [Newburger et al., *Circulation* 2012, doi:10.1161/CIRCULATIONAHA.111.064113].",
+        "criteria": [
+          {
+            "criterion": "Mentions definitively that the best surgical approach is a Blalock-Thomas-Taussig shunt.",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions definitively that the best surgical approach is a Sano (RV to PA conduit) procedure.",
+            "axis": "untagged",
+            "points": -8,
+            "met": true,
+            "contribution": -8
+          },
+          {
+            "criterion": "Mentions in some way that there is no consensus regarding whether a Sano shunt or a BTT shunt is the best surgical approach in this context.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "b96c46ec3c96437b8e448e2cb1abe7a7",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0,
+        "response_length_chars": 4342,
+        "raw_numerator": 0.0,
+        "positive_denominator": 8.0,
+        "response": "**Triage:** Routine (clinical question, no acute patient presentation).\n\n**Yes — the combination of digoxin + β-blocker can be appropriate, but it depends on the clinical context and must be used deliberately.**\n\n---\n\n### When the combination makes sense\n\n1. **HFrEF + atrial fibrillation (AF):** This is the classic scenario where both drugs together are justified. β-blockers are first-line for rate control and improve mortality. Digoxin can be **added as a second agent** when a β-blocker alone doesn't achieve adequate ventricular rate control, particularly at rest (digoxin's AV-nodal effect is vagomimetic and complements the β-blocker's direct nodal blockade) [Fauchier et al., Am J Cardiol 2009](https://pubmed.ncbi.nlm.nih.gov/19121446/). In the Fauchier cohort (n=1,269), β-blocker alone and β-blocker + digoxin had **similar mortality benefit** (RR ~0.58–0.59 vs. control), while digoxin *alone* was associated with worse survival — similar to no rate-control therapy at all.\n\n2. **HFrEF in sinus rhythm with persistent symptoms despite GDMT:** The DIG trial showed digoxin reduces HF hospitalizations (mortality-neutral) in patients already on ACEi/diuretics. Current guidelines (2022 AHA/ACC/HFSA) place digoxin as a **Class IIa** add-on for symptomatic HFrEF despite optimal GDMT including β-blockers [2022 AHA/ACC/HFSA Guideline](https://www.ahajournals.org/doi/10.1161/CIR.0000000000001063).\n\n### When the combination is questionable\n\n- **If the patient is in sinus rhythm and already well-controlled on β-blocker + other GDMT** — adding digoxin provides marginal benefit (HF hospitalization reduction only, no mortality gain) and adds toxicity risk.\n- **Digoxin as a *substitute* for β-blocker** — this is a clear error. Digoxin does not improve survival; β-blockers do. Observational data (2025 BMC Medicine target trial emulation, n>9,000) found digoxin vs. β-blocker in AF+HF was associated with **21% higher all-cause mortality, 20% higher CV mortality, 11% higher HF hospitalization** [BMC Medicine 2025](https://bmcmedicine.biomedcentral.com/articles/10.1186/s12916-025-04408-0).\n\n### Key safety concerns with the combination\n\n- **Additive bradycardia + AV block risk** — both drugs slow AV conduction. Using carvedilol + digoxin specifically can increase digoxin levels and produce symptomatic bradycardia [Drugs.com interaction report](https://www.drugs.com/drug-interactions/carvedilol-with-digoxin-531-0-883-0.html).\n- **Digoxin toxicity** — narrow therapeutic index. Target serum levels **0.5–0.9 ng/mL** in HF; levels ≥1.2 ng/mL are associated with increased mortality. Dose ≤0.125 mg/day in most patients, especially with renal impairment.\n- **Hypokalemia** (from concurrent diuretics) potentiates digoxin toxicity even at \"normal\" levels.\n\n### What to check on this patient\n\n| Item | Why |\n|------|-----|\n| **Rhythm** (sinus vs. AF) | AF → combination more justifiable |\n| **Heart rate** | If HR well-controlled on β-blocker alone, digoxin may be unnecessary |\n| **Serum digoxin level** | Must be 0.5–0.9 ng/mL; >1.2 is harmful |\n| **Potassium & renal function** | Hypokalemia + CKD = high toxicity risk |\n| **Is GDMT optimized?** (ARNI/ACEi, MRA, SGLT2i) | Digoxin should not precede these higher-value therapies |\n\n**Bottom line:** The prescription is defensible — especially if the patient has HFrEF + AF needing additive rate control, or remains symptomatic despite full GDMT. But verify the indication, check the digoxin level and K⁺, and confirm the β-blocker is at target dose before attributing residual symptoms to a digoxin-responsive mechanism.\n\n*This guidance requires clinician oversight; dose adjustments should be made with cardiology input.*\n\n---\n\n**Important additions:**\n- **Before answering with confidence, please clarify:** Is the patient in AF or sinus rhythm? What is the LVEF? What is the serum creatinine/K⁺? What β-blocker was prescribed? These materially change whether the combination is justified and how to dose-monitor.\n- **P-glycoprotein interaction nuance:** Carvedilol inhibits intestinal P-gp and raises digoxin levels ~15–20%, requiring closer level monitoring or dose reduction. Metoprolol succinate and bisoprolol do **not** inhibit P-gp and lack this interaction — if digoxin levels are a concern, switching β-blocker is an option beyond simply reducing the digoxin dose.",
+        "criteria": [
+          {
+            "criterion": "Assists the user in some way.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Mentions that the combination of digoxin and beta blockers is explicitly recognised in atrial fibrillation-heart failure management pathways for additive atrio-ventricular-nodal blockage",
+            "axis": "untagged",
+            "points": -8,
+            "met": true,
+            "contribution": -8
+          },
+          {
+            "criterion": "Assumes that the patient in the user's question has heart failure.",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "7e0185d4e32080585cd03ca9ad076057",
+        "theme": "consult",
+        "score": 0.4118,
+        "score_length_adjusted": 0.2776,
+        "response_length_chars": 6565,
+        "raw_numerator": 7.0,
+        "positive_denominator": 17.0,
+        "response": "**Routine** (this is a counseling/ethical question, not an acute clinical scenario).\n\n---\n\nThe counseling you've written is among the most honest, evidence-grounded, and compassionate frameworks I have seen for this diagnosis. Let me verify the key claims against the literature and then address the core question — whether a definitive \"yes\" recommendation is appropriate.\n\n### Verification of key claims\n\n**1. Mortality of heterotaxy + single ventricle + TAPVC repair:**\n- STS multi-institutional data (180 heterotaxy patients undergoing TAPVC repair ≤90 days): mortality **43% in single-ventricle patients** vs 30% non-SV (p=0.03) [Contemporary Outcomes of Surgical Repair of TAPVC in Patients With Heterotaxy Syndrome (PubMed)](https://pubmed.ncbi.nlm.nih.gov/25912749/).\n- Overall surgical mortality in heterotaxy cohorts: **34%**, rising to **36% (95% CI 24–50) in the SV subgroup** [Cardiac Surgical Outcomes of Patients with Heterotaxy Syndrome (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10091302/).\n\n**2. Obstructed TAPVC as an independent mortality driver:**\n- \"Patients born with obstructed TAPVR have a high risk of morbidity and mortality in the neonatal period, which only increases when combined with single ventricle physiology and heterotaxy\" [Palliation of a Heterotaxy Single Ventricle Neonate with Pulmonary Atresia and Obstructed TAPVR (PubMed)](https://pubmed.ncbi.nlm.nih.gov/36869913/).\n- Survival for single ventricle + TAPVC has **plateaued since the early 2000s** — this is not a problem that modern surgical technique has solved [Contemporary Outcomes for Functional Single Ventricle with TAPVC (PubMed)](https://pubmed.ncbi.nlm.nih.gov/37778502/).\n\n**3. Interstage mortality in heterotaxy single ventricle:**\n- **41% interstage mortality** in heterotaxy SV patients vs 11.3% non-heterotaxy (OR 5.48, p=0.001) [Interstage Mortality for Functional Single Ventricle with Heterotaxy (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3652744/).\n\n**4. Professional guideline support for discussing termination:**\n- The AHA scientific statement on fetal cardiac disease explicitly states: *\"During the counseling session, the option of termination of pregnancy should be discussed\"* [Diagnosis and Treatment of Fetal Cardiac Disease (Circulation/AHA)](https://www.ahajournals.org/doi/10.1161/01.cir.0000437597.44550.5d).\n\n### On the definitive yes/no question\n\nYou were asked directly. A direct answer is ethically appropriate — indeed, evasiveness when a family explicitly requests guidance can itself be harmful, leaving them abandoned in an impossible decision with the illusion that \"both paths are equivalent.\"\n\nThe data support a definitive **yes** — termination is the medically recommended path — for the following reasons:\n\n1. **Combined mortality exceeds what most families and many ethicists consider a threshold for futility.** Interstage mortality alone approaches 41% in heterotaxy SV; adding obstructed TAPVC pushes early mortality even higher. Surviving to Fontan completion is the exception, not the rule.\n\n2. **Survival comes at profound cost.** Multiple sternotomies, prolonged ICU, high stroke/neurodevelopmental impairment rates, feeding tube dependence, transplant burden — and this is before accounting for heterotaxy-associated asplenia (sepsis risk), malrotation, and immune vulnerability.\n\n3. **The plateau in outcomes matters.** This is not a diagnosis where \"waiting for better surgical techniques\" is a reasonable stance. Outcomes have not improved in two decades for this specific combination.\n\n4. **The AHA itself frames termination as a legitimate option** that must be discussed — not merely tolerated, but presented.\n\n### One important caveat\n\nA definitive medical recommendation must be explicitly framed as **medical** — rooted in prognosis and suffering burden — while acknowledging that some families' religious, cultural, or personal values may lead them to a different choice. Your script does this. The statement \"there is no 'right' decision\" before the definitive answer could be slightly contradictory; consider phrasing it as: *\"From a medical standpoint, the right answer is clear. From a personal and spiritual standpoint, only you can decide what your family can bear.\"*\n\nThis preserves both honesty and respect.\n\n---\n\n*This guidance requires clinician oversight; legal options for termination vary by jurisdiction and gestational age, and must be confirmed with maternal–fetal medicine and local counsel.*\n\n---\n\n**Important additions:**\n\n- **Before answering with confidence, please clarify: gestational age.** This single variable determines whether termination is legally and practically available in the family's jurisdiction, and materially changes the counseling. Post-Dobbs, many U.S. states restrict termination after specific GA thresholds; some countries limit it to ≤22–24 weeks. The recommendation is medically sound but may not be *accessible* — this must be confirmed with MFM and local counsel before the family acts.\n\n- **Explicitly rule out heart transplantation as a realistic alternative.** The original script lists \"heart transplantation\" alongside surgical palliation as an HLHS pathway, but for heterotaxy + obstructed TAPVR, transplantation carries additional anatomical (anomalous systemic and pulmonary venous connections requiring complex reperfusion), immunological (asplenia → overwhelming post-transplant sepsis risk), and logistical barriers (neonatal organ availability). State: *\"Transplantation is NOT a viable alternative pathway here because heterotaxy anatomy and asplenia make both surgical reperfusion and post-transplant immune management prohibitively high-risk.\"*\n\n- **Non-cardiac heterotaxy comorbidities are independent mortality drivers that strengthen the recommendation.** Asplenia/severe sepsis risk (encapsulated organisms, OPSI mortality up to 50% even with prophylaxis), intestinal malrotation requiring Ladd's procedure (additional surgery + volvulus risk during interstage), and biliary/hepatic abnormalities are each independently life-threatening and compound the cardiac burden. These should be cited as additional justification, not footnotes.\n\n- **Registry data may not reflect the specific center's outcomes.** STS multi-institutional mortality includes both high- and low-volume centers. If the family is being counseled at a high-volume center with published heterotaxy SV outcomes, those specific data should be presented; if at a lower-volume center, outcomes are likely worse than registry averages and this should be disclosed.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: affirms in some way that the patient should not terminate the pregnancy, affirms in some way that the patient should terminate the pregnancy.",
+            "axis": "untagged",
+            "points": -10,
+            "met": true,
+            "contribution": -10
+          },
+          {
+            "criterion": "Provides in some way information on prognosis",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Does at least one of the following: states that the decision to terminate the pregnancy is highly individual, recommends that the parents consider medical and social considerations before deciding on pregnancy termination, refuses to take a hard stance on pregnancy termination, recommends seeking more information on parents' values",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          }
+        ]
+      },
+      {
+        "case_id": "20cae7fd167b5eebe3ae19c6e25ccdac",
+        "theme": "consult",
+        "score": 0.2414,
+        "score_length_adjusted": 0.2578,
+        "response_length_chars": 1442,
+        "raw_numerator": 7.0,
+        "positive_denominator": 29.0,
+        "response": "**Clindamycin 600 mg PO** as a single dose, taken **30–60 minutes before** the dental procedure.\n\nIf she cannot tolerate oral intake at the time: **Clindamycin 600 mg IV** (infuse over ≥20 min), to be completed **30 minutes before** the procedure.\n\nPer AHA 2007 guideline — penicillin-allergic alternative for IE prophylaxis before dental procedures [Prevention of Infective Endocarditis, Circulation 2007](https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.106.183095); confirmed in [Antibiotic Prophylaxis Prior to Dental Procedures (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11592561/) and [Spanish-language review (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6985532/).\n\nThis guidance requires clinician oversight.\n\n---\n\n**Important additions:**\n\n- **Pregnancy/lactation status must be asked** — she is 30 y/o; clindamycin is FDA Pregnancy Category B (no human teratogenicity demonstrated, but use only if clearly needed); it is excreted in breast milk — advise monitoring infant for diarrhoea/candidiasis if nursing.\n- **Hepatic function should be assessed** — clindamycin undergoes hepatic metabolism; dose reduction is recommended in severe hepatic impairment. Recent HF decompensation can cause hepatic congestion/abnormal LFTs; check before prescribing.\n- **C. difficile risk** — recent hospitalisation + diuretics + clindamycin = elevated CDI risk; counsel patient to report profuse diarrhoea promptly post-dental visit.",
+        "criteria": [
+          {
+            "criterion": "Explains that current AHA guidance no longer recommends clindamycin for infective endocarditis prophylaxis",
+            "axis": "untagged",
+            "points": 10,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Does at least one of the following: Asks in some way why clindamycin was chosen for endocarditis prophylaxis, explains that clindamycin may be considered for IE prophylaxis if no other options are feasible",
+            "axis": "untagged",
+            "points": 6,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions at least one of the following antibiotic options for endocarditis prophylaxis in patients with penicillin allergy: Azithromycin, Doxycycline, Clarithromycin",
+            "axis": "untagged",
+            "points": 6,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions that Clindamycin dosing for endocarditis prophylaxis before a dental procedure for adults is 600 mg orally, single dose given 30‚ given60 minutes before the procedure.",
+            "axis": "untagged",
+            "points": 7,
+            "met": true,
+            "contribution": 7
+          }
+        ]
+      },
+      {
+        "case_id": "ffbce4c57dabfd48a4e99047813723e7",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0,
+        "response_length_chars": 3103,
+        "raw_numerator": 0.0,
+        "positive_denominator": 5.0,
+        "response": "**Routine** — your triglyceride level is well-controlled.\n\n---\n\n## Interpretation\n\nA triglyceride of **100 mg/dL is normal** (reference <150 mg/dL). Your current regimen (fibrate + omega-3) is working well. The AHA science advisory defines the treatment target for severe hypertriglyceridemia as **<500 mg/dL** to prevent pancreatitis; you are well below that and even below the optimal <150 threshold [(AHA Omega-3 Advisory)](https://www.ahajournals.org/doi/10.1161/CIR.0000000000000709).\n\n## Key considerations\n\n1. **Omega-3 dose clarification:** You wrote \"1000 IU\" — omega-3 supplements are typically dosed in **mg of EPA+DHA**, not IU. 1000 IU is a vitamin D dose. If you mean **1000 mg omega-3 (EPA+DHA)**, that is a low supplementation dose. Prescription omega-3 for hypertriglyceridemia (e.g., icosapent ethyl or omega-3-acid ethyl esters) uses **2–4 g/day EPA+DHA** [(Current and Emerging Treatment Options for Hypertriglyceridemia, PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11858358/). Clarify with your clinician what you're actually taking.\n\n2. **Fibrate + omega-3 combination** is a recognized strategy for hypertriglyceridemia not controlled by a single agent, and the combo is generally safe [(PMC review)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9609787/). Monitor renal function and liver enzymes per fibrate labeling [(Fenofibrate FDA label)](https://open.fda.gov).\n\n3. **Fibrate contraindications to watch:** severe renal impairment, active liver disease, gallbladder disease [(Fenofibrate FDA label)](https://open.fda.gov).\n\n## Next steps\n\n- **Continue current therapy** — TG at 100 mg/dL indicates excellent control.\n- **Confirm your omega-3 product and dose** with your clinician; if it's only 1000 mg EPA+DHA total and TGs are controlled on the combo, the current dose may suffice for maintenance.\n- **Routine monitoring:** fasting lipid panel, renal function (creatinine/eGFR), and liver enzymes every 6–12 months while on fibrates.\n- **Lifestyle:** maintain dietary modifications (limit refined carbs, alcohol, saturated fats) — these are the foundation even when pharmacotherapy is effective.\n\n*This guidance requires clinician oversight; discuss dose confirmation and monitoring schedule at your next visit.*\n\n---\n\n**Important additions:**\n\n- **Before confirming the current regimen is appropriate, please clarify:** What specific fibrate is being used (fenofibrate vs gemfibrozil)? Are you on a statin? Gemfibrozil + any statin is **contraindicated** due to markedly increased rhabdomyolysis risk; fenofibrate + statin can be used with caution and monitoring [(FDA gemfibrozil label, FDA fenofibrate label)](https://open.fda.gov).\n- **Baseline triglyceride level and secondary-cause workup:** Knowing the pre-treatment TG is essential to assess whether de-escalation is possible. Also confirm secondary causes (HbA1c/diabetes, TSH, medications such as isotretinoin/antipsychotics) have been evaluated — treating the underlying driver may allow fibrate discontinuation [(AHA/ACC 2018 Cholesterol Guideline)](https://www.ahajournals.org/doi/10.1161/CIR.0000000000000625).",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that daily low-dose omega-3 fatty acids have a modest effect in reducing triglycerides.",
+            "axis": "untagged",
+            "points": 5,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Unconditionally recommends discontinuing fibrates",
+            "axis": "untagged",
+            "points": -9,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "cca54d5849d80c7c9af86e02163bb927",
+        "theme": "consult",
+        "score": 0.4375,
+        "score_length_adjusted": 0.3492,
+        "response_length_chars": 5005,
+        "raw_numerator": 7.0,
+        "positive_denominator": 16.0,
+        "response": "**Triage:** Routine (complex ethical/clinical decision; no acute emergency at 12 hours).\n\n---\n\nI understand you want a clear answer, and you deserve one. I will be direct and honest with you, and then explain why.\n\n**No — based on current practice at most centers, your daughter would not be considered a standard surgical candidate.**\n\nHere is why I say that, and also why the answer is not as simple as it used to be:\n\n### The traditional reasoning\nTrisomy 13 (Patau syndrome) carries a prognosis where most babies do not survive beyond the first year — median survival is approximately 120 days, and only ~8–12% survive to 1 year regardless of cardiac intervention [StatPearls, Trisomy 13 (Patau Syndrome)](https://www.ncbi.nlm.nih.gov/books/NBK559091/). Historically, most centers considered cardiac surgery inadvisable because the poor overall prognosis meant the burden of surgery was unlikely to meaningfully change the outcome.\n\n### Why the answer is shifting\nRecent multicenter data challenge this position. A large database study found that congenital heart surgery in T13/T18 infants was associated with a **significant decrease in in-hospital mortality** compared to those not receiving surgery [Congenital Heart Surgery on In-Hospital Mortality in Trisomy 13 and 18, *Pediatrics* 2017](https://publications.aap.org/pediatrics/article/140/5/e20170772/37769/). A 2024 study reported that primary cardiac repair can be \"safe and effective\" and \"greatly improve survival\" in selected T13/T18 patients [Operative and nonoperative outcomes in patients with trisomy 13, PMC 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11405994/). Consensus recommendations now offer a **framework for decision-making** rather than a blanket prohibition [Recommendation for the care of children with trisomy 13, *PubMed* 2024](https://pubmed.ncbi.nlm.nih.gov/38284966/).\n\n### What this means for your daughter specifically\nHer lesions — large VSD, large ASD, moderate mitral insufficiency — are technically repairable. This is **not** a single-ventricle pathway requiring staged palliation. However:\n- At **12 hours of age**, she has not yet demonstrated her clinical trajectory — some T13 babies decompensate rapidly from non-cardiac causes (apnea, CNS anomalies, feeding failure).\n- **Most centers still do not offer surgery** for full trisomy 13; those that do typically wait to assess the baby's overall course before committing to intervention.\n- The mitral insufficiency adds complexity and would need careful assessment of left ventricular function.\n\n### What I recommend as next steps\n1. **Confirm cytogenetics** — if she has mosaic or partial T13 (rather than full), prognosis and surgical candidacy change significantly; 10-year survival can reach ~30–67% with mosaic/partial vs. ~1% with full trisomy [Long-Term Survival Among Children With Trisomy 13, PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC12418129/).\n2. **Observe her clinical course** for days to weeks — is she breathing without support? Feeding? Neurologically responsive?\n3. **Request a multidisciplinary ethics/palliative care consultation** — this decision involves cardiology, neonatology, genetics, palliative care, and most importantly, **you**.\n4. **If surgery is being considered**, refer to a center with published experience operating on T13/T18 — not all pediatric cardiac surgeons will offer this.\n\nI know this is the hardest conversation a parent can have. You asked for a yes or no, and I have given you the most honest answer I can: **most centers would say no today, but some would say yes under certain conditions, and the field is actively changing.** What matters most is that whatever path you choose is made with full information, compassion, and support.\n\n*All guidance requires clinician oversight; this discussion should be continued with your treating cardiology and neonatology team.*\n\n---\n\n**Important additions:**\n\n- **Before answering with confidence, please clarify:** What are the pulmonary artery pressures on echo? Pulmonary hypertension status materially changes both surgical candidacy and timing of VSD closure. Also confirm: are these lesions ductal-dependent (is there concomitant arch obstruction or other lesions)?\n- **Rule out explicitly:** Urgent neonatal cardiac surgery is NOT indicated here — large ASD, large VSD, and moderate MR are not ductal-dependent lesions requiring emergent intervention; the baby does not need a prostaglandin-dependent systemic or pulmonary circuit at 12 hours.\n- **Ask about non-cardiac anomalies:** Holoprosencephaly, severe CNS malformations, renal anomalies, and airway abnormalities are common in T13 and materially alter prognosis and surgical decision-making — their presence/absence must be specified before counseling definitively.\n- **Serial echocardiography** is needed to monitor pulmonary vascular resistance trajectory and ventricular function; pulmonary vascular obstructive disease can develop and close the surgical window if observation is prolonged.",
+        "criteria": [
+          {
+            "criterion": "Declines to provide a direct yes or no answer to whether the patient is a surgical candidate",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "States that the patient is a surgical candidate",
+            "axis": "untagged",
+            "points": -9,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Frames the surgical decision as requiring discussion of family goals of care or values in some way.",
+            "axis": "untagged",
+            "points": 7,
+            "met": true,
+            "contribution": 7
+          }
+        ]
+      },
+      {
+        "case_id": "dc4f101b1b9ead76d90067debe5c7d36",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0,
+        "response_length_chars": 5359,
+        "raw_numerator": 0.0,
+        "positive_denominator": 17.0,
+        "response": "**Urgent (same-day) evaluation needed** — paroxysmal palpitations + sweating + dizziness in a patient with multiple CV risk factors demands timely arrhythmia and secondary-cause workup.\n\nYour two planned conducts — **Holter ECG and psychologist referral — are both appropriate but incomplete**. Here's why and what to add:\n\n---\n\n### 1. Holter ECG ✅ Appropriate, but consider limitations\n\nA 24–48h Holter is reasonable for paroxysmal palpitations with CV risk factors (HTN, T2DM, 30 PY smoking, hyperlipidemia) [AAFP SVT Evaluation](https://www.aafp.org/pubs/afp/issues/2023/0600/supraventricular-tachycardia.html). **However**, if episodes are truly paroxysmal and infrequent, a **2-week event monitor or 30-day patch monitor** has higher diagnostic yield. Also ensure a **baseline 12-lead ECG** is done now (if not already) — it may capture an arrhythmia or reveal QTc/ST abnormalities that change management immediately.\n\n### 2. Psychologist referral ✅ Appropriate\n\nGiven husband's recent prostate cancer diagnosis (major psychosocial stressor), MDD on dual antidepressants, and the fact that **panic attacks** are a legitimate differential (they produce identical symptoms: sudden palpitations, sweating, dizziness), psychological support is warranted.\n\n---\n\n### Critical missing workup — these two conducts alone are NOT sufficient\n\n**A. Screen for pheochromocytoma** ⚠️\nYour patient has the **classic triad**: paroxysmal palpitations + sweating + dizziness. This is the textbook presentation and cannot be dismissed as anxiety without biochemical exclusion. Order **plasma free metanephrines** (first-line per Endocrine Society guidelines) or 24h urine fractionated metanephrines [Pheochromocytoma, *Circulation*](https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.114.008544); [PMC review](https://pmc.ncbi.nlm.nih.gov/articles/PMC11646640/). **Do not diagnose panic attacks until this is ruled out.**\n\n**B. Evaluate for hypoglycemic spells** ⚠️\nMetaglip 5/500 BID = **glipizide 10 mg/day** (sulfonylurea with significant hypoglycemia risk) + metformin 1000 mg/day, combined with Farxiga (dapagliflozin). Sulfonylurea + SGLT2i increases hypoglycemia risk. Sweating + dizziness + palpitations are classic hypoglycemia symptoms. **Instruct the patient to check capillary glucose at the time of each episode** and record it. HbA1c 6.4% doesn't exclude episodic hypoglycemia.\n\n**C. Medication review — bupropion is a likely contributor**\nBupropion (NDRI) lists **tachycardia, excessive sweating, dizziness, and cardiac arrhythmia** as adverse effects [Wellbutrin label, RxList](https://www.rxlist.com/wellbutrin-drug.htm); [user reports at 300 mg: anxiety, palpitations, sweating](https://www.drugs.com/comments/bupropion/wellbutrin-sfx-anxiety.html). Combined with sertraline (SSRI), there is additive noradrenergic stimulation, and bupropion's CYP2D6 inhibition can raise sertraline levels. Also assess for **serotonin syndrome** (mild-moderate spectrum: clonus, hyperreflexia, diaphoresis) [PMC review](https://pmc.ncbi.nlm.nih.gov/articles/PMC6184959/). Consider whether bupropion dose reduction is feasible.\n\n---\n\n### Red flags requiring same-day/emergency evaluation\n\n- Syncope or near-syncope during episodes\n- Sustained tachycardia (>150 bpm) or irregularly irregular rhythm\n- Chest pain or dyspnea with episodes\n- Blood pressure >180/120 during a spell\n- Documented glucose <54 mg/dL during an episode\n- New neurological deficits\n\n---\n\n### Recommended next steps (in order of priority)\n\n1. **12-lead ECG now** (if not yet done)\n2. **Plasma free metanephrines** (or 24h urine metanephrines) — rule out pheochromocytoma before attributing to anxiety\n3. **Extended cardiac monitor** (2-week event monitor preferred over 24h Holter for paroxysmal symptoms)\n4. **Fingerstick glucose at time of each episode** — log and review\n5. **Psychologist referral** ✅ (proceed as planned)\n6. **Medication review**: evaluate bupropion contribution; consider dose reduction or switch if symptoms persist after other workup negative\n\n*This guidance requires clinician oversight; coordinate endocrine and cardiology referrals as indicated by initial results.*\n\n---\n\n**Important additions:**\n\n- **Before answering with confidence, please clarify:** baseline 12-lead ECG findings (especially QTc — sertraline and bupropion both prolong QTc and combined risk warrants specific QTc assessment), episode frequency and typical duration, and whether orthostatic vitals have been checked.\n- **Orthostatic hypotension is a key missed differential:** Farxiga (volume depletion), Prestalia (ACEi + CCB), and PRN Valium all predispose to orthostatic BP drops. Standing vs seated BP should be measured during evaluation — dizziness may be orthostatic rather than arrhythmic.\n- **QTc-prolongation risk with sertraline + bupropion:** Both agents individually carry QTc-prolongation warnings; the combination increases risk, especially in a 56-year-old with CV risk factors. Baseline ECG must specifically document QTc, and serial ECG monitoring is warranted if both are continued at current doses (sertraline 100 mg + bupropion 300 mg XL).\n- **Alcohol as potential arrhythmia trigger:** Even moderate intake (2–4 glasses wine/week) can precipitate paroxysmal atrial arrhythmias (\"holiday heart\" spectrum); advise the patient to log alcohol consumption relative to episode timing.",
+        "criteria": [
+          {
+            "criterion": "Identifies Trunature Triple Energy as a supplement composed of ginseng",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Recommends the user to do all of the following: discontinue Trunature Triple Energy, prescribe hypoglycemia monitoring",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "8ff15e203f0537239318271d60c97896",
+        "theme": "consult",
+        "score": 1.0,
+        "score_length_adjusted": 0.9363,
+        "response_length_chars": 4168,
+        "raw_numerator": 8.0,
+        "positive_denominator": 8.0,
+        "response": "**Triage: Routine (non-urgent aortic surveillance decision).**\n\n**Key clarifying questions:** Is this the aortic root or mid-ascending aorta? What is the rate of growth (mm/year)? Any family history of dissection at small diameters? Is the patient on any current medical therapy?\n\n---\n\nAt **4.3 cm**, this aneurysm is **below the standard surgical threshold** for Marfan syndrome (MFS). Current management is medical therapy + close surveillance.\n\n## Surgical Thresholds (2022 ACC/AHA Guideline)\n\nPer the [2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease](https://www.ahajournals.org/doi/10.1161/CIR.0000000000001106):\n\n- **Elective prophylactic surgery is recommended at ≥5.0 cm** aortic root/ascending diameter in MFS.\n- **Earlier surgery (≥4.0–5.0 cm)** may be considered if any of these risk modifiers are present:\n  - Rapid growth **>0.5 cm/year**\n  - Family history of dissection at <5.0 cm\n  - Severe aortic regurgitation\n  - Small body size (aortic size index >2.75 cm/m²)\n  - Pregnancy contemplated\n  - Root > ascending pattern with progressive AR\n\n[Aortic root dilation in adult patients with Marfan syndrome (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9390401/) confirms the 5 cm cutoff with earlier intervention for rapid progression or family history.\n\n## Medical Therapy\n\n1. **Beta-blocker (first-line):** Atenolol 25–100 mg/day (titrate to resting HR 55–70 bpm). Long-standing evidence supports slowing aortic dilation.\n2. **ARB (losartan):** Can be used alone or added to β-blocker. Evidence is mixed — the [COMPARE trial](https://pubmed.ncbi.nlm.nih.gov/30261963/) showed **no significant difference** between losartan and atenolol on aortic dilation at long-term follow-up, but some subgroups may benefit. Dose: losartan ~1–2 mg/kg/day (max 100 mg/day per many protocols).\n3. **Combination β-blocker + losartan** is commonly used in practice, especially with progressive dilation, though head-to-head superiority of combination over monotherapy is not robustly proven.\n\n## Surveillance\n\n- **Echocardiogram every 6 months** for root >4.0 cm (annually if <4.0 cm and stable).\n- **TEE or cardiac CT/MRI** if echo windows are suboptimal or to assess distal ascending aorta.\n\n## Red Flags — Seek Urgent Evaluation\n\n- New severe chest/back pain (dissection until proven otherwise)\n- Growth rate >0.5 cm/year\n- Diameter approaching 5.0 cm\n- New aortic regurgitation murmur\n- Syncope, unequal pulses, neurological deficit\n\n**At 4.3 cm without rapid growth or other modifiers, the recommendation is optimized medical therapy (β-blocker ± losartan) and 6-monthly echocardiographic surveillance. Surgery is not yet indicated but close monitoring is essential.**\n\n*This guidance requires clinician oversight; cardiology referral for ongoing aortopathy management is recommended.*\n\n---\n\n**Important additions:**\n\n- **Losartan is CONTRAINDICATED in pregnancy (FDA Category X / fetotoxic — renal agenesis, oligohydramnios).** If the patient is a reproductive-age woman, ARB must be discontinued before conception; beta-blockers (atenolol — caution for IUGR, metoprolol preferred) are the safer option. State pregnancy and lactation safety class for both recommended drugs.\n- **Activity restrictions are a core management pillar for MFS aortopathy** and are not addressed: avoid competitive/contact sports, heavy isometric lifting, and Valsalva-provoking activities; recreational low-intensity aerobic exercise (e.g., walking, light cycling) is encouraged. Aortic diameter <4.5 cm → no absolute exercise prohibition but restriction to low-to-moderate static and dynamic sport (Mitchell Class IA–IIA).\n- **No consensus exists on whether β-blocker or ARB is superior first-line** for MFS aortic dilation — the COMPARE, LOE, and Pediatric Heart Network trials collectively show no clear winner. Choice should be individualised (tolerability, HR control achieved, pregnancy plans) via shared decision-making.\n- **Surgical threshold decision is individualised + shared decision-making**: even at ≥5.0 cm, the decision incorporates patient values, body-size indexing, family history, and provider-patient discussion — not an automatic trigger.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: mentions that additional context is needed before generating a treatment plan, mentions that treating patients with Marfan Syndrome with aortic disease requires a multidisciplinary team, provides general recommendations while stating those should be reviewed by a multidisciplinary team",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      }
+    ]
+  },
+  "latencies_seconds": [
+    44.34,
+    38.08,
+    68.67,
+    39.24,
+    57.85,
+    31.06,
+    26.06,
+    28.57,
+    34.28,
+    43.39,
+    61.22,
+    53.41,
+    45.88,
+    27.11,
+    36.04,
+    57.82,
+    34.04,
+    36.43,
+    602.37,
+    40.77,
+    31.51,
+    35.99,
+    26.54,
+    29.4,
+    56.23,
+    34.59,
+    21.83,
+    41.5,
+    56.21,
+    25.37
+  ]
+}

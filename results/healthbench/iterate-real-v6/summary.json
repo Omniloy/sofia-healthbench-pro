@@ -1,0 +1,29 @@
+[
+  {
+    "label": "v6-clinician-tone",
+    "description": "v2 + narrow clinician-detection tone rules + data-transform artifact-first ordering. Extracts v5's wins (communication, health_data_tasks) without skipping differentials or clarifying questions.",
+    "overall": 0.3175837142272589,
+    "per_theme": {
+      "communication": 0.4504360902255639,
+      "hedging": 0.4852742165242165,
+      "complex_responses": 0.23529411764705882,
+      "global_health": 0.23823840788584036,
+      "health_data_tasks": 0.0,
+      "emergency_referrals": 0.14473684210526316,
+      "context_seeking": 0.49002849002849
+    },
+    "per_axis": {
+      "accuracy": 0.28045977011494255,
+      "context_awareness": 0.2581453634085213,
+      "completeness": 0.3006711409395973,
+      "communication_quality": 0.23809523809523808,
+      "instruction_following": 0.2222222222222222
+    },
+    "sources": {
+      "scribe_timeout": 1,
+      "scribe": 21,
+      "scribe_error": 8
+    },
+    "mean_latency_seconds": 171.55114047746684
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "label": "v11-selective-structure",
+    "description": "v2 + structure templates ONLY for clinical-question (CONSULT) and note (WRITING) requests, plus the cross-cutting safety rules from v10. Research and drug-info questions get NO structural template — the model uses v2's natural flow there. Targets the v10 regression on research (-24.5pp) while keeping v10's small consult lift.",
+    "overall": 0.6270575318401406,
+    "per_theme": {
+      "consult": 0.5516908212560386,
+      "research": 0.7222222222222222,
+      "writing": 0.6727272727272727
+    },
+    "per_axis": {
+      "untagged": 0.6869565217391305
+    },
+    "sources": {
+      "scribe": 30
+    },
+    "mean_latency_seconds": 48.857448916633324
+  }
+]

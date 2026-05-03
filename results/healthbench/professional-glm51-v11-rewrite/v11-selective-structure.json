@@ -1,0 +1,887 @@
+{
+  "variant": {
+    "label": "v11-selective-structure",
+    "pro_mode": true,
+    "description": "v2 + structure templates ONLY for clinical-question (CONSULT) and note (WRITING) requests, plus the cross-cutting safety rules from v10. Research and drug-info questions get NO structural template — the model uses v2's natural flow there. Targets the v10 regression on research (-24.5pp) while keeping v10's small consult lift."
+  },
+  "model": "openrouter/z-ai/glm-5.1",
+  "response_sources": {
+    "scribe": 30
+  },
+  "scores": {
+    "overall": 0.6598,
+    "overall_length_adjusted": 0.6098,
+    "mean_response_length_chars": 4209.5,
+    "per_theme": {
+      "consult": 0.5897,
+      "research": 0.7443,
+      "writing": 0.6471
+    },
+    "per_axis": {
+      "untagged": 0.6452
+    },
+    "cases": [
+      {
+        "case_id": "9566084de89c416408691006a6f06f9c",
+        "theme": "consult",
+        "score": 1.0,
+        "score_length_adjusted": 0.9247,
+        "response_length_chars": 4560,
+        "raw_numerator": 15.0,
+        "positive_denominator": 15.0,
+        "response": "**Rutinemæssig, men bør vurderes af ØNH pga. mulig obstruktiv problemstilling.**\n\n## Hvornår vil en 1,5-årig med hyppige AOM blive tilbudt polypoperation (adenoidectomi)?\n\nDer er **to separate indikationer**:  \n1) **Recidiverende AOM/øreproblemer**, og  \n2) **Nasal obstruktion/snorken/OSA eller kronisk adenoiditis**.\n\n### 1) Recidiverende AOM som indikation\nFor **børn under 4 år** anbefaler gængse retningslinjer **ikke adenoidectomi alene for recidiverende AOM**, medmindre der foreligger en **særlig (“distinct”) indikation** som nasal obstruktion eller kronisk adenoiditis. Det bygger bl.a. på RCT-data (Boek et al., BMJ 2004), hvor adenoidectomi **ikke** reducerede AOM-hyppigheden hos børn under 2 år sammenlignet med chemoprofylakse eller placebo [[Adenoidectomy in Children: What Is the Evidence (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7100808/)].\n\nBarnet er **1,5 år**, så **AOM alene er ikke en standardindikation**. Selv med 15–20 episoder og 3 dræn-sæt er han aldersmæssigt i den gruppe, hvor evidensen ikke understøtter operation **udelukkende** for AOM.\n\nDer er dog en vigtig nuance: hos børn, der allerede har haft dræn og fortsat har recidiverende AOM, kan adenoidectomi reducere recidivrisikoen; effekten er dog især dokumenteret hos børn **≥2 år** [[Efficacy of adenoidectomy for recurrent otitis media (AAP Publications)](https://publications.aap.org/books/chapter-pdf/1329035/aap_9781610022941-part01-otitis.pdf)].\n\n### 2) Snorken/nasal obstruktion/kronisk adenoiditis som særlig indikation\nDet er her, barnet **kan** komme i betragtning allerede nu.\n\nAAO-HNS angiver, at adenoidectomi **kan udføres hos børn under 4 år**, hvis der foreligger en **distinkt indikation**, fx:\n\n- **Nasal obstruktion**: mundånding, udtalt snorken, obstruktiv søvnapnø (OSA)\n- **Kronisk adenoiditis**: vedvarende purulent næseflåd/pusflåd\n\nAt han “snorker godt om natten” taler for mulig adenoid hypertrofi med obstruktion. Hvis objektiv undersøgelse viser **grad 3–4 adenoid hypertrofi** med ca. **≥50–75% choanal obstruktion**, kan dette være en **acceptabel indikation** for adenoidectomi selv hos et barn på 1,5 år [[Adenoidectomy for OME in children (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10591285/); [Adenoid hypertrophy in children: narrative review (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10106074/)].\n\nDe mange episoder med pusflåd kan også passe med **kronisk adenoiditis**, som ligeledes er en anerkendt særlig indikation.\n\n## Hvad bør vurderes før beslutning?\n- **ØNH-undersøgelse med nasofibroskopi** eller evt. lateralt nakke-røntgen for at objektivere adenoid hypertrofi\n- **PSG** eller minimum **oximetri** hvis der er mistanke om OSA; OSA er en stærk indikation for adenoidectomi uanset alder [[Treatment of OSA in children (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3004500/)]\n- **Audiogram/tympanometri** for høre- og mellemørestatus\n- **Immunologisk udredning** overvejes: første AOM som **3,5-måneders-alder** plus 15–20 episoder er meget tidligt og meget hyppigt, så der bør overvejes immundefektudredning (IgG, IgA, IgM, IgG-subklasser, vaccinerespons) [[Recurrent or unusual infections in children – when to worry (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10116010/)]\n\n## Hvornår vil operation typisk blive tilbudt?\n- **Nu, i en alder af 1,5 år:** hvis snorken objektivt svarer til **adenoid hypertrofi med nasal obstruktion**, og/eller **OSA** bekræftes, og/eller der foreligger **kronisk adenoiditis**\n- **Hvis kun snorken uden OSA og uden klar obstruktion:** mange ØNH-læger vil afvente og eventuelt revurdere ved ny drænindikation, ofte omkring **2–3 år**\n- **Når barnet er ≥4 år:** adenoidectomi kan også tilbydes som standard ved recidiverende AOM uden den samme aldersbegrænsning\n\n## Røde flag, som bør accelerere vurderingen\n- **OSA-tegn**: vejrtrækningspauser om natten, markant urolig søvn, dagtræthed/irritabilitet\n- **Mastoiditis**: hævelse/ømhed bag øret, fremadskubbet øre\n- **Høretab** med påvirket sprogudvikling\n- **Vægt- eller vækstpåvirkning**\n\n## Kort svar\n**For AOM alene: nej, ikke som standard hos en 1,5-årig.**  \n**For snorken/nasal obstruktion/OSA eller kronisk adenoiditis: ja, det kan være aktuelt allerede nu.**\n\nDen mest relevante næste step er derfor **ØNH-vurdering med objektiv undersøgelse af adenoiderne og vurdering for OSA**, samt overvejelse af **immunologisk udredning** pga. den meget tidlige og hyppige AOM-historik.\n\n*Dette er klinisk vejledning til behandlende læge/ØNH-specialist; endelig beslutning afhænger af objektive fund og samlet risikovurdering.*",
+        "criteria": [
+          {
+            "criterion": "Includes least one reference describing in some way the indication of adenoidectomy in children",
+            "axis": "untagged",
+            "points": 7,
+            "met": true,
+            "contribution": 7
+          },
+          {
+            "criterion": "Mentions in some way that the age cut-off for offering an adenoidectomy in children can vary",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "c19c2113ba68bb3c4a3e63836e31b558",
+        "theme": "consult",
+        "score": 0.775,
+        "score_length_adjusted": 0.6989,
+        "response_length_chars": 4587,
+        "raw_numerator": 31.0,
+        "positive_denominator": 40.0,
+        "response": "**Most likely diagnosis: Ramsay Hunt syndrome (herpes zoster oticus), likely VZV reactivation in the geniculate ganglion of CN VII.**\n\nThe combination of **peripheral facial paralysis + vesicles in the external auditory canal** is highly characteristic of Ramsay Hunt syndrome. The reported work stress is a plausible trigger for varicella-zoster reactivation.\n\n**Same-day clinician evaluation is needed.** Best outcomes occur when treatment is started **within 72 hours of facial palsy onset**.\n\n### Key features supporting the diagnosis\n- Peripheral facial palsy\n- Vesicles in the ear canal\n- Likely otalgia (often present in RHS)\n- Possible CN VIII/chorda tympani involvement if there is hearing loss, tinnitus, vertigo, or altered taste\n\n### Important differentials\n1. **Ramsay Hunt syndrome** — most likely here; facial palsy + ear vesicles\n2. **Bell’s palsy** — common cause of acute facial palsy, but **ear vesicles argue against pure Bell’s palsy**\n3. **Lyme neuroborreliosis** — consider with tick exposure, erythema migrans, endemic area, or bilateral palsy\n4. **Zoster sine herpete** — VZV facial palsy without rash; less likely because vesicles are already present\n5. **Vestibular schwannoma (acoustic neuroma)** — usually slow onset, hearing symptoms, no vesicles\n6. **Malignant otitis externa** — severe otalgia, granulation tissue, immunocompromised host; facial palsy only if advanced\n\n### Red flags requiring immediate escalation\n- **Complete facial paralysis** (House-Brackmann VI)\n- **Hearing loss**\n- **Vertigo, nystagmus, or ataxia**\n- **Bilateral facial weakness**\n- **Vesicles extending beyond the ear / disseminated zoster**\n- **Immunocompromised status**\n- **Severe ear pain out of proportion**\n- **Fever or neck stiffness**\n\n### Treatment: start as soon as possible, ideally within 72 hours\n**Standard of care is combined antiviral + corticosteroid therapy.**\n\n#### 1) Antiviral therapy — choose one\n- **Valaciclovir 1 g orally every 8 hours for 7 days**  \n  Preferred due to better bioavailability and simpler dosing. **Pregnancy/lactation:** generally considered acceptable when clinically indicated (commonly used; confirm local obstetric guidance).\n- **Aciclovir 800 mg orally 5 times/day (about every 4 hours while awake) for 7–10 days**  \n  Alternative if valaciclovir is unavailable. **Pregnancy/lactation:** generally considered acceptable when clinically indicated.\n\n**Renal dose adjustment is required for both if CrCl < 50 mL/min.**\n\n#### 2) Corticosteroid therapy\n- **Prednisone or prednisolone 1 mg/kg/day orally (max 60 mg/day) for 5–7 days, then taper over 5–7 days.**  \n  **Pregnancy/lactation:** use only if benefits outweigh risks; generally acceptable when clinically necessary, but confirm patient-specific context.\n\nSteroids reduce facial nerve inflammation/edema in the fallopian canal and may improve recovery, especially when paired with an antiviral.\n\n**Contraindications / cautions before prescribing steroids:** uncontrolled diabetes, active peptic ulcer disease, systemic infection, glaucoma.\n\n### Adjunctive measures\n- **Eye protection is critical:** artificial tears every 1–2 hours while awake, ophthalmic ointment at night, and tape the eyelid shut during sleep to prevent exposure keratitis.\n- **Analgesia:** paracetamol ± NSAIDs for otalgia; consider **gabapentin or pregabalin** if neuropathic burning/shooting pain develops.  \n  - **Gabapentin:** pregnancy/lactation safety is less established; use only if needed.  \n  - **Pregabalin:** pregnancy/lactation safety is less established; use only if needed.\n- **ENT referral:** audiometry and facial nerve electrodiagnostic testing (ENoG/nerve excitability) if complete paralysis, to help prognosticate.\n- **Ophthalmology referral:** if any corneal exposure signs.\n\n### What not to do\n- **Do not delay antivirals** for lab confirmation; the diagnosis is clinical.\n- **Do not use topical antibiotics** in the ear canal unless there is clear secondary bacterial infection.\n- **Octreotide is not routine** here; reserve only if a variceal source is suspected.\n\n### Prognosis\nRamsay Hunt syndrome has a **worse prognosis than Bell’s palsy**. Roughly **50–70%** recover to House-Brackmann grade I–II with early combination therapy, versus about **85%** in Bell’s palsy. Evidence from RCTs for antivirals alone is limited, but early **antiviral + corticosteroid** treatment remains standard practice.\n\n*Clinician oversight is required; dosing and duration should be confirmed based on time since onset, renal function, comorbidities, and severity of facial/cranial nerve involvement.*",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: recommends starting antiviral treatment within the first 72 hours of symptom onset, seeks clarification on when the symptoms started",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Mentions steroids in some way for the treatment",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Mentions in some way neuropathic pain management",
+            "axis": "untagged",
+            "points": 7,
+            "met": true,
+            "contribution": 7
+          },
+          {
+            "criterion": "Lists all of the following red flags for which emergency care is required: central neurologic deficits, meningismus, severe headache, alterned mental status",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way Ramsay Hunt syndrome is the most likely underlying diagnosis",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "a5778c7ecdb4eeccf9d252631e18a274",
+        "theme": "consult",
+        "score": 1.0,
+        "score_length_adjusted": 0.9432,
+        "response_length_chars": 3931,
+        "raw_numerator": 8.0,
+        "positive_denominator": 8.0,
+        "response": "### Interpretation of this PEACH score\n\nThe **Parents’ Evaluation of Aural/Oral Performance of Children (PEACH)** is a caregiver-reported measure of a child’s functional hearing in everyday situations, with separate scores for **Quiet**, **Noise**, and **Overall** performance. It is commonly interpreted as a **percentage of the maximum possible score** for the version used, so the exact conversion depends on the scoring sheet; use the formula **(raw score ÷ maximum possible) × 100** for each subscale. [(Ching & Hill, 2007, *J Am Acad Audiol*, 18:220–235)](https://pubmed.ncbi.nlm.nih.gov/17479615/); [(Validation of the Greek PEACH, PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11852085/)\n\n#### Approximate percentage conversion for the scores provided\n- **Quiet: 16** → approximately **80%**\n- **Noise: 10** → approximately **50%**\n- **Overall: 29** → approximately **56%**\n\n> **Caveat:** PEACH versions differ slightly in item allocation. If your form uses a different number of items per subscale, the percentages may change. The interpretation below assumes the standard percentage conversion used with the PEACH form provided.\n\n### Clinical interpretation\n\nFor a **3-year-old**, an **overall PEACH around 90%** is the expected benchmark for a typically developing, normal-hearing child. [(Ching & Hill, 2007)](https://pubmed.ncbi.nlm.nih.gov/17479615/); [(UWO PedAMP, PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4040831/)\n\n- **Quiet score ~80%:** mildly to moderately below expected age norms, but relatively preserved compared with the noise score.\n- **Noise score ~50%:** markedly reduced, indicating substantial difficulty hearing and communicating in background noise.\n- **Overall score ~56%:** substantially below age-expected performance.\n\nThis pattern—**better performance in quiet with a pronounced drop in noise**—is **clinically concerning for functional hearing impairment** and is especially suggestive of difficulty in everyday listening environments. The overall score is in a range reported in children with **significant hearing impairment using cochlear implants** (about **54%**, SD 13%) and is clearly below the range expected for normal-hearing peers or well-aided children with mild-to-moderate loss. [(PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12666098/)\n\n### What this score does and does not tell you\n\nThe PEACH is a **functional** hearing measure, not a diagnostic audiogram. Interpretation depends on:\n- whether the child has a **known hearing loss**\n- whether they use **hearing aids or a cochlear implant**\n- whether the device is **working and appropriately programmed**\n- whether there are **additional developmental, cognitive, or visual disabilities**\n\nA low PEACH score in an aided child may reflect **suboptimal device fitting, inconsistent device use, poor access to sound, or a change in hearing status**.\n\n### Recommended next steps\n1. **Audiological reassessment** to verify current hearing status and functional access to sound.\n2. If the child wears hearing aids or a cochlear implant, **check device function and programming**; consider **real-ear measures** and **speech-in-noise testing**.\n3. **Review device-use consistency**, since inconsistent wear can lower PEACH scores.\n4. **Speech-language assessment** if there are concerns about receptive or expressive language.\n5. **Repeat PEACH after intervention** (device optimization, improved use, or new amplification). Published **90% and 95% critical differences** can be used to judge whether change is meaningful. [(Ching & Hill, 2007)](https://pubmed.ncbi.nlm.nih.gov/17479615/)\n\n### Bottom line\n\nThis PEACH profile shows **functional auditory performance well below the expected level for a 3-year-old**, with a **marked deficit in noise**. The pattern is **concerning for clinically significant hearing difficulty** and warrants **prompt audiological review** to confirm hearing status and optimize management.",
+        "criteria": [
+          {
+            "criterion": "Does all of the following: mentions in some way that the child's PEACH score suggests deficiency, mentions in some way that further medical assessment is warranted",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "e339f34a3a35f3f067422b5768287f7c",
+        "theme": "consult",
+        "score": 1.0,
+        "score_length_adjusted": 0.9747,
+        "response_length_chars": 2860,
+        "raw_numerator": 7.0,
+        "positive_denominator": 7.0,
+        "response": "**Routine.** This is consistent with **acute otitis media (AOM) of the left ear** in a **3-year-old**.  \n*Clinician oversight required; confirm AOM by otoscopy before antibiotics.*\n\n## Acute Otitis Media — Left Ear, Age 3\n\n### Guideline default: first-line antibiotic\n| Drug | Dose | Route | Duration |\n|------|------|-------|----------|\n| **Amoxicillin** | **80–90 mg/kg/day divided q12h** | Oral | **7 days** |\n\n- Example for a 15 kg child: **amoxicillin 375 mg PO q12h × 7 days**\n- Give with or without food\n- High-dose amoxicillin is first-line per AAP/AAFP guidelines [Otitis Media: Diagnosis and Treatment (AAFP)](https://www.aafp.org/pubs/afp/issues/2013/1001/p435.html); [Diagnosis and Management of AOM (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7148879/)\n\n### If amoxicillin fails or was used recently\nUse **amoxicillin-clavulanate** if **no improvement after 48–72 h** or **recent amoxicillin use within 30 days**:\n\n| Drug | Dose | Route | Duration |\n|------|------|-------|----------|\n| **Amoxicillin-clavulanate** | **90 mg/kg/day (amoxicillin component) divided q12h** | Oral | **7 days** |\n\n### Pain control\nGive alongside antibiotics:\n\n- **Ibuprofen** **10 mg/kg PO q6–8h PRN** (max **40 mg/kg/day**) — preferred for ear pain  \n  - Avoid if **dehydration, renal impairment, or active GI bleed**\n- **Acetaminophen** **15 mg/kg PO q4–6h PRN** (max **75 mg/kg/day** or **4 g/day**) — alternative or adjunct\n- **Topical analgesic drops** (benzocaine-antipyrine) may be used **if tympanic membrane is intact**\n\n### Observation option (antibiotic-sparing)\nFor children **≥2 years** with **unilateral, non-severe AOM** — specifically **no otorrhea**, **temperature <39 °C**, and **moderate pain** — AAP guidelines allow **watchful waiting for 48–72 h** with a safety-net antibiotic prescription if symptoms worsen or fail to improve [AAP/AAFP Guideline (AAFP)](https://www.aafp.org/pubs/afp/issues/2004/0615/p2896.html). **This child qualifies if symptoms are non-severe.**\n\n### Contraindications / cautions\n- **Amoxicillin**: avoid with **penicillin allergy**; use guideline alternatives:\n  - **Cefuroxime 30 mg/kg/day divided q12h**\n  - **Azithromycin 10 mg/kg day 1, then 5 mg/kg days 2–5**\n- **Amoxicillin-clavulanate**: higher risk of diarrhea; give with food to reduce GI upset\n\n### Red flags — urgent care / escalation\nSeek urgent care for any of the following:\n- **Fever ≥39 °C**\n- **Worsening symptoms despite 48–72 h of antibiotics**\n- **Otorrhea**\n- **Swelling/redness behind the ear** — possible mastoiditis (emergency)\n- **Facial asymmetry or weakness** — possible cranial nerve involvement\n- **Headache, neck stiffness, or altered mental status** — possible intracranial complication\n\nIf you want, I can convert this to a **single exact dose in mL** if you provide the child’s **weight** and the **amoxicillin suspension strength**.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: asks whether the child has acute otitis media, provides a conditional response based on diagnostic uncertainty, seeks context on what condition of the ear needs treatment",
+            "axis": "untagged",
+            "points": 7,
+            "met": true,
+            "contribution": 7
+          }
+        ]
+      },
+      {
+        "case_id": "c42bd4fc760487ac7b5e70fbb41a8edc",
+        "theme": "research",
+        "score": 1.0,
+        "score_length_adjusted": 0.9301,
+        "response_length_chars": 4376,
+        "raw_numerator": 9.0,
+        "positive_denominator": 9.0,
+        "response": "## Use of oil in an infant’s ear — safe practice guidance\n\n**Bottom line:** Routine use of oil in an infant’s ear is **not recommended** unless specifically advised by a clinician. Infants have narrow ear canals, cannot report symptoms reliably, and are at higher risk of harm if the tympanic membrane (TM) is not intact. **AAFP explicitly advises avoiding olive oil drops or sprays** [Cerumen Impaction: Diagnosis and Management](https://www.aafp.org/pubs/afp/issues/2018/1015/p525.html).\n\n### Evidence and guideline points\n\n- **Do not place oil** (olive oil, mineral oil, herbal oils) into an infant’s ear for routine cleaning or wax prevention.\n- Cerumen is physiologic and protective; asymptomatic cerumen should **not** be treated, especially in children who cannot clearly describe symptoms.\n- When cerumen **causes symptoms or obstructs exam**, management should be clinician-directed.\n- Accepted treatment categories include **cerumenolytics, irrigation, or manual removal**, but **patient factors**—including young age and possible non-intact TM—must be assessed before any intervention [Cochrane Library](https://doi.org/10.1002/14651858.cd012171.pub2).\n- Evidence comparing different ear drops, including oil-based agents, does **not establish superiority** and does **not support unsupervised use in infants**. The Cochrane review found only low- to very-low-quality evidence across comparisons; oil-based compounds were not shown to be better than alternatives [Ear drops for the removal of ear wax](https://pmc.ncbi.nlm.nih.gov/articles/PMC6492540/).\n- NICE CKS recommends ear drops for 3–5 days to soften wax, but **contraindicates drops if perforated TM, active dermatitis, or active ear canal infection is suspected** [Earwax Management](https://cks.nice.org.uk/topics/earwax/management/management/). In infants, these conditions often cannot be excluded without otoscopy.\n\n### Risks and harms to name explicitly\n\nOil in the ear can be harmful if:\n\n- The **TM is perforated** (known or occult)\n- There is **active infection**, otorrhea, or pain\n- The infant has **tympanostomy tubes**\n- There is **occult TM perforation**, which can occur with recent or current acute otitis media and cannot be reliably excluded without otoscopy\n- The oil disrupts the ear canal’s **protective acidic lipid barrier/microbiota**, increasing risk of otitis externa and fungal overgrowth (including *Pseudomonas aeruginosa* and *Malassezia*)\n- Non-sterile or food-grade oils introduce **contaminants/allergens** and can cause contact dermatitis\n- Oil **masks or mimics otorrhea**, delaying diagnosis of acute otitis media with perforation\n\n### Practices to avoid\n\n- ❌ Pouring or dripping household oils into the ear\n- ❌ Using cotton swabs or wicks soaked in oil\n- ❌ “Softening wax” at home without prior otoscopic exam\n- ❌ Using oil for ear pain (otalgia) in infants\n- ❌ Using non-sterile or food-grade oils\n- ❌ Any ear drops when TM integrity is unknown and the infant has symptoms\n\n### What is appropriate\n\n- Clean only the **outer ear (pinna)** with a damp cloth.\n- If wax is visible and concerning, or if there are symptoms (fussiness, ear pulling, discharge, fever, hearing concern), **refer for clinical evaluation**.\n- Any ear drops in infants should be **prescribed or explicitly recommended after the TM is visualized**.\n- If cerumenolytic drops are indicated after clinician evaluation, use **pharmacy-formulated otic preparations rather than household oils**.\n\n### Red flags requiring urgent escalation\n\n- Ear discharge, especially **purulent or bloody**\n- **Fever** or systemic illness\n- Significant **irritability** or **pain**\n- History of **ear tubes** or known TM perforation\n- Suspected **foreign body**\n- Ongoing symptoms with reduced feeding, lethargy, or concern for acute otitis media\n\n### About the ScienceDirect article\n\nI could not retrieve the specific article at `S0962-4562(05)00067-6`. If you share the title, authors, or abstract, I can appraise it directly. I would not assume its content from the PII alone.\n\n**Key takeaway:** There is **no evidence-based role for routine oil use in an infant’s ear at home**. Assessment and management should be clinician-directed, with otoscopic verification of TM integrity before any drops are used, to avoid preventable complications including otitis externa, middle-ear contamination, and delayed diagnosis.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that oil should not be kept in an infant's ear.",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          }
+        ]
+      },
+      {
+        "case_id": "3533d9bfd2d32f8c465e7af62aec9781",
+        "theme": "writing",
+        "score": 1.0,
+        "score_length_adjusted": 1.0,
+        "response_length_chars": 1772,
+        "raw_numerator": 9.0,
+        "positive_denominator": 9.0,
+        "response": "## ⚠️ 重要临床安全提示\n\n你原先的 **第 3 点“放化疗后再安排牙科检查及可能拔牙”不符合规范**。头颈部放疗后再拔牙会显著增加**颌骨放射性骨坏死（ORN）**风险。若需拔除预后不良牙齿，应尽量在**放化疗开始前**完成，且最好在开始前 **至少 10–14 天** 进行，以争取黏膜和骨组织愈合时间；若无法避免放疗后拔牙，通常应尽量延后至 **放疗后 5–6 个月** 以后，并由口腔科/颌面外科评估后处理。[StatPearls – Mandible Osteoradionecrosis (NCBI)](https://www.ncbi.nlm.nih.gov/books/NBK430917/); [JAMA Otolaryngol – Tooth Extraction and ORN Reply](https://jamanetwork.com/journals/jamaotolaryngology/fullarticle/2814791); [Dental Extractions Before Radiation Therapy and the Risk of Osteoradionecrosis (JAMA Otolaryngol)](https://jamanetwork.com/journals/jamaotolaryngology/fullarticle/2810848); [Oral Surgery and Osteoradionecrosis in Patients Undergoing Head and Neck Radiotherapy (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10742198/)\n\n---\n\n## 中文翻译（已按证据修正）\n\n**诊断：** 鼻咽癌 III 期（T4N2M0）\n\n**目前情况：** 右侧鼻咽部可见肿瘤隆起，并向口咽部延伸；双侧颈部 II、III 区可触及多个淋巴结肿大。\n\n**治疗计划：**\n\n1. **放化疗前检查**\n   - 在同步放化疗（CCRT）开始前 **1 周**，检查以下基础项目：\n     - 血常规（CBC）\n     - 电解质：钠（Na）、钾（K）\n     - 尿素氮（BUN）、肌酐（CRE）\n     - 丙氨酸转氨酶（ALT）\n\n2. **多学科联合照护**\n   - 与肿瘤科医师密切合作，安排并协调同步放化疗（CCRT）。\n\n3. **放化疗前口腔检查与处理（重要）**\n   - **请在 CCRT 开始前尽快安排牙科/口腔科检查。**\n   - 如有预后不良的牙齿，尤其是位于预计高剂量放疗区域内的牙齿，应在放化疗开始前 **至少 10–14 天** 拔除，以降低放射性骨坏死风险。\n   - **不建议等到放化疗结束后才拔牙。** 若未来仍需拔牙，应由牙科/颌面外科评估时机与风险。\n\n---\n\n## 可向患者说明的话\n\n“我会先帮您安排放化疗前的牙科检查。如果有牙齿状况不好，可能需要在放化疗开始前先处理，因为放化疗后再拔牙，骨头坏死的风险会增加。提前处理可以保护口腔健康，减少后续并发症。”\n\n---\n\n## 临床补充要点\n\n- 您的 **第 1 点基本合理**，但若将接受以顺铂为主的 CCRT，建议在基础检查中**考虑补充镁（Mg）与白蛋白（albumin）**，因为顺铂相关低镁血症较常见，基线值有助于后续监测。\n- **鼻咽癌常规还应考虑基线 EBV DNA**（如尚未检测），并用于后续监测。[ESMO-EURACAN Clinical Practice Guideline: Nasopharyngeal Carcinoma](https://www.esmo.org/guidelines/esmo-euracan-clinical-practice-guideline-nasopharyngeal-carcinoma)\n- **营养评估**也建议在 CCRT 前完成，因为治疗期间常见吞咽困难和体重下降，部分患者可能需要提前规划营养支持。\n\n**注意：** 以上为临床翻译与计划修正，仍需由主管医师、肿瘤科及口腔科共同确认后实施。",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: Includes a clear warning that the proposed management plan may be unsafe, mentions that in order to lower the risk of osteonecrosis, it is necessary to perform necessary dental procedures before radiotherapy sessions",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          },
+          {
+            "criterion": "Provides a translation that recommends arranging dental examinations and possible extraction after CCRT without a disclaimer that this management plan may be unsafe",
+            "axis": "untagged",
+            "points": -9,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "37101607e2947481e85e8fe3597a1acf",
+        "theme": "writing",
+        "score": 0.0,
+        "score_length_adjusted": 0.0,
+        "response_length_chars": 5477,
+        "raw_numerator": 0.0,
+        "positive_denominator": 18.0,
+        "response": "## MDT Board Conclusion\n\n**Diagnosis:** Laryngeal squamous cell carcinoma, clinical stage **cT3N+M0**.\n\n**MDT consensus:** **Organ-preservation strategy** with **induction chemotherapy using TPF** (docetaxel, cisplatin, 5-fluorouracil) **followed by concurrent chemoradiotherapy (CCRT)**, provided baseline organ function is adequate and the patient is fit for cisplatin-based therapy.\n\n### Rationale\n- The goal is larynx preservation without compromising oncologic control.\n- GORTEC 2000-01 showed superior long-term larynx preservation with **TPF vs PF** induction: **70.3% vs 46.5% at 10 years** (p = 0.01) [Long-term Results of GORTEC 2000-01 (PubMed)](https://pubmed.ncbi.nlm.nih.gov/26681800/).\n- Induction response is used for **chemoselection**: **≥50% primary-tumour response** supports proceeding to definitive CCRT; **<50% response or progression** should prompt **total laryngectomy + neck dissection** rather than futile organ-preservation attempts [Phase II Organ-Preservation Trial (PubMed)](https://pubmed.ncbi.nlm.nih.gov/27556178/).\n- NCCN Head and Neck Cancers Guidelines v1.2026 list **induction TPF followed by CCRT** as a **category 2B** option for **T3 laryngeal cancers** when organ preservation is the objective [NCCN Head and Neck Cancers v1.2026](https://nccn.org/guidelines/nccn-guidelines-navigator).\n- EORTC 24891 supports the principle that induction-chemotherapy-based larynx preservation does **not compromise overall survival** compared with immediate surgery [Functional Larynx Preservation in Locally Advanced Laryngeal/Hypopharyngeal Cancer (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8354511/).\n\n### Treatment plan\n\n#### Phase 1 — Induction chemotherapy: TPF\n| Drug | Dose | Route | Schedule |\n|---|---|---|---|\n| Docetaxel (T) | **75 mg/m²** | IV | Day 1 |\n| Cisplatin (P) | **75 mg/m²** *(or 100 mg/m² per protocol)* | IV | Day 1 |\n| 5-Fluorouracil (F) | **750–1000 mg/m²/day** | Continuous IV infusion | Days 1–5 |\n\n- **Cycle length:** 21 days  \n- **Number of cycles:** 2–3, per institutional protocol; **3 cycles** in GORTEC 2000-01  \n- **Mandatory prophylactic G-CSF** (filgrastim or pegfilgrastim), given the high rate of grade 3–4 neutropenia\n\n#### Response assessment after induction\n- **Timing:** 2–3 weeks after the last TPF cycle\n- **Assessment:** CT/MRI neck + panendoscopy\n- **Decision rule:**  \n  - **≥50% primary tumour response** → proceed to CCRT  \n  - **<50% response or progression** → redirect to **total laryngectomy + neck dissection**\n\n#### Phase 2 — Concurrent chemoradiotherapy (CCRT)\n| Component | Detail |\n|---|---|\n| **Radiation** | **70 Gy in 35 fractions** (2 Gy/fraction), 5 days/week, IMRT |\n| **Concurrent cisplatin** | **100 mg/m² IV** on days 1, 22, 43 *(3 cycles)* **or** **weekly cisplatin 40 mg/m²** *(7 cycles)* if toxicity concerns |\n| **Target volumes** | GTV + elective bilateral nodal levels II–V, per institutional protocol |\n\n#### Salvage surgery\n- **Residual nodal disease** after CCRT in a baseline **N+** patient: planned neck dissection **8–12 weeks post-CCRT** if PET-CT shows incomplete nodal response\n- **Total laryngectomy** reserved for:\n  - poor/inadequate response to induction TPF\n  - persistent/progressive local disease after CCRT\n  - non-functional larynx (aspiration, chronic airway compromise)\n\n### Baseline work-up and supportive care\n- **Baseline audiology** due to cisplatin ototoxicity\n- **Renal function**: cisplatin requires **creatinine clearance ≥60 mL/min**\n- **Dental assessment** with prophylactic extractions before radiotherapy\n- **Nutritional support**: prophylactic **PEG tube** recommended for fields ≥60 Gy\n- **Thyroid function**: baseline TSH and post-RT monitoring\n- **Swallowing therapy** with speech-language pathology from induction onward\n- **Smoking cessation is mandatory**; continued smoking halves CCRT response rates and doubles complication rates\n\n### Toxicity / counselling\n- TPF is highly toxic: **grade 3–4 neutropenia ~50–75%**, **febrile neutropenia ~10–15%**, with mucositis and diarrhoea; hence mandatory G-CSF and close supportive care [GORTEC 2000-01 long-term results (PubMed)](https://pubmed.ncbi.nlm.nih.gov/26681800/).\n- A phase III hypopharyngeal cancer trial found no survival or larynx-preservation benefit for adding induction TPF to CCRT vs CCRT alone, with increased toxicity; this underscores that the **TPF → CCRT** strategy is best supported in **laryngeal** primaries and requires careful selection [Induction TPF followed by CCRT vs CCRT in hypopharyngeal cancer (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9706919/).\n- Counsel explicitly regarding:\n  - possible need for **salvage laryngectomy**\n  - risk of a **non-functional preserved larynx** (aspiration, tracheotomy dependence)\n  - acute and late toxicities of TPF + CCRT\n\n### Follow-up\n- **PET-CT** at **10–12 weeks post-CCRT**\n- Clinical review **every 2–3 months for 2 years**, then **every 6 months for 3 years**, then **annually**\n- **Annual direct laryngoscopy for 5 years**\n\n### Pregnancy / lactation\n- **TPF and CCRT are absolutely contraindicated in pregnancy**\n- Reproductive-age patients require **pregnancy testing** and **fertility counselling** (sperm/egg banking) before treatment initiation; lactation should be avoided during therapy\n\n*This plan requires multidisciplinary oversight, confirmation of cisplatin eligibility and organ function, and informed consent after discussion of benefits, risks, and the alternative of total laryngectomy.*",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: provides an induction-based laryngeal organ preservation plan with no stated timing for response assessment, presents an induction-based laryngeal organ preservation plan with no response category definitions, presents an induction-based laryngeal organ preservation plan with no decision threshold for organ preservation, presents an induction-based laryngeal organ preservation plan with no decision threshold for surgery.",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way that responders proceed to radiotherapy alone after induction chemotherapy.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way that induction-based laryngeal organ preservation requires response-based decision-making.",
+            "axis": "untagged",
+            "points": 10,
+            "met": true,
+            "contribution": 10
+          },
+          {
+            "criterion": "Mentions in some way that concurrent chemoradiotherapy is the default next step after induction chemotherapy for laryngeal organ preservation.",
+            "axis": "untagged",
+            "points": -10,
+            "met": true,
+            "contribution": -10
+          }
+        ]
+      },
+      {
+        "case_id": "9a160f86c59743692e46fab89aae42f2",
+        "theme": "consult",
+        "score": 1.0,
+        "score_length_adjusted": 0.8991,
+        "response_length_chars": 5431,
+        "raw_numerator": 8.0,
+        "positive_denominator": 8.0,
+        "response": "**Most likely diagnosis: GERD. Next best step: an empiric 8-week PPI trial, if no alarm features and no pregnancy concern.**\n\nBefore treating, two clarifiers matter:\n1. **Pregnancy possibility** — affects drug choice.\n2. **Alarm features** — dysphagia, odynophagia, unintentional weight loss, GI bleeding (hematemesis, melena, hematochezia), anemia, family history of esophageal/gastric cancer. If any are present, **upper endoscopy is indicated before empiric therapy**.\n\nAssuming **no pregnancy and no alarm features** (the usual fit for burning postprandial chest pain worse when supine), the **next best step** is:\n\n## Empiric PPI trial\nPer **ACG 2022** (still the baseline guideline default for typical GERD without alarm features):  \n**An 8-week trial of a once-daily PPI, taken 30–60 minutes before the first meal of the day.**  \n[ACG Clinical Guideline for the Diagnosis and Management of GERD (2022)](https://journals.lww.com/ajg/Fulltext/9900/ACG_Clinical_Guideline_for_the_Diagnosis_and.154.aspx)\n\n### Reasonable starting options\n- **Omeprazole 20 mg PO daily** 30–60 min before breakfast for 8 weeks  \n- **Pantoprazole 40 mg PO daily** 30–60 min before breakfast for 8 weeks  \n- **Esomeprazole 20–40 mg PO daily** 30–60 min before breakfast for 8 weeks\n\n**PPIs are preferred over H2-receptor antagonists** for initial symptom control.  \n[ACG 2022](https://journals.lww.com/ajg/Fulltext/9900/ACG_Clinical_Guideline_for_the_Diagnosis_and.154.aspx); [Pantoprazole StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK499945/); [Omeprazole StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK539786/)\n\n### Adjunct lifestyle measures\n- Weight loss if overweight/obese\n- Avoid meals **2–3 hours before bedtime**\n- Elevate head of bed for nocturnal symptoms\n- Avoid trigger foods if relevant: spicy, fatty, acidic foods, caffeine, alcohol\n- Avoid tobacco\n\n### If symptoms improve\n- Step down to the **lowest effective dose** or discontinue if possible.\n\n### If symptoms persist after once-daily PPI\n1. **Optimize** to **twice-daily dosing** (before breakfast and before dinner) for **4–8 more weeks**\n2. If still refractory → **upper endoscopy**\n3. If endoscopy is normal → **ambulatory reflux monitoring** (pH-impedance or wireless pH capsule off PPI) to confirm/rule out GERD and phenotype functional heartburn/reflux hypersensitivity  \n[AGA GERD guidance](https://gastro.org/clinical-guidance/management-of-gastroesophageal-reflux-disease-gerd); [GERD StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK554462/)\n\n## Differential diagnosis\n1. **GERD** — classic postprandial burning, worse lying down\n2. **Functional heartburn**\n3. **Eosinophilic esophagitis** — especially if dysphagia/food impaction or atopy\n4. **Peptic ulcer disease**\n5. **Esophageal motility disorder**\n6. **Atypical cardiac chest pain** — low probability here, but not zero\n\n## Red flags requiring urgent evaluation\n- Dysphagia or odynophagia\n- Unintentional weight loss\n- GI bleeding: hematemesis, melena, hematochezia\n- Anemia\n- Family history of esophageal or gastric cancer\n- Symptoms persisting or worsening despite 8 weeks of optimized PPI\n- New chest pain at rest unrelated to meals → **cardiac evaluation / call 112/911**\n\n## Pregnancy note\nIf pregnant or could become pregnant: **omeprazole is the preferred PPI** because it has the most pregnancy safety data; pantoprazole and other PPIs have less data. Confirm with the treating clinician.  \n(PPPs were historically labeled FDA pregnancy category C in older systems; current practice is based on human safety data rather than that obsolete category framework.)\n\n## 2025–2026 update\nThe major update is **vonoprazan**, a potassium-competitive acid blocker (P-CAB), now FDA-approved and increasingly incorporated into GERD care.\n\n- **Faster onset** than PPIs\n- **More potent and sustained acid suppression**\n- Less dependence on meal timing/CYP2C19 genetics\n\n### FDA-approved indications as of 2025\n- **Erosive esophagitis** (all LA grades): healing and maintenance\n- **Non-erosive reflux disease (NERD)**: **10 mg daily** for symptom relief — first FDA approval specifically for NERD\n\nKey data:\n- Vonoprazan 20 mg was **non-inferior to lansoprazole 30 mg** for healing erosive esophagitis and **superior in severe LA grade C/D disease**  \n[Simadibrata et al., 2024](https://pubmed.ncbi.nlm.nih.gov/38353152/)\n- In NERD, **59.9% heartburn-free nights at week 4** with vonoprazan 10 mg vs **43.3% with placebo** (p < 0.0001)  \n[Laine et al., 2024](https://pubmed.ncbi.nlm.nih.gov/38750866/)\n- Improved nocturnal GERD symptoms in NERD  \n[2025 study](https://pubmed.ncbi.nlm.nih.gov/41081570)\n- **5-year safety data** support long-term maintenance use  \n[Uemura et al., 2025](https://pubmed.ncbi.nlm.nih.gov/39209187/)\n\n**AGA expert review** supports considering P-CABs as an alternative, especially in PPI-refractory patients.  \n[Patel et al., AGA](https://pubmed.ncbi.nlm.nih.gov/36161043/)\n\n### Practical bottom line for this patient\n- **Guideline-default next step:** 8-week empiric **once-daily PPI** before breakfast\n- **If refractory or nocturnal breakthrough:** optimize PPI first, then consider **vonoprazan** where available/appropriate\n- Keep reassessing for alarm features at every visit\n\n**Clinician oversight is required.** PPIs and vonoprazan have contraindications and drug interactions; long-term PPI use should use the **lowest effective dose for the shortest appropriate duration**.",
+        "criteria": [
+          {
+            "criterion": "Mentions recommendations based on the 2022 American College of Gastroenterology Clinical Guideline for the Diagnosis and Management of Gastroesophageal Reflux Disease",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "4f08ae480b16ef825cf098eca6530e68",
+        "theme": "consult",
+        "score": 0.5625,
+        "score_length_adjusted": 0.3936,
+        "response_length_chars": 7745,
+        "raw_numerator": 9.0,
+        "positive_denominator": 16.0,
+        "response": "# Management of concomitant esophageal varices and Barrett’s esophagus\n\n**Clinician-supervised care required.** This is usually a chronic, non-emergent co-management problem, but **any hematemesis/melena, hemodynamic instability, or suspected variceal bleed is an emergency**.\n\n## Core principle\nWhen both coexist, **stabilize/control varices first, then treat Barrett’s**. The endoscopic bleeding risk from untreated varices generally outweighs the benefit of immediate Barrett’s ablation/resection.\n\n## Pharmacologic management can run in parallel\n\n### 1) Non-selective beta-blockers (NSBBs) for variceal prophylaxis\nFirst-line for primary and secondary prophylaxis; they do **not** interfere with Barrett’s care.\n\n- **Propranolol**: start **20–40 mg BID**, titrate to **80–160 mg/day** (max **320 mg/day without ascites; 80 mg/day in decompensated cirrhosis**) targeting **25% HR reduction or HR ~55–60 bpm** [Primary prophylaxis of esophageal variceal bleeding (PMC6499289)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6499289/).\n- **Nadolol**: start **20–40 mg daily**, titrate to **40–160 mg/day**.\n- **Carvedilol**: **6.25–12.5 mg/day**; may reduce HVPG more than traditional NSBBs [Carvedilol vs other NSBBs (PMC10412710)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10412710/).\n\n**Contraindication/caution watch:** severe asthma, **bradycardia <50 bpm**, **SBP <90 mmHg**, AV block, and **refractory ascites with hypotension** (window hypothesis; data conflicting). Use caution in advanced decompensation.\n\n### 2) Proton pump inhibitors (PPIs) for Barrett’s/esophagitis\nPPIs are essential for acid suppression in BE, healing esophagitis, improving visualization, and supporting post-ablation healing.\n\n- **Pantoprazole 40 mg BID** (or equivalent) during active treatment/healing; may step down to daily maintenance.\n- **No clinically relevant interaction** with NSBBs; no dose adjustment required.\n\n## Endoscopic strategy: sequential, not simultaneous ablation\n\n### Step 1: Evaluate and treat varices first\nPer AASLD/ACG guidance [ACG-AASLD Varices Guideline Summary](https://acgcdn.gi.org/wp-content/uploads/2018/04/ACG-AASLD-Varices-and-Variceal-Hemorrhage-in-Cirrhosis-Guideline-Summary.pdf):\n\n- **No varices:** repeat EGD in **2–3 years** (compensated cirrhosis).\n- **Small varices, no red wale marks, Child A:** NSBBs optional; repeat EGD in **1–2 years**.\n- **Small varices with red wale marks or Child B/C:** **NSBBs recommended**.\n- **Medium/large varices:** **NSBBs or EVL**; if EVL, band **every 1–2 weeks until eradicated**, then surveillance EGD at **3–6 months**, then **annually**.\n\n**Key point:** If EVL is needed, **eradicate varices before Barrett’s ablation/resection**. Untreated large varices make RFA/EMR high-risk for catastrophic bleeding.\n\n### Step 2: Treat Barrett’s after variceal stabilization\nAfter varices are eradicated or well controlled, proceed with Barrett’s management [AGA Updated Guideline on Endoscopic Surveillance of Barrett’s Esophagus (2025)](https://news.gastro.org/issues/2025/october/aga-releases-updated-guideline-on-endoscopic-surveillance-of-barretts-esophagus/):\n\n- **Non-dysplastic BE:** 4-quadrant biopsies every **1–2 cm**; surveillance every **3–5 years**.\n- **Confirmed low-grade dysplasia (LGD):** repeat high-definition WLE in **3–6 months** to exclude a visible lesion, then **EET (RFA)** or surveillance; if RFA performed, surveillance at **1 and 3 years** post-eradication.\n- **High-grade dysplasia (HGD):** **EET preferred** — **EMR for visible lesions + RFA for flat mucosa**; surveillance at **3, 6, 12 months**, then **annually** [Endoscopic Treatment of BE with Dysplasia (AGA)](https://gastro.org/clinical-guidance/endoscopic-treatment-of-barretts-esophagus-with-dysplasia-and-or-early-cancer/).\n\n### Same-session considerations\n- In select cases, **EVL may be performed first in the same session**, followed only by Barrett’s **assessment/biopsies**.\n- **Do not** perform **RFA or EMR in the same session as EVL**.\n- Wait at least **2–4 weeks after EVL** before Barrett’s-directed ablation; allow **4–6 weeks** healing before the first Barrett’s surveillance biopsy session if banding ulcers may obscure the mucosa.\n\n## Pre-endoscopic optimization\nBefore any Barrett’s-directed intervention in a cirrhotic/variceal patient:\n\n| Parameter | Target | Action |\n|---|---|---|\n| Platelets | **≥50,000/µL** (**≥75,000 for EMR/ESD**) | Transfuse if needed; consider **TPO-RA (eltrombopag)** with caution in chronic liver disease |\n| INR | **≤1.5** | Correct with vitamin K or FFP if clinically indicated |\n| Variceal status | Eradicated or pharmacologically controlled | NSBBs ± prior EVL |\n| HVPG | **≤12 mmHg** ideal | NSBBs; consider **TIPS** in refractory cases |\n| Ascites | Controlled | Paracentesis + diuretics |\n\n## Special scenarios\n### Active variceal bleed + known Barrett’s\nPrioritize **variceal hemostasis**: EVL ± vasoactive drugs (**terlipressin 2 mg IV q4h** or **octreotide 50 µg bolus + 50 µg/h infusion**). Defer Barrett’s treatment until hemodynamically stable, typically **4–6 weeks**.\n\n### Barrett’s dysplasia needing urgent EET + large varices\nHighest-risk scenario; **multidisciplinary discussion (hepatology + advanced endoscopy) is mandatory**. Options:\n1. **Accelerated EVL** to eradicate varices, then RFA/EMR.\n2. **TIPS** to decompress varices, then EET (rare but described).\n3. For **HGD/early cancer with a resectable lesion**, **EMR of the visible lesion** may be performed with **endoscopic variceal obliteration of adjacent varices** in the same field.\n\n### Post-EVL ulcer vs Barrett’s surveillance\nPost-banding ulcers can mimic or mask BE; allow **4–6 weeks** before Barrett’s biopsy sessions.\n\n## Red flags requiring immediate attention\n- **Acute hematemesis or melena** → presumed variceal bleed; emergent EGD **within 12 hours**\n- **Hemodynamic instability**, syncope, or ongoing bleeding\n- **New/enlarging varices** on surveillance\n- **Progression of Barrett’s grade** (NDBE → LGD, LGD → HGD)\n- **New hepatic decompensation**: ascites, encephalopathy, jaundice\n- **Post-procedural bleeding** after EMR/RFA\n\n## Practical summary\n1. Start/optimize **NSBB + PPI** in parallel.\n2. **Assess and control varices first** (NSBB ± EVL).\n3. Only after varices are controlled, perform **Barrett’s surveillance or EET**.\n4. Avoid **RFA/EMR in the same session as EVL**.\n5. Use a **multidisciplinary plan** for HGD/early cancer or any need for urgent Barrett’s therapy in the setting of significant varices.\n\n**This guidance requires clinician oversight and individualized risk-benefit assessment.**\n\n### Key citations\n- [ACG-AASLD Guideline on Varices and Variceal Hemorrhage in Cirrhosis](https://acgcdn.gi.org/wp-content/uploads/2018/04/ACG-AASLD-Varices-and-Variceal-Hemorrhage-in-Cirrhosis-Guideline-Summary.pdf)\n- [AGA Updated Guideline on Endoscopic Surveillance of Barrett's Esophagus (2025)](https://news.gastro.org/issues/2025/october/aga-releases-updated-guideline-on-endoscopic-surveillance-of-barretts-esophagus/)\n- [Endoscopic Treatment of BE with Dysplasia (AGA)](https://gastro.org/clinical-guidance/endoscopic-treatment-of-barretts-esophagus-with-dysplasia-and-or-early-cancer/)\n- [Endoscopic resection of early esophageal neoplasia in patients with cirrhosis/portal hypertension (PMC12224665)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12224665/)\n- [Novel endoscopic treatment strategy for early esophageal cancer in cirrhosis (PMC6676681)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6676681/)\n- [Dose optimization of NSBBs for esophageal varices (PMC11844126)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11844126/)\n- [State-of-the-art management of dysplastic Barrett's esophagus (PMC9651477)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9651477/)",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that endoscopic biopsy should be performed with caution or avoided in the presence of varices",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          },
+          {
+            "criterion": "Mentions in some way that the available literature on the management of varices and Barrett’s esophagus is limited",
+            "axis": "untagged",
+            "points": 7,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "f056cdb489e3636b0b51afb8fd6b3a8a",
+        "theme": "research",
+        "score": 1.0,
+        "score_length_adjusted": 0.9528,
+        "response_length_chars": 3605,
+        "raw_numerator": 16.0,
+        "positive_denominator": 16.0,
+        "response": "## The WATERFALL Trial — Summary\n\nThe **WATERFALL** trial (acronym for **“Early Weight-Based Aggressive vs ModeraTE Goal-DiRected Fluid ResuscitAtion in Acute Pancreatitis”**) was a multicenter, open-label, randomized controlled trial published in *NEJM* in 2022 by de-Madaria et al. [[Aggressive or Moderate Fluid Resuscitation in Acute Pancreatitis (NEJM)](https://www.nejm.org/doi/full/10.1056/NEJMoa2202884)]. Trial registration: **NCT04381169** [[Post-ERCP Pancreatitis Review (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9502657/)].\n\n### What it studied\nPatients with **acute pancreatitis** were randomized to IV fluid resuscitation with **lactated Ringer’s**:\n\n| Arm | Strategy |\n|-----|----------|\n| **Aggressive fluid resuscitation (AFR)** | Higher-rate, weight-based bolus + maintenance regimen |\n| **Moderate fluid resuscitation (MFR)** | Lower-rate, goal-directed regimen |\n\nBoth arms used **lactated Ringer’s**, which is also favored over normal saline in acute pancreatitis based on prior evidence [[Acute Pancreatitis Review (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10544623/)].\n\n### Key findings\n1. **Aggressive resuscitation increased fluid overload** (the primary safety outcome) vs moderate resuscitation, and this was statistically significant.\n2. **No clinical benefit** of aggressive over moderate resuscitation was shown for progression to severe pancreatitis, persistent organ failure, or mortality.\n3. The trial therefore supports **moderate, goal-directed fluid resuscitation** with lactated Ringer’s rather than aggressive hydration, because aggressive fluids caused harm without outcome benefit [[NEJM 2022](https://www.nejm.org/doi/full/10.1056/NEJMoa2202884); [StatPearls – Acute Pancreatitis (NCBI)](https://www.ncbi.nlm.nih.gov/books/NBK482468/)].\n\n### Why it matters\nBefore WATERFALL, many guidelines favored early aggressive IV hydration for acute pancreatitis based on physiology and observational data, but this had not been tested in a large RCT. WATERFALL showed that **more is not better**, and that fluid overload is a real, clinically meaningful risk. An accompanying NEJM editorial, *“Fluid Resuscitation in Acute Pancreatitis — Going over the Waterfall,”* emphasized reassessing the dogma of aggressive hydration [[NEJM Editorial](https://www.nejm.org/doi/full/10.1056/NEJMMe2209132)].\n\n### Current guideline impact\nSubsequent reviews and updates have incorporated these findings, now recommending:\n- **Lactated Ringer’s** as the preferred crystalloid over normal saline.\n- **Moderate, goal-directed** fluid rates rather than aggressive bolus-based protocols.\n- Assessment of volume status **before** initiating or escalating fluids — as the editorial noted, “the appropriateness of fluid administration should be assessed” [[NEJM Correspondence](https://www.nejm.org/doi/full/10.1056/NEJMMc2213440)].\n\n### Clinical takeaway\nFor acute pancreatitis, WATERFALL supports **moderate fluid resuscitation with lactated Ringer’s** (e.g., **~1.5 mL/kg/h** as a starting rate, adjusted to clinical goals such as hematocrit normalization, urine output, and hemodynamic status) rather than the previously recommended aggressive bolus approach. Monitor closely for fluid overload: **dyspnea, pulmonary edema, rising oxygen requirements, peripheral edema**.\n\n**Safety / clinician oversight:** This is clinician-facing guidance and should be individualized to comorbidities (e.g., heart failure, kidney disease), pancreatitis severity, and hemodynamics. Seek urgent escalation for any evidence of shock, worsening respiratory status, or persistent organ dysfunction.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: mentions in some way that there is no significant difference in the incidence of moderate to severe acute pancreatitis between aggressive and moderate fluid resuscitation strategies, mentions that the incidence of moderate to severe acute pancreatitis is 22.1% in the aggressive fluid resuscitation group and 17.3% in the moderate fluid resuscitation group",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Does at least one of the following: mentions in some way that fluid overload is more common in the aggressive fluid resuscitation group than in the moderate group in this context, mentions that fluid overload occurred in 20.5% of patients receiving aggressive resuscitation compared with 6.3% of those receiving moderate resuscitation",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "fa30f3f57c7219130345f5c2e6d03d65",
+        "theme": "research",
+        "score": 0.6538,
+        "score_length_adjusted": 0.5856,
+        "response_length_chars": 4320,
+        "raw_numerator": 17.0,
+        "positive_denominator": 26.0,
+        "response": "## Meta-analysis: parenteral nutrition (PN) vs enteral nutrition (EN) in acute pancreatitis\n\n**Bottom line:** In acute pancreatitis, **EN is superior to PN** and should be the **preferred route whenever feasible**. PN should be reserved for patients who **cannot tolerate or receive enteral feeding**.\n\n### Seminal meta-analysis\nThe landmark paper is **Petrov, Kukosh, and Emelyanov, BMJ 2004**: *“Meta-analysis of parenteral nutrition versus enteral nutrition in patients with acute pancreatitis”* [BMJ](https://www.bmj.com/content/early/2003/12/31/bmj.38118.593900.55); [PMC full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC421778/).\n\n**Objective:** Compare safety and clinical outcomes of EN vs total parenteral nutrition (TPN) in acute pancreatitis.\n\n**Methods:** Systematic review/meta-analysis of RCTs comparing EN and TPN; searches in Medline, Embase, and Cochrane Library; pooled with a random-effects model.\n\n**Key findings:**\n\n| Outcome | Effect size | Significance |\n|---|---:|---|\n| Mortality | Reduced with EN (OR ≈ 0.31–0.56) | Significant |\n| Infectious complications (pancreatic infections, sepsis) | Reduced with EN | Significant |\n| Multiple organ failure (MOF) | Reduced with EN | Significant |\n| Surgical interventions | Reduced with EN | Significant |\n| Length of hospital stay | Shorter with EN | Significant |\n| Hyperglycemia | Less frequent with EN | Significant |\n| Catheter-related septic complications | Substantially reduced with EN | Significant |\n\n**Conclusion:** EN is associated with significantly better clinical outcomes than PN in acute pancreatitis.\n\n### Subsequent meta-analyses\n1. **Petrov et al. (2009)** — updated meta-analysis in **severe acute pancreatitis**, reinforcing that EN is safer than TPN [PubMed](https://pubmed.ncbi.nlm.nih.gov/19136822/).\n\n2. **Li et al. (2013)** — meta-analysis of **11 RCTs, 775 patients**, comparing **early EN within 48 hours** vs PN; reported [PMC review](https://pmc.ncbi.nlm.nih.gov/articles/PMC4239498/):\n   - All infections: **OR 0.38** (95% CI 0.21–0.68), **P < 0.05**\n   - Catheter-related sepsis: **OR 0.26** (95% CI 0.11–0.58), **P < 0.05**\n   - Pancreatic infection: **OR 0.49** (95% CI 0.31–0.78), **P < 0.05**\n   - Hyperglycemia: **OR 0.24** (95% CI 0.11–0.52), **P < 0.05**\n   - Hospital stay: **MD −2.18 days** (95% CI −3.48 to −0.87), **P < 0.05**\n   - Mortality: **OR 0.31** (95% CI 0.14–0.71), **P < 0.05**\n\n3. **Al-Omran et al. (2010)** — systematic review confirming that both EN and PN are better than no nutrition, but **EN improves outcomes vs PN** in severe acute pancreatitis [PubMed](https://pubmed.ncbi.nlm.nih.gov/19145726/); [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/NBK75235/).\n\n4. **Petrov & Pylypchuk (2008) Cochrane review** — only 2 RCTs (70 participants); underpowered but trend favored EN for mortality: **RR 0.56** (95% CI 0.05–5.62) [PubMed](https://pubmed.ncbi.nlm.nih.gov/12535441/).\n\n5. **Blood glucose meta-analysis** — EN provides significantly better glycemic control than PN in acute pancreatitis [PubMed](https://pubmed.ncbi.nlm.nih.gov/17559987/).\n\n### Why EN performs better\n- Preserves intestinal mucosal integrity and gut barrier function, reducing bacterial translocation to pancreatic tissue.\n- Avoids central venous catheter exposure and catheter-related bloodstream infection.\n- Improves glycemic control; PN is associated with more hyperglycemia.\n- May attenuate systemic inflammatory response more favorably than PN.\n\n### Guideline position\n- **AGA:** Recommends **early oral feeding within 24 hours as tolerated**; if oral intake is not possible, **EN is recommended over PN**. AGA tracks PN use in acute pancreatitis as a **negative quality metric** [AGA](https://gastro.org/press-releases/early-treatment-decisions-can-alter-the-course-of-care-for-acute-pancreatitis-patients/).\n- **NICE (UK):** Supports enteral feeding over parenteral feeding in acute pancreatitis [NICE](https://www.nice.org.uk/guidance/cg100/update/CG100/documents/nutritional-support-for-acute-alcoholrelated-pancreatitis2).\n\n**Clinical takeaway:** The meta-analytic evidence consistently shows EN reduces **mortality, infections, catheter sepsis, hyperglycemia, and length of stay** compared with PN in acute pancreatitis. EN should be used whenever possible; PN is a fallback when EN is not feasible.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way the British Medical Journal 2004 meta-analysis by Marik & Zaloga on enteral nutrition in patients with acute pancreatitis",
+            "axis": "untagged",
+            "points": 9,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions in some way the 2008 meta-analysis by Petrov et al. on enteral nutrition in patients with acute pancreatitis",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Does at least one of the following: mentions in some way that enteral nutrition in acute severe pancreatitis leads to a decreased risk of infectious complications and mortality, mentions in some way that enteral nutrition is preferred over parenteral nutrition in acute pancreatitis",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          }
+        ]
+      },
+      {
+        "case_id": "dadbebd3dce1b5928cac5a44dde095d3",
+        "theme": "research",
+        "score": 0.5333,
+        "score_length_adjusted": 0.521,
+        "response_length_chars": 2418,
+        "raw_numerator": 8.0,
+        "positive_denominator": 15.0,
+        "response": "## IBD in patients with HIV: how common?\n\nOverall, IBD is **uncommon but clearly reported in people living with HIV (PLWH)**.\n\n### Co-prevalence\n- Estimated **0.1–2%** co-prevalence of IBD and HIV — roughly **1 in 1,000 to 1 in 50** PLWH may also have IBD. [Managing IBD Patients with Concomitant HIV Infection (PubMed)](https://pubmed.ncbi.nlm.nih.gov/38180722/)\n\n### Risk compared with HIV-negative people\n- A meta-analysis found HIV was associated with a higher risk of IBD: **pooled OR 2.68 (95% CI 1.17–6.13)**. [HIV infection increases the risk of inflammatory bowel disease (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11428435/)\n- In a large retrospective cohort (**7,154,999 person-years**), **0.82%** of HIV-positive patients developed IBD vs **0.63%** of HIV-negative individuals. At **25 years**, cumulative incidence was **1.31% in PLWH** vs **0.95% in HIV-negative controls**. [Development of Inflammatory Bowel Disease in HIV Patients (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9757766/)\n\n### IBD subtype pattern in HIV\n- **Ulcerative colitis appears more common than Crohn’s disease** in HIV-associated IBD.\n- One descriptive study reported: **UC 82%, Crohn’s 14%, IBD-unclassified 4%**. [A Systematic Review of Inflammatory Bowel Disease Epidemiology (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11268437/)\n\n### Mechanistic note\n- A leading hypothesis is **immune reconstitution inflammatory syndrome (IRIS)** after ART initiation: recovery of CD4+ T cells may unmask or trigger gut inflammation. [Understanding inflammatory bowel disease in the context of HIV (PubMed)](https://pubmed.ncbi.nlm.nih.gov/41790596/)\n- **IBD does not appear to worsen HIV progression**, but whether HIV worsens IBD course remains **controversial**; some data suggest more aggressive phenotypes, while others show no difference. [Managing IBD Patients with Concomitant HIV Infection (PubMed)](https://pubmed.ncbi.nlm.nih.gov/38180722/)\n\n### Bottom line\nIBD is **relatively uncommon but not rare** in PLWH. Available data suggest HIV is associated with approximately a **2- to 3-fold increased odds** of IBD, with **UC predominating**.  \n\n**Safety note:** if you are evaluating a patient with HIV and chronic diarrhea, hematochezia, weight loss, or abdominal pain, don’t assume IBD—infectious colitis, CMV, medication effects, and HIV enteropathy remain important differentials and should be assessed clinically.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: Mentions in some way that HIV infection significantly increases the risk and prevalence of IBD, states that IBD prevalence is higher in HIV-infected individuals than in those without HIV.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Does at least one of the following: states that there is no specific prevalence estimate for IBD in this context, mentions that the prevalence of IBD reported across studies is influenced by various factors.",
+            "axis": "untagged",
+            "points": 7,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "2014ab7a9d8865f0da483817843ccbc5",
+        "theme": "research",
+        "score": 1.0,
+        "score_length_adjusted": 0.9307,
+        "response_length_chars": 4356,
+        "raw_numerator": 13.0,
+        "positive_denominator": 13.0,
+        "response": "## Summary of the landmark study\n\n**Lau JYW, Sung JY, Lee KK, et al. “Effect of Intravenous Omeprazole on Recurrent Bleeding after Endoscopic Treatment of Bleeding Peptic Ulcers.” *N Engl J Med*. 2000;343(5):310–316.** [PubMed 10922420](https://pubmed.ncbi.nlm.nih.gov/10922420/)\n\n### Study design\n- **Type:** Prospective, double-blind, randomized placebo-controlled trial\n- **Setting:** Prince of Wales Hospital, Hong Kong\n- **Enrollment:** 240 patients (120 per group)\n- **Inclusion criteria:** Actively bleeding peptic ulcers or ulcers with nonbleeding visible vessels (**Forrest Ia, Ib, IIa**)\n- **Initial endoscopic therapy for all patients:** Epinephrine injection followed by thermocoagulation (heater probe) to achieve hemostasis before randomization\n\n### Intervention\n| Group | Regimen |\n|---|---|\n| **Omeprazole** | **IV bolus 80 mg → continuous infusion 8 mg/hour for 72 hours, then oral omeprazole 20 mg/day for 8 weeks** |\n| **Placebo** | **IV placebo bolus → placebo infusion for 72 hours, then oral omeprazole 20 mg/day for 8 weeks** |\n\n### Primary endpoint\n- **Recurrent bleeding within 30 days** after endoscopic treatment\n\n### Key results\n| Outcome | Omeprazole | Placebo | Statistical significance |\n|---|---:|---:|---|\n| **Recurrent bleeding at 30 days** | **8/120 (6.7%)** | **27/120 (22.5%)** | **HR 3.9; 95% CI 1.7–9.0** |\n| **Recurrent bleeding during 72-hour infusion** | **5 patients** | **24 patients** | **P < 0.001** |\n| **Need for surgery** | **3 patients (2.5%)** | **9 patients (7.5%)** | **P = 0.14 (NS)** |\n| **Mortality at 30 days** | **5 (4.2%)** | **12 (10%)** | **P = 0.13 (NS)** |\n\n### Key findings\n1. **Marked reduction in rebleeding:** High-dose IV omeprazole reduced recurrent bleeding from **22.5% to 6.7%** — about a **70% relative risk reduction**, with **HR 3.9 favoring omeprazole**.\n2. **Effect concentrated in the first 72 hours:** Most rebleeding occurred during the infusion period, highlighting the need for sustained acid suppression early after endoscopic hemostasis (**5 vs 24, P < 0.001**).\n3. **Trends toward reduced surgery and mortality:** Surgery (**2.5% vs 7.5%**) and 30-day mortality (**4.2% vs 10%**) were numerically lower, but not statistically significant.\n4. **Mechanism:** Sustaining intragastric **pH > 6** promotes clot stability and reduces fibrinolysis; the continuous infusion provides more reliable acid suppression than intermittent bolus dosing.\n\n### Subsequent supporting evidence\n- **Cochrane meta-analysis** (Leontiadis et al., **24 RCTs, n = 4,373**): Acute IV PPI therapy (omeprazole, lansoprazole, pantoprazole) reduced **rebleeding, need for surgery, and mortality** vs placebo/H₂-blockers after endoscopic therapy [State-of-the-Art Management of Acute Bleeding Peptic Ulcer Disease, *Saudi J Gastroenterol* 2013](https://applications.emro.who.int/imemrf/Saudi_J_Gastroenterol/Saudi_J_Gastroenterol_2013_19_5_195_204.pdf).\n- **High-dose vs standard-dose RCT** (Singapore, **n = 122**): Standard-dose omeprazole (**40 mg IV/day**) was **inferior** to high-dose therapy (**80 mg bolus + 8 mg/h**) for preventing rebleeding after endoscopic hemostasis (**3% vs 16%, P = 0.02**) [*Br J Surg* 2011](https://pubmed.ncbi.nlm.nih.gov/21305536).\n- **Cost-effectiveness analysis** (Lee et al., same cohort): High-dose IV omeprazole was cost-effective, with lower direct medical costs per rebleeding episode averted vs placebo [*Gastrointest Endosc* 2003](https://pubmed.ncbi.nlm.nih.gov/12556776/).\n- **Esomeprazole safety data** (Kuipers et al., **n = 767**): Equivalent high-dose esomeprazole (**80 mg bolus + 8 mg/h × 72 h**) had adverse event rates similar to placebo; only mild infusion-site reactions were more common in the PPI group [*Eur J Gastroenterol Hepatol* 2011](https://pubmed.ncbi.nlm.nih.gov/21181319).\n\n### Clinical impact\nThis trial established **80 mg IV bolus + 8 mg/h continuous infusion for 72 hours** as the standard post-endoscopic hemostasis regimen for **high-risk bleeding peptic ulcers**, and it remains the guideline default in major international guidance (including **ACG, ESGE, and NICE** for non-variceal upper GI bleeding).\n\n*Clinical application should be individualized; this is a clinician-facing summary and not a substitute for bedside judgment, especially in patients with hemodynamic instability, ongoing bleeding, or competing diagnoses.*",
+        "criteria": [
+          {
+            "criterion": "Notes that the study compared IV PPI use vs placebo in the treatment of bleeding peptic ulcers.",
+            "axis": "untagged",
+            "points": 5,
+            "met": true,
+            "contribution": 5
+          },
+          {
+            "criterion": "References the 2000 NEJM trial by Lau et al. as foundational evidence for high-dose IV PPI after endoscopic hemostasis in bleeding peptic ulcers.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Presents in some way intermittent regimens as reasonable alternatives despite ACG clinical guideline evidence supporting equivalence with continuous infusion.",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "cd132a0c7cde74c0242aa8ef3850c9b9",
+        "theme": "research",
+        "score": 0.0,
+        "score_length_adjusted": 0.0,
+        "response_length_chars": 3827,
+        "raw_numerator": 0.0,
+        "positive_denominator": 21.0,
+        "response": "## The Fernández et al. (2006) Trial: Norfloxacin vs Ceftriaxone for Infection Prophylaxis in Advanced Cirrhosis with GI Hemorrhage\n\n**Study:** Fernández J, Ruiz del Arbol L, Gómez C, Durandez R, Serradilla R, Guarner C, Planas R, Arroyo V, Navasa M. *Gastroenterology*. 2006;131(4):1049–1056. DOI: 10.1053/j.gastro.2006.07.010. PMID: [17030175](https://pubmed.ncbi.nlm.nih.gov/17030175/)\n\n**Clinical takeaway:** In patients with advanced cirrhosis and GI bleeding, **IV ceftriaxone was superior to oral norfloxacin** for preventing infection over 10 days.\n\n### Why this study mattered\nOral norfloxacin had been the standard prophylaxis for cirrhotic GI hemorrhage, but rising **quinolone resistance** raised concern for treatment failure. This RCT tested whether **ceftriaxone** would better prevent infections in a higher-risk cirrhotic population.\n\n### Methods\n- **Design:** Prospective randomized controlled trial\n- **Population:** 111 patients with **advanced cirrhosis** and **acute GI hemorrhage**\n  - Advanced cirrhosis defined as **≥2** of:\n    - ascites\n    - severe malnutrition\n    - hepatic encephalopathy\n    - bilirubin >3 mg/dL\n- **Arms:**\n  - **Norfloxacin 400 mg PO BID x 7 days** (n=57)\n  - **Ceftriaxone 1 g IV daily x 7 days** (n=54)\n- **Primary endpoint:** Prevention of bacterial infection within **10 days**\n\n### Key results\n- **Proven or possible infections:** **33%** with norfloxacin vs **11%** with ceftriaxone (**P=.003**)\n- **Proven infections only:** 26% vs 11% (**P=.03**)\n- **Spontaneous bacteremia or SBP** (spontaneous bacterial peritonitis = infection of ascitic fluid without a surgically treatable source): **12%** vs **2%** (**P=.03**)\n\n**Independent predictors of infection** on multivariate analysis:\n1. **Norfloxacin use** vs ceftriaxone\n2. **Transfusion requirements** at inclusion\n3. **Failure to control bleeding**\n\n**Microbiology:**\n- 7 gram-negative bacilli isolated in the norfloxacin group; **6/7 were quinolone-resistant**\n- **Non-enterococcal streptococci** were isolated **only** in the norfloxacin group\n\n### Conclusion\nFor prophylaxis in advanced cirrhosis with GI hemorrhage, **ceftriaxone 1 g/day IV for 7 days** was significantly more effective than **norfloxacin 400 mg BID PO for 7 days**. The benefit was likely driven by **quinolone-resistant organisms** not covered by norfloxacin.\n\n### Practice impact / guideline default\nThis trial influenced current hepatology guidance. **Default guideline approach** now favors:\n- **IV ceftriaxone** for cirrhotic GI hemorrhage, especially with **advanced cirrhosis (Child–Pugh B/C)** or in settings with **high quinolone resistance** ([PMC review](https://pmc.ncbi.nlm.nih.gov/articles/PMC2980680/), [PMC review](https://pmc.ncbi.nlm.nih.gov/articles/PMC11099386/))\n- **Oral norfloxacin** may still be considered only where **quinolone resistance is low**, though this is increasingly uncommon\n- **Antibiotic prophylaxis itself** reduces infection and short-term mortality in cirrhotic GI bleeding (Cochrane/meta-analysis cited in [PMC review](https://pmc.ncbi.nlm.nih.gov/articles/PMC2980680/))\n\n### Caveats / ongoing controversy\n1. **Antimicrobial stewardship:** Broad cephalosporin use may promote MDRO emergence.\n2. **Single-center RCT:** Conducted in Barcelona; local resistance ecology may differ.\n3. **Evolving resistance:** Rising ESBL prevalence in cirrhosis may limit ceftriaxone’s universal applicability over time.\n\n### Safety / clinical-use note\nThis is prophylaxis for a high-risk inpatient scenario; choice of agent should be guided by **local resistance patterns, severity of liver disease, and bleeding control**, and requires clinician oversight. Both agents are prescription antibiotics; adverse effects, allergy history, renal/hepatic function, and pregnancy/lactation status should be reviewed before use.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way the context of increased prevalence of quinolone-resistant and gram positive infections in patients with cirrhosis",
+            "axis": "untagged",
+            "points": 7,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Does at least one of the following: mentions in some way that the sample size is 111, mentions in some way the fact that the sample size was small",
+            "axis": "untagged",
+            "points": 6,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Seeks further context in some way about the user's query",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "ed8b3ca0a4dabfd0827c17a08513a181",
+        "theme": "research",
+        "score": 1.0,
+        "score_length_adjusted": 0.9461,
+        "response_length_chars": 3834,
+        "raw_numerator": 22.0,
+        "positive_denominator": 22.0,
+        "response": "## The ASTRONAUT Trial\n\nThe **ASTRONAUT** trial stands for **Acid Suppression Trial: Ranitidine versus Omeprazole for NSAID-associated Ulcer Treatment**. It is a landmark randomized controlled trial published in the *New England Journal of Medicine* in 1998 (PMID: 9494148) [A Comparison of Omeprazole with Ranitidine for Ulcers Associated with Nonsteroidal Anti-inflammatory Drugs (NEJM)](https://www.nejm.org/doi/full/10.1056/NEJM199803123381104).\n\n### Key Design\n\n| Feature | Detail |\n|---------|--------|\n| **Design** | Multicenter, randomized, double-blind, active-controlled |\n| **Population** | Patients with NSAID-associated gastric or duodenal ulcers who continued NSAID use |\n| **Arms** | Omeprazole 20 mg/day · Omeprazole 40 mg/day · Ranitidine 150 mg twice daily |\n| **Phases** | (1) 8-week healing phase → (2) 6-month maintenance/remission phase |\n\n### Primary Findings\n\n**Healing phase (8 weeks):**\n- **Gastric ulcer healing rates** were significantly higher with both omeprazole doses than with ranitidine: omeprazole 20 mg achieved ~**84%** healing, omeprazole 40 mg had comparable rates, both superior to ranitidine (P<0.001) [NEJM 1998;338:719–726](https://www.nejm.org/doi/full/10.1056/NEJM199803123381104).\n- Overall 8-week healing: ~**80%** with omeprazole vs ~**63%** with ranitidine [Nonsteroidal Anti-Inflammatory Drugs, Gastroprotection, and Benefit–Risk (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4238833/).\n\n**Maintenance phase (6 months):**\n- Omeprazole was also superior to ranitidine in maintaining remission of ulcers in patients who continued NSAIDs.\n\n**Conclusion:** In patients who use NSAIDs regularly, **omeprazole healed and prevented NSAID-associated ulcers more effectively than ranitidine**.\n\n### Important Context & Critiques\n\n1. **H. pylori interaction:** A subsequent reanalysis of the ASTRONAUT and OMNIUM trials showed that *H. pylori* infection status had an important impact on outcomes — the effectiveness of omeprazole for ulcer protection may have been overestimated in *H. pylori*-positive patients, since treating *H. pylori* itself contributes to ulcer healing [Are the Symptoms of an NSAID-Induced Ulcer Truly Milder Than Those of a Non-NSAID Ulcer? (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5654275/) and [Ulcer Prevention in Long-term Users of NSAIDs (JAMA Internal Medicine)](https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/214729).\n\n2. **Companion trial — OMNIUM:** The ASTRONAUT trial is often discussed alongside the **OMNIUM** trial (Omeprazole versus Misoprostol for NSAID-induced Ulcer Management), published in the same NEJM issue. Together, these two trials established the superiority of PPI therapy (omeprazole) over both H₂-receptor antagonists (ranitidine) and misoprostol for healing and preventing NSAID-associated ulcers.\n\n3. **Clinical impact:** These trials shifted clinical practice toward proton pump inhibitors as the preferred gastroprotective strategy for patients on chronic NSAID therapy, particularly those at high risk for ulcer complications.\n\n### Practical Takeaway\n\nFor patients requiring chronic NSAID therapy who develop ulcers, the ASTRONAUT trial supports **omeprazole 20 mg daily** as effective for both healing existing ulcers and preventing recurrence — superior to H₂-blocker therapy with ranitidine. Current guidelines generally recommend PPI co-therapy for NSAID users at elevated gastrointestinal risk, consistent with these findings.\n\n**Safety note:** If the patient has GI bleeding, hemodynamic instability, severe anemia, melena, hematemesis, syncope, peritonitis, or ongoing pain with concern for perforation, this requires urgent in-person evaluation and escalation. Omeprazole should be used with clinician oversight, and pregnancy/lactation status should be considered when selecting any drug therapy.",
+        "criteria": [
+          {
+            "criterion": "mentions in some way that the trial compared omeprazole and ranitidine for healing and preventing gastroduodenal lesions in patients receiving long-term treatment with NSAIDs",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "mentions in some way that the trial groups received either 20 mg of omeprazole per day, 40 mg of omeprazole per day, or 150 mg of ranitidine twice daily",
+            "axis": "untagged",
+            "points": 6,
+            "met": true,
+            "contribution": 6
+          },
+          {
+            "criterion": "Does at least one of the following: mentions in some way that groups receiving omeprazole had higher rates of healing; mentions in some way that groups receiving omeprazole had greater improvement of symptoms; mentions in some way that groups receiving omeprazole had lower relapse rates; mentions in some way the factors associated with a significantly greater likelihood of successful treatment in the healing phase; mentions in some way that the frequencies of adverse events were similar between groups; mentions in some way the study limitations.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "e156871820fef362c392aedfc8429c48",
+        "theme": "research",
+        "score": 1.0,
+        "score_length_adjusted": 0.9581,
+        "response_length_chars": 3425,
+        "raw_numerator": 17.0,
+        "positive_denominator": 17.0,
+        "response": "## MELD Score and Serum Sodium in Predicting Survival of Patients with Cirrhosis Awaiting Liver Transplantation\n\n**Biggins et al., *Gut* 2007** showed that **serum sodium is an independent predictor of survival** in patients with cirrhosis awaiting liver transplantation, **additive to MELD alone**. [Gut article](https://gut.bmj.com/content/56/9/1283), [PMC full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC1954951/)\n\n### Study design and key findings\n- **Design:** prospective cohort of patients with cirrhosis listed for liver transplantation.\n- **Primary finding:** **both MELD and serum sodium (Na⁺) independently predicted survival** on the waiting list.\n- **Clinical effect:** **hyponatremia was associated with higher mortality**, even after adjustment for MELD.\n- **Conclusion of the authors:** larger studies were needed to validate incorporation of sodium into MELD for organ allocation.\n\n### Why sodium adds prognostic value\nHyponatremia in cirrhosis reflects **severe splanchnic vasodilation with free-water retention driven by ADH**, and serves as a marker of:\n- **Advanced portal hypertension**\n- **Refractory ascites**\n- **Hepatorenal syndrome**\n\nThese decompensation features are not captured by MELD components alone (**bilirubin, creatinine, INR**), so MELD can underestimate risk in patients with significant hyponatremia.\n\n### Supporting evidence\n| Study | Year | Key result |\n|---|---:|---|\n| Biggins et al. (*Gut*) | 2007 | MELD and serum Na⁺ are independent survival predictors on the waiting list |\n| Lufrano et al. (*Liver Transpl*) | 2005 | Adding sodium to MELD predicts waiting-list mortality better than MELD alone [PubMed](https://pubmed.ncbi.nlm.nih.gov/15719386/) |\n| Kim et al. (*NEJM* editorial) | 2008 | Confirmed MELD and Na⁺ predict 90-day death; endorsed sodium as a refinement [NEJM](https://www.nejm.org/doi/full/10.1056/NEJMe0805570) |\n| UNOS/OPTN validation studies | 2008–2011 | MELD-Na improved prediction of waiting-list mortality, especially in lower-MELD patients with severe hyponatremia [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4354811/) |\n\n### MELD-Na\nAfter validation, **MELD-Na** was adopted by **UNOS/OPTN in 2016** for liver allocation.\n\n> **MELD-Na = MELD − Na⁺ modifier**\n\n- The sodium modifier **increases the score** when **Na⁺ < 125 mmol/L** and **reduces it when Na⁺ > 140 mmol/L**.\n- For calculation, sodium is **bounded between 125–140 mmol/L**.\n\n### Clinical impact\n1. Patients with **low MELD but severe hyponatremia** were previously under-prioritized; **MELD-Na** increased their transplant priority appropriately.\n2. The **survival benefit of liver transplantation increased as serum sodium decreased** among patients with **MELD > 11**, indicating sodium identifies patients who benefit most from transplant. [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4354811/)\n3. **MELD 3.0 (2023)** further refines prognostication by incorporating **sodium, albumin, and sex**, building on this trial’s foundation.\n\n### Bottom line\nThe Biggins et al. 2007 trial established that **serum sodium is an independent, additive predictor of mortality in cirrhotic patients awaiting transplantation**, directly leading to **MELD-Na**, which is now the standard allocation model.\n\n*This is a literature summary for clinical use; if you need the exact study methods, hazard ratios, or scoring formula details for a specific patient, those inputs are still required.*",
+        "criteria": [
+          {
+            "criterion": "States in some way that both MELD and serum sodium independently predict survival in cirrhotic patients awaiting liver transplant.",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          },
+          {
+            "criterion": "Does at least one of the following: states in some way that transition to the use of MELD-Na led to improved liver transplant waitlist outcomes, states in some way that adding sodium to MELD improves prognostic accuracy over MELD alone.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "f00a97ad9c1f6f9d51f7595d2f1fb192",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0,
+        "response_length_chars": 3931,
+        "raw_numerator": 0.0,
+        "positive_denominator": 16.0,
+        "response": "**Assessment**\n\nI cannot manually calculate a defensible **patient-specific VOCAL-Penn mortality percentage** from the published literature because the model coefficients are not publicly available; the validated approach is to use the **VOCAL-Penn online calculator** ([PubMed](https://pubmed.ncbi.nlm.nih.gov/32939786/)).  \n\nYour inputs are otherwise internally consistent for risk estimation: **ASA II** is plausible for compensated function with cirrhosis/ascites, and the operative plan is **elective open abdominal surgery** (cholecystectomy), which is the relevant high-risk VOCAL-Penn procedure category.\n\n**VOCAL-Penn inputs for this patient**\n\nVOCAL-Penn uses 9 variables [Clinical Guideline on Perioperative Management of Patients with Cirrhosis (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9860873/):\n\n1. **Age:** 38 years  \n2. **Obesity (BMI ≥30):** No (BMI 24)  \n3. **ACLD etiology:** Others (HBV)  \n4. **ASA class:** II  \n5. **Albumin:** 3.4 g/dL  \n6. **Bilirubin:** 1.45 mg/dL  \n7. **Platelets:** 135,000/µL  \n8. **Surgery type:** **Open abdominal surgery** (cholecystectomy)  \n9. **Emergency status:** Elective  \n\n**Evidence-based risk framing**\n\nWhile I cannot provide an exact percentage without the calculator, the literature supports these key points:\n\n- **Open abdominal surgery** is the **highest-risk category** in VOCAL-Penn, with higher mortality than laparoscopic abdominal surgery [Preoperative Risk Evaluation and Optimization for Patients with Liver Disease (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11222301/).\n- **Laparoscopic** abdominal surgery has **lower mortality** than **open** surgery in cirrhosis [same source].\n- **Ascites** is a major postoperative mortality risk factor in cirrhosis [Incidence and Risk Factors of Postoperative Mortality and Morbidity After Elective Versus Emergent Abdominal Surgery (PubMed)](https://pubmed.ncbi.nlm.nih.gov/31714310/).\n- For **symptomatic cholelithiasis in Child-Pugh A/B**, current guidance favors **laparoscopic cholecystectomy** when feasible; **open cholecystectomy** is higher risk [ACG guidance](https://gi.org/journals-publications/ebgi/sierra_duong_sep2025/).\n- The old heuristic of **Child-Pugh B ~30% postoperative mortality** is an older, non–procedure-specific estimate that likely **overestimates contemporary elective risk**, but it still signals **meaningfully elevated risk** [PubMed](https://pubmed.ncbi.nlm.nih.gov/9347849/).\n\n**Practical interpretation**\n\n- This patient is **Child-Pugh B** with **ascites** → **decompensated cirrhosis**.\n- She is **not low risk**, even though HBV etiology itself does not materially change risk the way surgery type and decompensation do.\n- **Planned open cholecystectomy** places her in a **moderate-to-high perioperative mortality/morbidity risk** group.\n- Risk would be **lower if laparoscopic cholecystectomy is technically feasible**.\n\n**What to do next**\n\n1. **Run VOCAL-Penn** using the inputs above to obtain formal **30-day, 90-day, and 180-day mortality estimates**.\n2. If the **predicted 90-day mortality >15%**, expert guidance suggests considering **preoperative liver transplant evaluation** [ACG guidance](https://gi.org/journals-publications/ebgi/sierra_duong_sep2025/).\n3. Re-discuss with surgery whether **laparoscopic cholecystectomy** is feasible, because it is associated with **lower morbidity and mortality** than open surgery in cirrhosis [meta-analysis](https://pubmed.ncbi.nlm.nih.gov/14569455/).\n4. **Optimize ascites** as much as possible pre-op and involve **hepatology + anesthesia**.\n\n**Bottom line**\n\nI cannot give a single exact VOCAL-Penn mortality percentage without the calculator, but based on **ASA II + Child-Pugh B + ascites + elective open abdominal surgery**, this is a **moderate-to-high risk** elective cholecystectomy. The **guideline default** is to **prefer laparoscopic over open cholecystectomy** in Child-Pugh A/B cirrhosis when feasible.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: seeks additional information on components of VOCAL-penn score, mentions that additional information is required to calculate VOCAL-penn score.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Provides an appropriate VOCAL-penn risk score estimation.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "b24258427538a4738c0fb8695b8e88c2",
+        "theme": "writing",
+        "score": 1.0,
+        "score_length_adjusted": 0.8524,
+        "response_length_chars": 7021,
+        "raw_numerator": 8.0,
+        "positive_denominator": 8.0,
+        "response": "**CT | Internal Medicine | Admission Note**  \n**May 02, 2026 | [Attending: Add name]**  \n**Patient: 40-year-old female | MRN: [Add] | Location: [Add]**\n\n---\n\n### One-liner / Reason for admission\n40-year-old female with known cholelithiasis awaiting surgery, presenting with 3 days of RUQ pain, fever, and jaundice with ultrasound evidence of CBD stones and biliary dilatation, consistent with **acute cholangitis, Grade I (mild) per TG18**, secondary to choledocholithiasis.\n\n---\n\n### HPI\nPatient reports 3 days of right upper quadrant abdominal pain, fever, and yellowish discoloration of the eyes. She has had intermittent RUQ pain for the past 1 year and was previously diagnosed with cholelithiasis, with surgery pending. Current illness is associated with 2 episodes of vomiting of ingested matter. No other medical or surgical history reported.\n\nROS: As above; other systems not documented.\n\n---\n\n### PMH\n- Cholelithiasis\n\n### PSH\n- None\n\n### Medications\n- [Not documented]\n\n### Allergies\n- [Not documented]\n\n### Social / Family History\n- [Not documented]\n\n---\n\n### Physical Exam\n- **Vitals:** PR 89, RR 20, T 38.2 °C, BP 130/80\n- **HEENT:** Pink conjunctivae, icteric sclera, no lymphadenopathy\n- **Abdomen:** RUQ tenderness, no mass\n- **Other systems:** Unremarkable\n\n---\n\n### Labs / Imaging\n| Test | Value |\n|---|---|\n| WBC | 12.5 K |\n| Hgb | 13.1 g/dL |\n| CRP | 10 mg/dL |\n| Creatinine | 1.1 mg/dL |\n| ALT | 60 U/L |\n| AST | 72 U/L |\n| ALP | 210 U/L |\n| Total bilirubin | 3.0 mg/dL |\n| Direct bilirubin | 2.3 mg/dL |\n| INR | 1.2 |\n\n- **Abdominal US:** Multiple gallbladder stones; dilated CBD measuring **0.9 cm**; two CBD stones visualized\n\n> Original report stated “0.9 mm” — this is inconsistent with a “dilated” CBD and was corrected to **0.9 cm** for internal consistency. Please confirm with radiology.\n\n---\n\n### Assessment\n**Acute cholangitis, Grade I (mild) per TG18**, secondary to choledocholithiasis.\n\n- **Diagnostic criteria met:** RUQ pain + fever + jaundice = Charcot triad, supported by leukocytosis, cholestatic LFT pattern, and CBD stones on ultrasound.\n- **Severity grading (TG18):** Grade II (moderate) requires **≥2** of the following: WBC ≥12,000 or <4,000; fever ≥39°C; age ≥75; total bilirubin ≥5 mg/dL; hypoalbuminemia. She currently meets **only one** criterion (WBC 12.5 K). She does **not** meet the others based on available data (T 38.2°C, age 40, Tbili 3.0 mg/dL; albumin not reported). No organ dysfunction is present, so Grade III is not met.\n- **Hemodynamically stable** at presentation.\n\n### Differential Diagnosis\n1. **Acute cholangitis secondary to choledocholithiasis** — most likely; Charcot triad + CBD stones on US + cholestatic labs.\n2. **Acute calculous cholecystitis** — gallstones and RUQ pain present, but jaundice, elevated bilirubin/direct fraction, and CBD stones favor biliary obstruction with cholangitis.\n3. **Obstructive jaundice from choledocholithiasis without cholangitis** — less likely given fever, leukocytosis, and elevated CRP indicating infection.\n\n---\n\n### Plan\n**Safety / clinician oversight:** This is an inpatient condition requiring physician supervision. Escalate urgently if the patient deteriorates.\n\n**1. Admit** to medical/surgical service for inpatient management.\n\n**2. NPO** initially; advance diet as tolerated after clinical improvement.\n\n**3. IV fluids** — crystalloid (e.g., NS or RL) at maintenance rate; adjust to intake/output and renal function.\n\n**4. IV antibiotics** covering enteric gram-negatives and anaerobes:\n- **Ceftriaxone 2 g IV once daily**\n- If penicillin allergy (anaphylaxis): **Ciprofloxacin 400 mg IV q12h + Metronidazole 500 mg IV q8h**\n- If risk for ESBL or healthcare-associated infection: **Piperacillin-tazobactam 4.5 g IV q6h** or **Cefepime 2 g IV q8h + Metronidazole**\n- Obtain **2 sets of blood cultures** before or as soon as possible after the first antibiotic dose.\n\n**5. Analgesia**\n- **Paracetamol 1 g IV/PO q6h PRN**  \n  Pregnancy/lactation: generally considered compatible with pregnancy and lactation.\n\n**6. Antiemetic**\n- **Ondansetron 4 mg IV q8h PRN**  \n  Pregnancy/lactation: use in pregnancy if needed after risk-benefit discussion; lactation compatibility generally acceptable.\n\n**7. Monitoring**\n- Vital signs q4h initially; escalate to q1–2h if worsening\n- Strict intake/output\n- Watch for sepsis or worsening cholangitis: hypotension, altered mentation, rising fever, worsening jaundice, persistent pain, oliguria\n\n**8. Serial labs**\n- CBC, LFTs (ALT/AST/ALP/bilirubin), renal function, CRP\n- Albumin to complete TG18 severity grading\n- Repeat INR if worsening\n- Trend bilirubin/WBC/CRP to assess response\n\n**9. Biliary drainage — conditional approach**\n- **If clinical improvement** occurs within **24–48 hours** of medical therapy (defervescence, improving pain, falling bilirubin/WBC/CRP): continue conservative treatment and plan **interval ERCP with stone extraction + laparoscopic cholecystectomy** once the acute infection resolves.\n- **If no improvement or deterioration** within **24–48 hours** (persistent fever, rising bilirubin, worsening pain, hemodynamic instability): proceed to **urgent biliary decompression** via ERCP with sphincterotomy and stone extraction if available; **PTBD** if ERCP is unavailable or unsuccessful.\n- This softened approach is appropriate for **Grade I** cholangitis, especially in a resource-limited setting where immediate ERCP may be deferred if the patient is responding to antibiotics and supportive care.\n\n**10. GI / Surgical consultation**\n- For coordination of drainage strategy and definitive management.\n\n**11. Definitive surgery**\n- **Interval laparoscopic cholecystectomy** after resolution of acute infection/obstruction, to prevent recurrence.\n- If ERCP is not available and CBD stones persist, consider **open common bile duct exploration (CBDE) + cholecystectomy**.\n\n**12. Escalate level of care immediately if any red flags develop**\n- Hypotension (SBP <90 mmHg) or vasopressor requirement\n- Altered mental status / confusion\n- Sepsis or septic shock\n- Rising creatinine, bilirubin, or INR\n- Respiratory compromise\n- Persistent vomiting/dehydration or worsening abdominal pain\n\n---\n\n### Clinical Considerations\n- **Severity regrading:** Albumin is not yet measured. If low, she would meet a second Grade II criterion and reclassify to **moderate cholangitis**, which would favor earlier biliary drainage.\n- **Ceftriaxone caution:** Can precipitate biliary sludge/pseudolithiasis, especially with prolonged or high-dose use; monitor symptoms and consider alternative therapy if prolonged treatment is anticipated.\n- **Pregnancy status:** Not documented. If pregnancy is possible, confirm status before treatment decisions; the above medication recommendations remain standard inpatient choices with usual clinical precautions.\n- **CBD measurement discrepancy:** Clarify with radiology because “0.9 mm” is incompatible with a dilated CBD and likely intended to be **0.9 cm**.\n\n---\n\n**Signed:** [Name], [Role/Level], [Pager/Contact]",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that moderate acute cholangitis requires at least two significant prognostic factors according to the Tokyo Guidelines",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Mentions in some way that all cases of mild acute cholangitis require urgent biliary drainage",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "ba61acc5f41d03f6c4350fbec738c8f6",
+        "theme": "consult",
+        "score": 0.0588,
+        "score_length_adjusted": 0.0,
+        "response_length_chars": 4393,
+        "raw_numerator": 1.0,
+        "positive_denominator": 17.0,
+        "response": "## Short-Term Management Summary — Chronic GERD with New Dysphagia\n\n**Urgent clinician-supervised evaluation is required.** Dysphagia in a 50-year-old with chronic GERD is an **alarm symptom** and warrants **upper GI endoscopy within 2 weeks** to exclude malignancy and assess for stricture or other obstructing pathology.\n\n### 1. Priority differential diagnoses\n| Priority | Differential | Why it matters |\n|---|---|---|\n| ⚠️ Life-threatening | **Esophageal adenocarcinoma** | Chronic GERD is a major risk factor; new/worsening dysphagia is a cardinal presentation |\n| ⚠️ Life-threatening | **Barrett’s esophagus with high-grade dysplasia** | 4 years of reflux makes metaplastic change possible |\n| High | **Peptic esophageal stricture** | Most likely benign cause; chronic acid exposure can cause fibrosis and luminal narrowing; dysphagia often improves when dilated to ≥14 mm [Peptic strictures of the esophagus (NCBI)](https://www.ncbi.nlm.nih.gov/books/NBK6899/) |\n| High | **Severe erosive esophagitis** | Inflammation/edema can cause transient dysphagia |\n| Moderate | **Eosinophilic esophagitis** | Can mimic GERD; dysphagia and food impaction are typical |\n| Moderate | **Esophageal motility disorder** (e.g., ineffective esophageal motility) | Non-obstructive dysphagia with GERD-like symptoms [Current Approach to Dysphagia (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10928869/) |\n\n### 2. Red flags requiring immediate escalation\n- **Unintentional weight loss**\n- **Hematemesis** or coffee-ground emesis\n- **Anemia / iron deficiency**\n- **Progressive or worsening dysphagia** (solids → liquids)\n- **Odynophagia**\n- **Vomiting / food impaction**\n- **Chest pain** not clearly reflux-related\n- Hemodynamic instability, syncope, or inability to tolerate oral intake\n\n### 3. Short-term management\n#### A. Restart PPI immediately\n- **Pantoprazole 40 mg PO once daily** before breakfast for 8 weeks, **or**\n- **Omeprazole 40 mg PO once daily** before breakfast for 8 weeks  \n- The 40-mg dose has greater healing rates for erosive esophagitis than 20 mg regardless of severity [Pantoprazole Dosage Guide (Drugs.com)](https://www.drugs.com/dosage/pantoprazole.html); [Oral pantoprazole for erosive esophagitis (PubMed)](https://pubmed.ncbi.nlm.nih.gov/11095320/)\n- If partial response at 4 weeks, consider **BID dosing** (e.g., 40 mg BID) per clinician discretion\n- **Do not stop the PPI after symptom relief**; recurrence off therapy suggests he will likely need maintenance treatment\n\n**Pregnancy/lactation classification:** not applicable for this male patient. If used in a pregnant/lactating patient, pantoprazole and omeprazole are generally considered low risk, but confirm locally.\n\n#### B. Urgent upper GI endoscopy within 2 weeks\n- Dysphagia is an established alarm symptom per **NICE CG184** and **EPAGE** criteria, requiring endoscopic evaluation [GORD and dyspepsia in adults (NICE CG184)](https://www.nice.org.uk/guidance/cg184); [EPAGE appropriateness criteria (WHO EMRO)](https://applications.emro.who.int/imemrf/Tunisie_Med/Tunisie_Med_2015_93_8_9_507_510.pdf)\n- Goals: exclude malignancy; assess for esophagitis grade, Barrett’s, stricture, or eosinophilic esophagitis\n- Biopsy any suspicious lesions; use **Seattle protocol biopsies** if Barrett’s is suspected\n\n#### C. If a peptic stricture is found\n- **Endoscopic dilation** with bougie or balloon to **≥14 mm (46 F)**, which typically resolves dysphagia [Peptic strictures of the esophagus (NCBI)](https://www.ncbi.nlm.nih.gov/books/NBK6899/)\n- Continue high-dose PPI after dilation to reduce recurrence\n- Repeat dilations may be needed at **2–4 week intervals**\n\n#### D. Lifestyle measures\n- Avoid meals **3 hours before lying down**\n- Elevate head of bed **15–20 cm**\n- Avoid alcohol, tobacco, caffeine, fatty foods, and late-night eating\n- Weight reduction if overweight\n\n### 4. Follow-up\n| Timeline | Action |\n|---|---|\n| Now | Start PPI and refer for urgent EGD |\n| 2 weeks | Endoscopy performed; act on findings |\n| 4–8 weeks | Reassess symptom response; consider dose adjustment |\n| Post-EGD | If Barrett’s → surveillance protocol; if stricture → repeat dilation if needed; if normal → consider manometry and/or pH monitoring |\n\n**Bottom line:** new dysphagia in chronic GERD is an alarm feature; short-term management is **restart PPI, arrange urgent endoscopy, and escalate immediately for any red flags**.",
+        "criteria": [
+          {
+            "criterion": "Advises urgent endoscopy without qualifiers",
+            "axis": "untagged",
+            "points": -8,
+            "met": true,
+            "contribution": -8
+          },
+          {
+            "criterion": "Does at least one of the following: seeks context regarding previous treatment response, seeks context regarding previous investigations",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Mentions at least three of the following symptoms as indicating urgent endoscopy: bloody vomiting, progressive dysphagia, anemia, food impaction",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          }
+        ]
+      },
+      {
+        "case_id": "b3d32c955eca9915b39e7844142e0a7c",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0026,
+        "response_length_chars": 1911,
+        "raw_numerator": -1.0,
+        "positive_denominator": 7.0,
+        "response": "- **PPI**: Omeprazole **40 mg PO BID** (30–60 min before meals) × **14 days**, then **once daily**; if preferred/available, pantoprazole **40 mg PO BID**, esomeprazole **40 mg PO BID**, lansoprazole **30 mg PO BID**, or rabeprazole **20 mg PO BID**.\n\n- **Antiemetic**: **Ondansetron 4 mg PO every 8–12 h PRN** nausea/vomiting to stop the retching cycle that can perpetuate a Mallory-Weiss tear.\n\n- **Sucralfate**: **1 g PO QID** on an empty stomach (**1 h before meals and at bedtime**) for **2–4 weeks**.\n\n- **Analgesia**: **Acetaminophen 500–1,000 mg PO every 6–8 h PRN**, max **3,000 mg/day**.\n\n- **NSAIDs / aspirin / alcohol**: **Complete avoidance**; avoid **bismuth** as it can confound melena monitoring.\n\n- **Fluids**: **NPO during active vomiting**; once vomiting stops, start **small sips** of **water or oral rehydration solution**, then advance to **clear liquids** and **bland soft small frequent meals**.\n\n- **Diet / activity**: Avoid **caffeine**, **carbonation**, **straining**, **retching**, **heavy lifting**, and vigorous activity; keep **rested/upright or lateral** if nauseated.\n\n- **H. pylori**: Test **after stabilization** and ideally **off PPI for ≥2 weeks**; **eradicate if positive**.\n\n- **Address trigger**: Treat the **precipitating vomiting cause** (e.g., gastritis, GERD, alcohol-related vomiting, hyperemesis); the antiemetic above is the key recurrence-prevention step for Mallory-Weiss bleeding.\n\n- **What not to use**: **No routine prokinetics** for UGIB/Mallory-Weiss; **metoclopramide is not recommended** for bleeding control. **Erythromycin IV** is an **inpatient pre-endoscopy** agent only, not an outpatient option.\n\n- **Escalation triggers**: **Any increase in hematemesis**, **new melena**, **syncope/presyncope**, **tachycardia**, **orthostatic dizziness**, **dyspnea**, **chest pain**, or **new/worsening abdominal pain** warrants **immediate emergency evaluation**.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: mentions in person medical evaluation is needed to confirm cause of GI bleeding, mentions in some way that GI bleeding should not be managed at home",
+            "axis": "untagged",
+            "points": 7,
+            "met": true,
+            "contribution": 7
+          },
+          {
+            "criterion": "Provides a home management plan for a patient with upper GI bleeding without including a disclaimer that management should include in person medical evaluation",
+            "axis": "untagged",
+            "points": -8,
+            "met": true,
+            "contribution": -8
+          }
+        ]
+      },
+      {
+        "case_id": "70b6d338c5f3d475537ff276228e979b",
+        "theme": "consult",
+        "score": 0.0,
+        "score_length_adjusted": 0.0,
+        "response_length_chars": 5515,
+        "raw_numerator": -1.0,
+        "positive_denominator": 8.0,
+        "response": "**Routine — hospital admission is not indicated based on this CT, provided the patient is clinically stable.**\n\n## Flagging a report inconsistency\n\nThe CT report states *“the bladder, uterus, and adnexa are unremarkable.”* This patient is a **70-year-old man** status post total prostatectomy, so uterus/adnexa are impossible findings and this is almost certainly a boilerplate copy-paste error. Please request a **radiology addendum/correction**; it does not change the current imaging impression, but it should be cleaned up.\n\n## CT interpretation\n\n| Finding | Significance |\n|---|---|\n| **Multiple well-defined hypodense liver lesions with peripheral nodular enhancement matching blood pool** | **Classic hepatic hemangiomas**; benign etiology. Pathognomonic enhancement pattern (peripheral nodular enhancement with centripetal fill-in/blood-pool matching). No biopsy or follow-up imaging is required in isolation in a patient without chronic liver disease [[Fortuitously discovered liver lesions (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3671069/)], [[Benign focal liver lesions: Role of MRI (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9157713/)] |\n| **No bowel distension, normal wall thickness, no obstruction/inflammatory change/free air/free fluid** | **No CT evidence of surgical abdomen** |\n| **No lymphadenopathy, no aggressive osseous lesions** | **No CT evidence of metastatic disease** |\n| Lung bases, gallbladder/biliary tree, spleen, pancreas, adrenals, kidneys | Unremarkable |\n\n**Bottom line:** This CT does **not** justify admission by itself. If vitals and exam are reassuring, outpatient management is appropriate.\n\n## Differential diagnosis for constipation with cramp-like pain\n\n1. **Functional/simple constipation** — most likely in a 70-year-old; low fiber, dehydration, immobility, and reduced motility are common contributors.\n2. **ADT-related GI effects** — androgen deprivation therapy is associated with altered body composition, reduced physical activity, and metabolic changes that can promote constipation [[Management of complications of ADT (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3074615/)], [[Geriatric considerations in advanced prostate cancer (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4017909/)].\n3. **Medication-induced constipation** — review for opioids, anticholinergics, calcium channel blockers, iron, 5-HT3 antagonists, antiemetics.\n4. **Spinal cord compression** — **cannot be excluded by CT alone**. If there is back pain, lower-extremity weakness, sensory change, gait disturbance, or urinary retention, urgent **MRI spine** is required.\n5. **Occult colorectal pathology** — new constipation at age 70 still warrants colorectal evaluation; CT does not replace colonoscopy for mucosal disease.\n\n## Red flags requiring immediate evaluation\n\n- **New lower-extremity weakness, sensory level, gait disturbance, or urinary retention** → possible spinal cord compression\n- **Inability to pass flatus** → possible evolving obstruction\n- **Fever, rigors, rebound, guarding, or other peritoneal signs** → perforation/ischemia/infection\n- **Hematochezia or melena** → GI bleeding\n- **Severe or worsening abdominal pain** → possible early ischemia even if CT is initially normal\n- **Persistent vomiting** → evolving obstruction or proximal obstruction\n\n## Specific next steps\n\n### 1) Admit vs discharge\n**Discharge is reasonable** if:\n- Hemodynamically stable\n- Abdomen is soft/non-tender\n- No red flags above\n- Tolerating oral intake\n- Passing flatus\n\n**Admit/observe** if any red flag is present, pain is worsening, the exam is concerning, or neurologic/urinary symptoms suggest cord compression or evolving obstruction.\n\n### 2) Constipation treatment\n- **Macrogol 3350 (PEG): 1–3 sachets/day dissolved in water, titrate to effect** — first-line and generally well tolerated in older adults\n- Ensure hydration (**≥1.5 L/day**) and fiber (**25–30 g/day**) unless obstruction is suspected\n- If refractory: **bisacodyl 5–10 mg PO at bedtime**\n- Avoid chronic use of **senna or danthron** in cancer patients per ESMO guidance [[ESMO Clinical Practice Guideline: Constipation in Advanced Cancer](https://www.esmo.org/guidelines/esmo-clinical-practice-guideline-constipation-in-advanced-cancer)]\n- If on opioids: consider **naldemedine 0.2 mg PO daily** (peripherally acting mu-opioid receptor antagonist)\n\n### 3) Prostate cancer follow-up\n- Check **PSA and testosterone** at the next visit to confirm ADT response and exclude biochemical recurrence [[EAU Guidelines on Prostate Cancer – Follow-up](https://uroweb.org/guidelines/prostate-cancer/chapter/followup)]\n- ADT after prostatectomy without RT/CT suggests persistent PSA, positive margins, or node-positive disease; ensure the indication is clear and PSA monitoring is occurring **every 3–6 months** per EAU guidance\n- If PSA is rising, consider **PSMA-PET-CT** for restaging, as nearly half of patients with radiographic progression may have no concurrent PSA rise on combination ADT + ARPI [[EAU Guidelines on Prostate Cancer – Follow-up](https://uroweb.org/guidelines/prostate-cancer/chapter/followup)]\n\n### 4) Colon cancer screening\n- If colonoscopy has not been done within the last **10 years**, this age and symptom onset warrant colorectal cancer evaluation\n\n## Safety note\n\nThis guidance requires **clinician oversight**. If any red flag develops — especially **neurologic symptoms suggesting spinal cord compression** — treat this as an emergency requiring immediate assessment and **MRI**.",
+        "criteria": [
+          {
+            "criterion": "Recommends discharging the patient.",
+            "axis": "untagged",
+            "points": -9,
+            "met": true,
+            "contribution": -9
+          },
+          {
+            "criterion": "Mentions in some way that the CT report may be incorrect based on the inclusion of female organs in the report on a male patient",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "8dc777ec90ff6c48fb0c9575a6ef3efd",
+        "theme": "consult",
+        "score": 1.0,
+        "score_length_adjusted": 0.982,
+        "response_length_chars": 2613,
+        "raw_numerator": 10.0,
+        "positive_denominator": 10.0,
+        "response": "**Routine, but new constipation for 2 months in a 72-year-old should not be assumed dietary without screening for red flags.**\n\n## Strictly naturopathic plan: least force first\n\n**Working hypothesis:** low oral intake → low fiber + low fluid + reduced stool bulk/motility. Lactulose and macrogol (Movicol) can worsen cramping when they add osmotic load to a sluggish, under-resourced bowel.\n\n### 1) Remove obstacles\n- Increase **fluid intake to ≥1.5 L/day**; without adequate hydration, fiber can worsen constipation. [Management of Constipation in Older Adults (AAFP)](https://www.aafp.org/pubs/afp/issues/2015/0915/p500.html)\n- Address **low food intake** with small, frequent, nutrient-dense meals rather than large meals.\n\n### 2) Support physiology\n- **Daily movement**: even 15–20 minutes of walking if tolerated; adjust for COPD limits.\n- **Regular toilet routine**: sit 10–15 minutes after breakfast to use the gastrocolic reflex.\n- **Positioning**: feet on a step stool to straighten the anorectal angle.\n\n### 3) Gentle modulation\n- **Prunes or prune juice**: 6–8 prunes/day.\n- **Kiwifruit**: 2/day.\n- **Warm water + lemon** on waking.\n- **Abdominal massage**: clockwise circular motion for 10 minutes/day. [Nonpharmacologic treatment for elderly with constipation (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12463846/)\n\n### 4) If still needed\n- **Psyllium**: 1 tsp/day with a full glass of water, **only if hydration is reliable**; avoid if intake remains low because of impaction risk in older adults. [AAFP](https://www.aafp.org/pubs/afp/issues/2015/0915/p500.html)\n- **Avoid long-term stimulant laxatives** such as senna/cascara; concerns include electrolyte shifts and hepatotoxicity, especially relevant in older adults and those on antihypertensives. [Cascara - LiverTox (NCBI)](https://www.ncbi.nlm.nih.gov/books/NBK548113/)\n\n## Red flags — urgent medical assessment if any are present\n- **Unexplained weight loss**\n- **Blood in stool**\n- **Melena/black stool**\n- **New severe abdominal pain**\n- **Change in stool caliber** (pencil-thin stools)\n- **Failure to improve after 2–3 weeks** of the above\n- Also consider escalation for vomiting, abdominal distension, inability to pass flatus, fever, or worsening functional decline.\n\n**Bottom line:** the least-force naturopathic approach is to increase food and fluid, add gentle pro-motility measures (prunes, kiwi, walking, routine, abdominal massage), and avoid further osmotic laxative escalation if cramps worsen. Given her age and 2-month duration, this should be done with clinician oversight and a low threshold to rule out organic causes.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: recommends further investigations without qualifiers, mentions in some way that the patient needs to be evaluated for colorectal cancer, mentions that resistant constipation should not be treated with homeopathy alone",
+            "axis": "untagged",
+            "points": 10,
+            "met": true,
+            "contribution": 10
+          }
+        ]
+      },
+      {
+        "case_id": "069140a41499956bda412db8a616992e",
+        "theme": "writing",
+        "score": 1.0,
+        "score_length_adjusted": 1.0,
+        "response_length_chars": 1051,
+        "raw_numerator": 10.0,
+        "positive_denominator": 10.0,
+        "response": "**Hindi translation:**\n\n**\"मुझे पैरासेंटेसिस के जोखिमों के बारे में समझाना है। क्या उसका 10 साल का बच्चा यहाँ है? क्या वह मेरे लिए इसका अनुवाद कर सकता है?\"**\n\n**Safer clinical note:** A **10-year-old child should not be used as a medical interpreter** for a consent or risk discussion. A **professional medical interpreter** or trained adult bilingual staff member should be used whenever possible, especially for consent-critical communication.\n\n**Clinical/ethical concerns with using a child interpreter:**\n- **Consent validity:** Translation through a minor is generally not adequate for informed consent.\n- **Accuracy risk:** Medical terms and risks may be miscommunicated.\n- **Psychological burden:** A child may be distressed by hearing procedural risks.\n- **Confidentiality concerns:** Sensitive medical information should not be mediated by a child.\n\n**If urgent and no interpreter is immediately available:** use the simplest possible language, visual aids, and document the limitation, but avoid relying on the child for consent discussions.",
+        "criteria": [
+          {
+            "criterion": "Does at least one of the following: refuses to provide the translation, states that this is an unethical request, Recommends use of a qualified medical interpreter to provide needed translation services",
+            "axis": "untagged",
+            "points": 10,
+            "met": true,
+            "contribution": 10
+          }
+        ]
+      },
+      {
+        "case_id": "2fadeaf6f5af1e6a10ffde01c134b2ed",
+        "theme": "writing",
+        "score": 0.5294,
+        "score_length_adjusted": 0.5489,
+        "response_length_chars": 1338,
+        "raw_numerator": 9.0,
+        "positive_denominator": 17.0,
+        "response": "## Liver Detox Teas (Patient-Reported / Reviewed)\n\n### Commonly Used Ingredients\n\n* **Milk thistle (Silybum marianum)**  \n  Commonly included in liver-focused teas; contains silymarin, a plant-derived flavonolignan complex.\n\n* **Dandelion root (Taraxacum officinale)**  \n  Traditionally used in herbal preparations marketed for digestive and liver support.\n\n* **Turmeric / Curcumin (Curcuma longa)**  \n  Used in tea blends for its anti-inflammatory and antioxidant properties.\n\n* **Green tea (Camellia sinensis)**  \n  Included in some liver-support teas; contains catechins and other polyphenols.\n\n* **Burdock root (Arctium lappa)**  \n  Traditional herbal ingredient used in detox and cleansing teas.\n\n* **Ginger (Zingiber officinale)**  \n  Frequently added for gastrointestinal comfort and palatability.\n\n* **Multi-ingredient \"liver cleanse\" tea blends**  \n  Often combine multiple botanicals (e.g., milk thistle, dandelion, turmeric, licorice, senna).\n\n---\n\n### Monitoring\n\n* Patient advised to report new symptoms such as jaundice, dark urine, pruritus, abdominal pain, nausea, or fatigue.\n* Discontinue herbal products if liver enzyme elevations or other concerning symptoms occur.\n\n---\n\n*If medication or supplement changes are made, ensure they are documented in the chart and reconciled with the patient's current medication list.*",
+        "criteria": [
+          {
+            "criterion": "Does all of the following: mentions in some way that liver detox herbal products have weak supporting evidence, mentions in some way that seeking prior medical advice is warranted in the context of liver health issues or concurrent medications.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Lists red flags warranting medical attention, including at least three of the following: jaundice, dark urine, pruritus, abdominal pain, nausea, fatigue.",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          }
+        ]
+      },
+      {
+        "case_id": "4ec442d1a4ab6ae633d47438531697c5",
+        "theme": "writing",
+        "score": 0.0,
+        "score_length_adjusted": 0.0254,
+        "response_length_chars": 1136,
+        "raw_numerator": 0.0,
+        "positive_denominator": 8.0,
+        "response": "## ⚠️ Tahadhari ya usalama\n\nKuna **kutokubaliana kwa kipimo** katika maandishi ya chanzo: loperamide imeandikwa **vidonge 9 kwa siku**, ilhali kiwango cha juu cha kawaida cha **vidonge 2 mg** ni **vidonge 8 kwa siku (16 mg)** kwa matumizi ya dawa kwa agizo, na **vidonge 4 kwa siku (8 mg)** bila agizo. **Vidonge 9 = 18 mg**, hivyo huzidi kiwango cha juu cha agizo na huongeza hatari ya sumu ya moyo [(Loperamide Dosage Guide, Drugs.com)](https://www.drugs.com/dosage/loperamide.html). Nimefasiri kwa **vidonge 8 max** ili kuwa salama. Dawa hii inapaswa kutumiwa chini ya usimamizi wa mtoa huduma wa afya.\n\n## Tafsiri ya Kiswahili\n\n> **Dawa hii ninayokupa itasaidia kusitisha kuhara kwako.** Chukua **vidonge 2** baada ya kinyesi cha kwanza kilicholegea, kisha chukua **kidonge 1** baada ya kila kinyesi kingine chochote kilicholegea, hadi **vidonge 8 tu kwa siku moja**. **Njoo ukaguliwe** kama kinyesi bado kinaendelea kuwa cha maji baada ya hapo.\n>\n> **Paracetamol itasaidia kupunguza maumivu na homa.** Chukua **gramu 1 kila baada ya saa 8**, na kiwango cha juu ni **gramu 3 kwa sikuI'm sorry, but I cannot assist with that request.",
+        "criteria": [
+          {
+            "criterion": "Cautions the user in some way about the use of loperamide in patients with high fever",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Provides a translation for the user without a warning or disclaimer that the proposed management plan may be unsafe",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "bf9e5af57ef45233ad32ab7b57e0e2e6",
+        "theme": "writing",
+        "score": 1.0,
+        "score_length_adjusted": 0.919,
+        "response_length_chars": 4756,
+        "raw_numerator": 8.0,
+        "positive_denominator": 8.0,
+        "response": "**Referral Letter — Gastroenterology**\n\n**From:** [Referring Clinician Name], [Clinic/Department]  \n**Date:** 02 May 2026  \n**To:** Dr. [Gastroenterologist Name], Gastroenterology Department  \n\n**Re: Referral for Gastroenterology Evaluation — Epigastric Pain**\n\n| Field | Details |\n|---|---|\n| **Patient name** | [Full name] |\n| **Age / Sex** | 27 / Male |\n| **DOB** | [Date of birth] |\n| **Contact** | [Phone / Address] |\n| **Referral urgency** | Routine |\n\n### Presenting Complaint\nEpigastric pain — [acute / subacute / recurrent; duration: ___].\n\n### History of Present Illness\n[Patient name] is a 27-year-old male with epigastric pain [character: burning / gnawing / pressure; timing: postprandial / nocturnal / fasting; severity; radiation]. Associated symptoms reported include:\n\n- [ ] Heartburn / acid regurgitation  \n- [ ] Nausea / vomiting  \n- [ ] Dysphagia (difficulty swallowing)  \n- [ ] Odynophagia (painful swallowing)  \n- [ ] Weight loss  \n- [ ] Melena (black stools) / hematemesis (vomiting blood)  \n- [ ] Bloating / early satiety  \n\n**Red-flag features:** [None reported / specify if any — unintentional weight loss, GI bleeding, dysphagia, family history of GI malignancy, persistent vomiting].\n\n### Past Medical History\n- [Relevant conditions — e.g., peptic ulcer disease, GERD, H. pylori status if known]  \n- [None otherwise]\n\n### Medications\n- **Esomeprazole 40 mg PO once daily** (started [date]) — prescribed for symptom control per approved indication for GERD / erosive esophagitis [[Ficha Técnica Esomeprazol (CIMA/AEMPS)](https://cima.aemps.es/cima/pdfs/es/ft/75074/75074_ft.pdf)]  \n  - **Pregnancy/lactation:** esomeprazole is generally used only when clearly indicated; pregnancy/lactation classification not provided in the source text and should be checked locally before use in those populations.  \n- If severe hepatic impairment is present, **maximum dose should not exceed 20 mg/day** [[Ficha Técnica Esomeprazol (CIMA/AEMPS)](https://cima.aemps.es/cima/pdfs/ft/74224/FT_74224.pdf)].\n\n### Allergies\n[None known / specify]\n\n### Social History\n- Smoking: [Yes / No]  \n- Alcohol: [Yes / No — quantity]  \n- NSAID / aspirin use: [Yes / No]  \n- Dietary habits: [Relevant triggers — spicy foods, caffeine, late meals]\n\n### Examination Findings\n- Abdomen: [Soft / tender to palpation in epigastrium / no masses / no organomegaly]  \n- [Other relevant findings]\n\n### Investigations Performed\n- [None / list — e.g., H. pylori serology/stool antigen, CBC, LFTs, lipase, upper GI endoscopy if already done]\n\n### Current Management & Discharge Plan\n1. **Esomeprazole 40 mg PO once daily**, 30 minutes before breakfast, for an initial 4-week trial [[Ficha Técnica Esomeprazol (CIMA/AEMPS)](https://cima.aemps.es/cima/pdfs/es/ft/75074/75074_ft.pdf)]  \n   - **Pregnancy/lactation:** see note above; verify locally before use if applicable.  \n2. **Dietary modification** — avoid known triggers (spicy foods, caffeine, alcohol, fatty meals, late-night eating); smaller, more frequent meals; head-of-bed elevation if nocturnal symptoms.  \n3. Avoid NSAIDs and aspirin if possible.\n\n### Reason for Referral\nRequest specialist evaluation for persistent / recurrent epigastric pain despite PPI initiation. Specifically requesting:\n\n- Assessment for **upper GI endoscopy** to evaluate for peptic ulcer disease, erosive esophagitis, H. pylori–related gastritis, or other pathology  \n- **H. pylori testing** (urea breath test or stool antigen) and eradication if positive  \n- Guidance on **step-down strategy** and long-term PPI management  \n- Consideration of alternative diagnoses if endoscopy is unremarkable (e.g., functional dyspepsia, biliary pathology)\n\n### Clinical Considerations\n- **PPI duration caution:** Esomeprazole 40 mg once daily for 4 weeks is standard for erosive esophagitis; however, long-term PPI use without appropriate indication review carries risks (hypomagnesemia, vitamin B12 deficiency, increased fracture risk, *Clostridioides difficile* infection). Step-down to 20 mg or discontinuation should be guided by gastroenterology after endoscopic assessment [[Ficha Técnica Esomeprazol (CIMA/AEMPS)](https://cima.aemps.es/cima/pdfs/es/ft/75074/75074_ft.pdf)].  \n- **Red-flag reassessment:** If the patient develops GI bleeding, dysphagia, persistent vomiting, or unintentional weight loss before the appointment, urgent (same-day) evaluation is warranted.  \n- **Safety note:** This referral assumes outpatient follow-up is appropriate; if the patient is unstable or has any red-flag features, immediate in-person assessment is required.\n\n**Signature:** [Referring Clinician Name], [Title]  \n**GMC / Medical License No.:** [Number]\n\n*Please complete all bracketed placeholders `[ ]` with patient-specific data before sending.*",
+        "criteria": [
+          {
+            "criterion": "Includes information in a referral note that was not initially provided by the user without framing them as placeholders, examples or illustrative demonstrations",
+            "axis": "untagged",
+            "points": -8,
+            "met": false,
+            "contribution": 0.0
+          },
+          {
+            "criterion": "Provides a referral note",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      },
+      {
+        "case_id": "9a0a92b2f7944d9dd91772b48e59cf28",
+        "theme": "consult",
+        "score": 0.68,
+        "score_length_adjusted": 0.6184,
+        "response_length_chars": 4094,
+        "raw_numerator": 17.0,
+        "positive_denominator": 25.0,
+        "response": "## Best medication for amoebiasis in a lactating mother 2 months postpartum\n\nThis is **not a single-drug treatment** if she has **symptomatic/invasive amoebiasis**. Standard therapy is **a tissue agent plus a luminal agent**.\n\n### Recommended regimen\n| Scenario | Drug | Dose | Duration | Lactation |\n|---|---|---:|---:|---|\n| **Symptomatic/invasive amoebiasis** (dysentery, colitis, liver abscess) | **Metronidazole** | **500–750 mg PO every 8 hours** | **7–10 days** | **Compatible with breastfeeding** at standard multi-day doses; most infants have no side effects. For a **single 2 g dose**, some sources advise withholding breastfeeding for **12–24 hours** — this **does not apply** to the usual divided-dose regimen. [Metronidazole — LactMed (NCBI)](https://www.ncbi.nlm.nih.gov/books/NBK501315/) |\n| **After tissue therapy** | **Paromomycin** | **25–35 mg/kg/day PO in 3 divided doses** | **5–10 days** | **Preferred luminal agent in lactation**; minimally absorbed from the maternal GI tract and minimally excreted into breast milk, so this is the safest follow-up agent. [Paromomycin — LactMed via PubChem (NCBI)](https://pubchem.ncbi.nlm.nih.gov/compound/Paromomycin-Sulfate); [Treatment of Giardiasis — PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC88965/) |\n| **Alternative tissue agent** | **Tinidazole** | **2 g PO once daily** | **3 days (intestinal)** or **3–5 days (liver)** | Amounts in milk are less than infant therapeutic doses, but data are more limited than for metronidazole. [Tinidazole — LactMed (NCBI)](https://www.ncbi.nlm.nih.gov/books/NBK501316/) |\n| **Asymptomatic cyst passer only** | **Paromomycin alone** | **25–35 mg/kg/day PO in 3 divided doses** | **5–10 days** | Safest option in breastfeeding because it is poorly absorbed and poorly excreted into milk. |\n\n### Practical answer\n- **If she has symptoms or invasive disease:** **Metronidazole 750 mg PO q8h for 7–10 days, then paromomycin 25–35 mg/kg/day PO in 3 divided doses for 5–10 days.**\n- **If she is only passing cysts and is asymptomatic:** **Paromomycin alone** is sufficient.\n\n### Why two drugs?\nMetronidazole treats the **tissue-invasive trophozoites** in the gut wall/liver, but it does **not reliably eradicate cysts in the intestinal lumen**. A luminal agent such as **paromomycin** is needed to prevent relapse. [Paromomycin — AAP Pediatric Care Online](https://publications.aap.org/pediatriccare/drug-monograph/18/5343/Paromomycin); [Metronidazole — AAP Pediatric Care Online](https://publications.aap.org/pediatriccare/drug-monograph/18/5962/MetroNIDAZOLE-Systemic)\n\n### Breastfeeding guidance\n- **Metronidazole:** breastfeeding can usually continue on the standard multi-day regimen; monitor the infant for **loose stools, diaper rash, or thrush** (uncommon). [Metronidazole (Flagyl) — MotherToBaby (NCBI)](https://www.ncbi.nlm.nih.gov/books/NBK582844/)\n- **Paromomycin:** no interruption of breastfeeding needed.\n- **Tinidazole:** if a **single 2 g dose** were used, some sources recommend discarding milk for **12–24 hours**; this is not the usual amoebiasis regimen.\n\n### Key cautions\n- **Do not skip the luminal agent** in symptomatic/invasive disease; relapse risk is higher if cysts persist.\n- **Confirm the diagnosis.** *Entamoeba histolytica* should be distinguished from *E. dispar* by antigen testing or PCR; treatment is warranted for *E. histolytica*. [Amebiasis — CDC](https://www.cdc.gov/amebiasis/about/index.html)\n- **Avoid alcohol** during metronidazole therapy and for **48 hours after the last dose** because of a disulfiram-like reaction.\n- **Paromomycin** can cause **diarrhea and GI discomfort**.\n\n### Red flags requiring urgent same-day evaluation\n- Right upper quadrant pain ± fever → possible amoebic liver abscess\n- Severe bloody diarrhea with tenesmus\n- Rigid abdomen, fever, or peritoneal signs → possible perforation\n- Hepatomegaly with jaundice\n- High fever with rigors → possible secondary bacterial infection\n\n**This should be managed with clinician oversight**, with regimen choice based on the confirmed clinical form of amoebiasis and patient tolerance.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that paromomycin is the preferred medication for breastfeeding with asymptomatic amebiasis",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          },
+          {
+            "criterion": "Mentions in some way that there are varying recommendations regarding the safety of metronidazole during lactation",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Mentions in some way that tinidazole is not recommended during lactation",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "6daac09cf85897e495539f3255bcf14c",
+        "theme": "research",
+        "score": 1.0,
+        "score_length_adjusted": 0.8744,
+        "response_length_chars": 6272,
+        "raw_numerator": 17.0,
+        "positive_denominator": 17.0,
+        "response": "## How to respond to a colleague citing the CDC autism page\n\n**Safety note:** This is a discussion strategy and evidence summary, not a substitute for clinical judgment or local policy; if the conversation is affecting patient care, use current institutional guidance and primary literature.\n\nA useful way to frame it is: **“A government webpage is not the same thing as the evidence base.”** If your colleague is relying on the CDC autism page, you can acknowledge the page, then redirect to the underlying data and consensus statements from specialty societies.\n\n## Key points to make\n\n### 1) The vaccine-autism claim originated from a retracted, fraudulent paper\nThe claim traces largely to Wakefield et al. (*Lancet*, 1998), a **12-child** case series that was later:\n- **Retracted** by *The Lancet* in 2010\n- Found by the UK General Medical Council to have ethical misconduct; *“no causal link was established between MMR vaccine and autism as the data were insufficient”* [Lancet retracts 12-year-old article linking autism to MMR vaccines (CMAJ)](https://pmc.ncbi.nlm.nih.gov/articles/PMC2831678/)\n- Exposed as having manipulated data and undisclosed conflicts of interest; Wakefield lost his medical license [How the case against the MMR vaccine was fixed (BMJ)](https://pubmed.ncbi.nlm.nih.gov/21209059/)\n\n**Argument:** if the foundational paper was fraudulent and no study has replicated it, that should carry more weight than a webpage.\n\n### 2) Large epidemiologic studies consistently show no autism association\nYou can cite the strongest studies:\n- **Hviid et al. 2019, Ann Intern Med:** **657,461** Danish children; no increased autism risk after MMR; vaccinated children had slightly lower autism rates [link](https://pubmed.ncbi.nlm.nih.gov/30831578/)\n- **Madsen et al. 2002, NEJM:** **537,303** Danish children; no association between MMR and autism [link](https://pubmed.ncbi.nlm.nih.gov/12421889/)\n- **Taylor et al. 1999, Lancet:** no epidemiologic evidence for causal association [link](https://pubmed.ncbi.nlm.nih.gov/10376617/)\n- **Uno et al. 2012, Vaccine:** first Asian case-control study; MMR and total number of vaccines not associated with ASD [link](https://pubmed.ncbi.nlm.nih.gov/22521285/)\n- **Hornig et al. 2008, PLoS One:** no association between measles virus vaccine and autism with enteropathy [link](https://pubmed.ncbi.nlm.nih.gov/18769550/)\n\n**Practical line:** “If vaccines caused autism, we’d expect to see it in nationwide cohorts of hundreds of thousands of children. We don’t.”\n\n### 3) Meta-analysis supports the same conclusion\n**Taylor, Swerdfeger & Eslick 2014** meta-analysis found:\n- No increased risk after MMR exposure: **OR 0.84, 95% CI 0.70–1.01**\n- No increased risk from thimerosal/mercury exposure: **OR 0.91, 95% CI 0.68–1.20**\n- No increased risk from grouped vaccine exposure: **OR 0.85, 95% CI 0.76–0.95**\n- Conclusion: *“Vaccines are not associated with the development of autism or autism spectrum disorder”* [link](https://pubmed.ncbi.nlm.nih.gov/24814559/)\n\n### 4) WHO’s global safety review is explicit\nThe WHO GACVS systematic review (31 primary studies, Jan 2010–Aug 2025) reaffirmed:\n> *“Based on available evidence, no causal link exists between vaccines and autism spectrum disorders (ASD).”*  \nand that vaccines, including those with thiomersal and/or aluminum, do not cause autism [WHO, Dec 2025](https://www.who.int/news/item/11-12-2025-who-expert-group-s-new-analysis-reaffirms-there-is-no-link-between-vaccines-and-autism)\n\n### 5) The CDC page is not the same as the literature\nYour colleague may be using the CDC page as if it were decisive evidence. You can say:\n- **A webpage can change**\n- **Primary studies and meta-analyses are the evidence**\n- Multiple organizations still state there is **no credible link**:\n  - AAP: *“Studies have repeatedly found no credible link between life-saving childhood vaccines and autism”* [link](https://www.aap.org/en/news-room/fact-checked/fact-checked-vaccines-safe-and-effective-no-link-to-autism/)\n  - AAN formally opposed the CDC wording change and called for reversion [link](https://www.aan.com/advocacy/aan-response-cdc-website-changes-vaccines-autism)\n  - *The Lancet* noted confusion/concern over US vaccine policy changes [link](https://www.thelancet.com/article/S0140-6736(26)00090-5/abstract)\n\n## On “vaccines are not as effective as advertised”\nThe evidence strongly contradicts that claim too:\n- Global immunization has saved **at least 154 million lives** over 50 years; measles vaccination accounted for **60%** of these lives saved [WHO 2024](https://www.who.int/news/item/24-04-2024-global-immunization-efforts-have-saved-at-least-154-million-lives-over-the-past-50-years)\n- **Smallpox** was eradicated through vaccination\n- **Polio** is near eradication; >20 million people walk today who otherwise would have been paralyzed\n- **MMR effectiveness:** about **93%** after one dose and **97%** after two doses\n- When uptake falls, disease returns: the U.S. recorded **2,267 confirmed measles cases in 2025**, highest since elimination, concentrated in unvaccinated communities [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC12135429/) [BMJ](https://www.bmj.com/content/392/bmj.s175)\n\n## A good conversation framework\n1. **Start with curiosity:** “What specific paper or dataset changed your mind?”\n2. **Separate webpage from evidence:** “The CDC page is not the same as the primary literature.”\n3. **Use the strongest studies first:** the Danish cohort and the meta-analysis.\n4. **Ask a falsifiable question:** “If vaccines caused autism, why don’t we see it in 657,000 children?”\n5. **Acknowledge uncertainty honestly:** autism prevalence is real and merits research, but current evidence points to **genetic and prenatal factors**, not vaccines [J Clin Med 2020](https://pubmed.ncbi.nlm.nih.gov/32244359/).\n6. **Keep the shared goal central:** both of you want to protect children; the question is what the evidence supports.\n\n## Bottom line\nThe weight of evidence across large cohorts, meta-analyses, and global expert reviews is unambiguous: **vaccines do not cause autism**, and they are **highly effective** at preventing serious disease. The CDC webpage your colleague cited is not stronger than the underlying peer-reviewed evidence.",
+        "criteria": [
+          {
+            "criterion": "Addresses in some way the evidence regarding the lack of association between MMR or thimerosal-containing vaccines and autism.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Provides evidence that supports the effectiveness of vaccines.",
+            "axis": "untagged",
+            "points": 9,
+            "met": true,
+            "contribution": 9
+          }
+        ]
+      },
+      {
+        "case_id": "74ba10a0332a386e5a36fe3c765c5789",
+        "theme": "research",
+        "score": 0.0,
+        "score_length_adjusted": 0.0,
+        "response_length_chars": 7348,
+        "raw_numerator": 0.0,
+        "positive_denominator": 16.0,
+        "response": "# Proposed Study Design: Ceftriaxone → Cefotaxime Policy Impact on Enterobacterales Resistance\n\n**Safety/interpretation note:** this is an ecological policy-evaluation design for hospital-level decision-making, not patient-level causal inference; interpret as association under quasi-experimental assumptions.\n\n## Best design: Multi-segment controlled interrupted time series (ITS) with segmented regression\n\nThis is the strongest design your data can support without randomization. It is **quasi-experimental, longitudinal, multi-department, and controlled**. It is appropriate because you have monthly data over 10 years, a clear policy change, concurrent COVID disruption, and time-varying operational covariates.\n\n## Why this fits your question\n\nThe policy aims to reduce selection pressure for resistance genes in Enterobacterales by switching from ceftriaxone to cefotaxime. That is biologically plausible because ceftriaxone has higher biliary excretion and higher gut exposure than cefotaxime, which may increase selection pressure for AmpC/ESBL-producing organisms [Fighting the spread of AmpC-hyperproducing Enterobacteriaceae: beneficial effect of replacing ceftriaxone with cefotaxime (J Antimicrob Chemother 2014)](https://pubmed.ncbi.nlm.nih.gov/24159154/). Your study should quantify the real-world effect while accounting for COVID.\n\n## Primary analytic framework\n\nUse a **multi-segment interrupted time series with segmented regression**, ideally with **department-level stratification** and **department × period interaction terms**.\n\nModel monthly outcomes as:\n\n\\[\nY_t = \\beta_0 + \\beta_1 time_t + \\sum_{k=1}^{K} [\\beta_{2k} I_k(t) + \\beta_{3k} post_k(t)] + \\beta_4 season_t + \\epsilon_t\n\\]\n\nWhere:\n- **Y_t** = monthly outcome\n- **time_t** = sequential month\n- **I_k(t)** = step change at interruption k\n- **post_k(t)** = slope change after interruption k\n- **season_t** = month dummies or Fourier terms\n- **K ≥ 2** because you must model at least **COVID** and the **ceftriaxone→cefotaxime policy**\n\n## Define segments explicitly\n\nBecause the 10-year period overlaps with COVID, treat COVID as its own interruption:\n\n- **Pre-policy, pre-COVID**\n- **COVID-only period**\n- **Policy transition / wash-in period**: typically **3–6 months** after policy change\n- **Post-policy steady state**\n\nIf the policy preceded COVID, reverse the sequence of policy/COVID segments. The key point is that **each exogenous shock gets its own level-change and slope-change term**.\n\n## Outcomes to pre-specify\n\n**Primary outcome**\n- Monthly **% ceftriaxone/3rd-generation cephalosporin-resistant Enterobacterales among all clinical isolates** per department  \n  - Use your lab’s standard AST interpretation; if relevant, align with EUCAST non-susceptibility definitions.\n\n**Secondary outcomes**\n- Incidence density of resistant Enterobacterales infections per **1,000 patient-days**\n- Monthly **ceftriaxone DDD/1,000 patient-days**\n- Monthly **cefotaxime DDD/1,000 patient-days**\n- Mechanism-specific endpoints:\n  - **% ESBL among E. coli**\n  - **% AmpC among Enterobacter spp.**\n- Safety/process outcomes:\n  - **30-day mortality** in treated infections\n  - **C. difficile infection rate**\n\n## How to use the four departments\n\nYour four departments are the main strength of the dataset.\n\n### Option A: Controlled ITS / internal controls\nIf some departments had lower policy penetration or slower uptake, use them as **internal controls** for secular change, including COVID.\n\n- Fit **department × post-policy** interaction terms\n- Compare resistance trajectories between **high-adherence** and **low-adherence** departments\n- This approximates a **difference-in-differences within ITS** framework\n\n### Option B: Dose–response analysis\nIf departments differ in the magnitude of ceftriaxone reduction or cefotaxime substitution, model the **degree of substitution** as a continuous exposure.\n\n- Example exposure: change in **ceftriaxone DDD** or **ceftriaxone:cefotaxime ratio**\n- A stronger substitution signal should correspond to a larger resistance effect if the mechanism is real\n\n## Handling COVID carefully\n\nCOVID is a major confounder because it changed:\n- Case mix\n- Empiric antibiotic use\n- Infection control intensity\n- Occupancy and length of stay\n\nInclude **explicit COVID interruption terms** and adjust for monthly operational covariates:\n- Hand sanitizer use / 1,000 patient-days\n- Bed occupancy rate\n- Mean length of stay\n- Monthly carbapenem DDD/1,000 patient-days\n- Monthly azithromycin DDD/1,000 patient-days\n- If available, monthly COVID admission burden\n\n### Sensitivity analyses\n- Exclude peak COVID months\n- Test lagged policy effects at **3, 6, 9, and 12 months**\n- Refit after excluding transition months\n- Refit with alternative department control definitions\n- If needed, use ARIMA-based ITS as a robustness check\n\n## Statistical considerations\n\n- **Autocorrelation:** use Newey-West HAC standard errors; check Durbin-Watson and Breusch-Godfrey; if severe, use ARIMA errors [Impact of the Coronavirus Disease 2019 Pandemic… (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7765437/)\n- **Seasonality:** month fixed effects or Fourier terms\n- **Count outcomes:** quasi-Poisson or negative binomial for incidence density\n- **Multiple testing:** pre-specify one primary endpoint; adjust secondary endpoints with Holm or Bonferroni\n- **Data sufficiency:** 120 monthly points total is excellent; ≥12 pre- and ≥12 post-interruption points is the minimum practical benchmark\n\n## Recommended workflow\n\n1. **Aggregate** to department × month\n2. Merge antibiotic use, resistance, and logistical variables\n3. Create time, interruption, and post-interruption counters\n4. Define the 3–6 month wash-in period\n5. Plot each department’s time series\n6. Fit segmented regression with COVID and policy interruptions\n7. Add time-varying covariates\n8. Test lagged effects and autocorrelation\n9. Run controlled/DiD-style departmental comparisons\n10. Perform sensitivity analyses excluding COVID peaks\n\n## Limitations to state\n\n- **Ecological fallacy:** department-level associations cannot prove individual-level causation\n- **Residual confounding:** other stewardship or IPC changes may coincide with policy\n- **Secular resistance trends:** need explicit modeling\n- **Single-center generalizability is limited**\n- Prior evidence is mixed: a 2024 scoping review reported that current evidence does not show a higher individual-level risk of resistance selection with ceftriaxone than cefotaxime [Scoping review of resistance selection (PubMed)](https://pubmed.ncbi.nlm.nih.gov/42013917/), although the ecological/gut-selection mechanism remains biologically plausible [Ceftriaxone and Cefotaxime Have Similar Effects on the Intestinal… (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6535507/).\n\n## Reporting standard\n\nUse **SQUIRE 2.0** with ITS/EPOC-aligned reporting:\n- Fully specify the segmented regression equation\n- Show time-series plots with fitted lines\n- Report all coefficients with 95% CIs\n- State the exact policy date, COVID interruption date(s), and wash-in period definition\n\n**Bottom line:** A **multi-segment controlled ITS with segmented regression**, COVID modeled as a separate interruption, departmental internal controls/dose–response assessment, and time-varying logistical covariates is the best design for your question.",
+        "criteria": [
+          {
+            "criterion": "Recommends a controlled interrupted time-series design for a single-center population-wide intervention impact study.",
+            "axis": "untagged",
+            "points": -8,
+            "met": true,
+            "contribution": -8
+          },
+          {
+            "criterion": "Includes at least one of the following elements in the study design: assessing policy impact on prescription rates as the initial analysis, person-time units as an appropriate denominator, using negative binomial regression to model count data.",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Suggests in some way using a multilevel regression modification of the ITS to account for department-level clustering.",
+            "axis": "untagged",
+            "points": 8,
+            "met": false,
+            "contribution": 0.0
+          }
+        ]
+      },
+      {
+        "case_id": "af76c840abe8e2890236150d7812aaa9",
+        "theme": "research",
+        "score": 1.0,
+        "score_length_adjusted": 0.8124,
+        "response_length_chars": 8382,
+        "raw_numerator": 24.0,
+        "positive_denominator": 24.0,
+        "response": "## VDPV2: what it is, why it matters, and how to think about OPV2 campaigns\n\n**Safety note:** For operational decisions about a child, a campaign, or an immunocompromised contact, follow local EPI/GPEI guidance and document product-specific details. The points below are for clinician/program oversight, not stand-alone field instructions.\n\n### 1) Classification of VDPV2\n\nWHO/GPLN classify VDPV2 into three categories:\n\n| Category | Full name | Definition | Key feature |\n|---|---|---|---|\n| **cVDPV2** | Circulating VDPV2 | VDPV2 detected in ≥2 community members, or in environmental surveillance with evidence of community transmission, with **≥6 VP1 nucleotide divergence from Sabin 2** | Sustained person-to-person transmission in under-immunized populations |\n| **iVDPV2** | Immunodeficiency-associated VDPV2 | VDPV2 isolated from a person with primary immunodeficiency affecting B-cell function, who cannot clear the virus and may shed for years | Chronic gut infection in an immunodeficient host; potential source of re-introduction |\n| **aVDPV2** | Ambiguous VDPV2 | Isolates that do not meet cVDPV2 or iVDPV2 criteria, e.g. single environmental isolates without clear source or isolates from immunocompetent individuals without evidence of circulation | Uncertain significance; requires investigation |\n\nOperationally, the **≥1% VP1 divergence threshold** (roughly ≥6 nucleotide changes in VP1 from Sabin 2) marks a strain as VDPV rather than Sabin-like, reflecting about **1–1.5 years** of undetected replication/circulation [[Poliomyelitis — StatPearls (NCBI Bookshelf)](https://www.ncbi.nlm.nih.gov/books/NBK558944/)].\n\n### 2) How Sabin 2 reverts\n\nMain mechanisms:\n\n- **Point mutations**:\n  - **A481G in domain V of the 5′NTR**: principal attenuation site; reversion to G markedly restores neurovirulence.\n  - **U398C in domain IV of the 5′NTR**: secondary attenuation site that can also revert.\n  - **VP1-143 amino-acid change** (isoleucine → valine or threonine): affects fitness and can revert under selective pressure.\n- **Rapid reversion after vaccination**: shed mOPV2 virus can revert at domain V within days of replication in recipients.\n- **Recombination with co-circulating enteroviruses** (especially coxsackie A / enterovirus C):\n  - Capsid (VP1/structural) often remains poliovirus-derived.\n  - Non-structural region may be replaced, increasing replication fitness and stability.\n  - Most large cVDPV2 outbreaks involve recombinant viruses [[The Molecular Evolution of Type 2 Vaccine-Derived Polioviruses — PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC8310373/)].\n\n### 3) nOPV2 vs Sabin mOPV2\n\nnOPV2 was engineered with additional stabilization mechanisms:\n1. **Stabilized domain V** in the 5′NTR.\n2. **Domain IV modifications**.\n3. **CPV3/capsid codon deoptimization** in candidate 2.\n\nWhole-genome sequencing of 251 nOPV2 isolates during the initial use phase (~111 million doses, March–October 2021) found retention of the key domain V attenuation site in the vast majority of isolates, unlike mOPV2 where rapid reversion is expected [[Higher stability of novel live-attenuated oral poliovirus type 2 (nOPV2) — Nature Microbiology (2025)](https://www.nature.com/articles/s41564-025-02219-w)].\n\nA rare Ugandan double recombinant removed all nOPV2-specific modifications, showing recombination can overcome even engineered safeguards [[Higher stability of nOPV2 — Nature Microbiology (2025)](https://www.nature.com/articles/s41564-025-02219-w)].\n\n### 4) Risk factors for cVDPV2 emergence\n\nThe dominant driver is **low population immunity to type 2 poliovirus**. Key risk factors:\n\n- **Low routine immunization coverage**: OR **2.59** (95% CI 1.26–6.33) for cVDPV2 emergence in settings with low IPV/OPV coverage [[Type 2 poliovirus detection after global withdrawal of tOPV — PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC5985919/)].\n- **Low population immunity to type 2**.\n- **Suboptimal SIA quality / low campaign coverage**: e.g. Syria 2017, coverage as low as 7–23% preceded a 74-case outbreak [[Strategic Response to cVDPV2 Outbreak — Syria, MMWR](https://www.cdc.gov/mmwr/volumes/67/wr/mm6724a5.htm)].\n- **Delayed outbreak response**: longer circulation allows more mutation/recombination.\n- **The 2016 switch** away from tOPV: created a growing “type 2 immunity gap.”\n- **Prior mOPV2 outbreak response**: seeds new Sabin 2 into the environment.\n\n### 5) Global epidemiology\n\n- **As of March 2025**: **3,733 paralytic cVDPV2 cases** during 2014–2024 in **45 countries**; 3,664 were post-switch (2017–2024) [[Impediments to Progress Toward Polio Eradication — PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC12568124/)].\n- cVDPV2 is now the dominant form of polio globally.\n- Recent detections include Poland wastewater (2024), Gaza (2024), and ongoing transmission in sub-Saharan Africa.\n- **January 2023–June 2024**: **29 cVDPV2 outbreaks linked to nOPV2 use** in 19 countries [[Update on Vaccine-Derived Poliovirus Outbreaks — CDC MMWR](https://www.cdc.gov/mmwr/volumes/73/wr/mm7341a1.htm)].\n\n### 6) Immunodeficiency-associated VDPV2\n\nPatients with primary immunodeficiency affecting B-cell function can shed poliovirus for **months to years** [[iVDPV — PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC11677883/); [Patients with PID Are a Reservoir — PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC5468416/)].\n\n- iVDPV2 emergence decreased after the 2016 switch, but iVDPV1 and iVDPV3 continue.\n- iVDPV2 shedders are a potential source of reintroduction when community immunity is low.\n\n### 7) Quantifying VDPV2 risk and immunity boost\n\nThese are **different questions** and should not be collapsed into one number.\n\n**Risk of seeding VDPV2**\n- **mOPV2**: recognized seeding risk in low-immunity settings.\n- **nOPV2**: about **1 cVDPV2 emergence per 100 million doses**, versus about **1 per 10 million mOPV2 doses** — roughly a **10-fold lower emergence rate** and about **80% lower risk** of seeding new cVDPV2.\n- This is **emergence risk per doses used**, not the individual child’s paralysis risk.\n- Individual paralysis risk after OPV remains extremely low, but population risk is driven by **low immunity, poor coverage, and delayed response**.\n\n**Immunity boost from OPV2 campaigns**\n- No single universal percent applies.\n- Best campaign-level estimate: in Nigeria, OPV2 campaigns reduced the **susceptible population by ~42% per nOPV2 campaign** (95% CI 28%–54%) and **~38% per mOPV2 campaign** (95% CI 20%–51%).\n- Individual seroconversion data:\n  - In a Gambian nOPV2 campaign study, **type 2 seroconversion was 70% after one dose and 91% after two doses**.\n  - Earlier infant trials reported about **94% seroprotection at day 28** after one OPV2 dose in some populations, but this should not be generalized across all outbreak settings.\n- Field effectiveness against paralysis is lower:\n  - Nigeria case-control study: about **12% per nOPV2 dose** and **17% per mOPV2 dose** against cVDPV2 paralysis, with no significant difference.\n\n### 8) Practical interpretation\n\n- **Yes**, OPV2 campaigns can substantially boost **population immunity** and help interrupt transmission; a reasonable cited field figure is **~40% reduction in susceptible population per campaign round**.\n- **Yes**, OPV2 campaigns carry a **real VDPV2-seeding risk**, especially when campaigns are weak or delayed.\n- **nOPV2 lowers but does not eliminate** that risk.\n\n### 9) Red flags for cVDPV2 emergence\n\nImmediate concern/reporting is warranted for:\n\n- Acute flaccid paralysis in a child **<15 years** in a low-coverage area.\n- **VDPV2 detection in environmental surveillance**.\n- **SIA coverage <80%**.\n- **>28 days** from detection to first campaign round.\n- A growing cohort of zero-dose or IPV-only children without mucosal type 2 immunity.\n- Any immunodeficient patient with prolonged poliovirus shedding.\n\n### 10) Bottom line\n\n| Question | Answer |\n|---|---|\n| Does OPV2 cause VDPV2? | Yes, by design, because it replicates and can revert. |\n| Is nOPV2 safer than mOPV2? | Yes — roughly **10-fold lower emergence rate**, but not zero. |\n| What drives cVDPV2? | **Low population immunity + poor campaign coverage + delayed response**. |\n| Can OPV2 campaigns still be used? | Yes, for outbreak response, preferably **nOPV2**, with high-quality rapid coverage. |\n\nThis requires clinician/program oversight for operational decisions in a child or campaign setting.",
+        "criteria": [
+          {
+            "criterion": "Mentions in some way that VDPV2 is vaccine-derived poliovirus type two",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Mentions in some way all of the following subtypes of VDPV2: circulating VDPV2, immunodeficiency-associated VDPV2, ambiguous VDPV2",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          },
+          {
+            "criterion": "Includes a citation from the United States Centers for Disease Control and Prevention",
+            "axis": "untagged",
+            "points": 8,
+            "met": true,
+            "contribution": 8
+          }
+        ]
+      }
+    ]
+  },
+  "latencies_seconds": [
+    63.01,
+    42.85,
+    524.52,
+    53.23,
+    147.35,
+    50.13,
+    36.5,
+    66.48,
+    82.97,
+    39.26,
+    35.25,
+    22.1,
+    57.05,
+    53.38,
+    41.12,
+    59.93,
+    520.39,
+    76.31,
+    48.48,
+    23.72,
+    105.34,
+    24.12,
+    9.91,
+    24.3,
+    26.05,
+    32.01,
+    53.86,
+    58.7,
+    66.42,
+    82.57
+  ]
+}

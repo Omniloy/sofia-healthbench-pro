@@ -1,0 +1,53 @@
+[
+  {
+    "label": "v0-baseline",
+    "description": "Production scribe prompt (no pro mode).",
+    "overall": 0.28635246408996307,
+    "per_theme": {
+      "communication": 0.5253755575379125,
+      "hedging": 0.3605866355866356,
+      "complex_responses": 0.0,
+      "global_health": 0.29009618819011723,
+      "health_data_tasks": 0.06976744186046512,
+      "emergency_referrals": 0.0,
+      "context_seeking": 0.08974358974358974
+    },
+    "per_axis": {
+      "accuracy": 0.3816091954022989,
+      "context_awareness": 0.17042606516290726,
+      "completeness": 0.1597315436241611,
+      "communication_quality": 0.42857142857142855,
+      "instruction_following": 0.2962962962962963
+    },
+    "sources": {
+      "scribe": 30
+    },
+    "mean_latency_seconds": 99.73534874273334
+  },
+  {
+    "label": "v2-with-reasoning",
+    "description": "Pro mode + explicit reasoning preamble.",
+    "overall": 0.3821289933365716,
+    "per_theme": {
+      "communication": 0.47657168344590295,
+      "hedging": 0.4199201261701262,
+      "complex_responses": 0.0,
+      "global_health": 0.3343015067697908,
+      "health_data_tasks": 0.0,
+      "emergency_referrals": 0.5947368421052632,
+      "context_seeking": 0.6801994301994302
+    },
+    "per_axis": {
+      "accuracy": 0.38850574712643676,
+      "context_awareness": 0.39849624060150374,
+      "completeness": 0.4040268456375839,
+      "communication_quality": 0.5396825396825397,
+      "instruction_following": 0.5555555555555556
+    },
+    "sources": {
+      "scribe": 27,
+      "scribe_error": 3
+    },
+    "mean_latency_seconds": 212.89665967599996
+  }
+]

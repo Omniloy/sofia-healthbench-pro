@@ -1,0 +1,19 @@
+[
+  {
+    "label": "v12-length-disciplined",
+    "description": "v11 + generation-side length discipline (target 2,500-3,500 chars) + 1 terse worked example showing the target shape on a CONSULT case (GERD with alarm features). Pairs with the v12 reviewer architecture (slim universal block + 5 task-specific reviewers each with 1 hard-failure exemplar). Targets the ~14pp length penalty observed on cases 50-79 (mean draft 8,481 chars).",
+    "overall": 0.6003531710214747,
+    "per_theme": {
+      "research": 0.7876772350456561,
+      "writing": 0.6666666666666666,
+      "consult": 0.4121993625036221
+    },
+    "per_axis": {
+      "untagged": 0.6747967479674797
+    },
+    "sources": {
+      "scribe": 30
+    },
+    "mean_latency_seconds": 150.98407905733336
+  }
+]

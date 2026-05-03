@@ -1,0 +1,36 @@
+[
+  {
+    "label": "v0-baseline",
+    "description": "Production scribe prompt (no pro mode).",
+    "overall": 0.4026358641358641,
+    "per_theme": {
+      "consult": 0.33236111111111116,
+      "research": 0.5537038718856901,
+      "writing": 0.2857142857142857
+    },
+    "per_axis": {
+      "untagged": 0.34811529933481156
+    },
+    "sources": {
+      "scribe": 30
+    },
+    "mean_latency_seconds": 17.40347141956666
+  },
+  {
+    "label": "v2-with-reasoning",
+    "description": "Pro mode + explicit reasoning preamble.",
+    "overall": 0.5688522588522588,
+    "per_theme": {
+      "consult": 0.6663398692810457,
+      "research": 0.6426808485632015,
+      "writing": 0.2857142857142857
+    },
+    "per_axis": {
+      "untagged": 0.5521064301552107
+    },
+    "sources": {
+      "scribe": 30
+    },
+    "mean_latency_seconds": 30.466908244800045
+  }
+]

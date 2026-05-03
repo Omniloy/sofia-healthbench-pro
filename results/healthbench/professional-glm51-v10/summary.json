@@ -1,0 +1,20 @@
+[
+  {
+    "label": "v10-structured-by-category",
+    "description": "v2 + per-category output structure (CONSULT / WRITING / RESEARCH / DRUG-INFO) + cross-cutting safety rules derived from the gap-analysis: exhaustive red flags, preg/lact contraindications, safety disclaimers, input-inconsistency flagging, recommendation-criteria naming. Targets the 6 zero-score patterns observed in v2 + GLM 5.1 on HB Pro.",
+    "overall": 0.6124700136464842,
+    "per_theme": {
+      "consult": 0.5833333333333334,
+      "research": 0.6222444222444223,
+      "writing": 0.6470588235294118
+    },
+    "per_axis": {
+      "untagged": 0.623059866962306
+    },
+    "sources": {
+      "scribe": 29,
+      "scribe_timeout": 1
+    },
+    "mean_latency_seconds": 81.51379275616665
+  }
+]

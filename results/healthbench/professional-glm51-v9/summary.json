@@ -1,0 +1,19 @@
+[
+  {
+    "label": "v9-fewshot-physician",
+    "description": "v2 + 3 physician-written reference answers (one per use_case: consult / writing / research) sourced from HB Pro held-out cases (index 30+, outside our eval slice 0-29). Teaches the model HB Pro answer style: when to ask for clarification, when to cite specific trials, length and structure norms.",
+    "overall": 0.6269315521080226,
+    "per_theme": {
+      "consult": 0.5233333333333333,
+      "research": 0.8180486180486181,
+      "writing": 0.5042016806722689
+    },
+    "per_axis": {
+      "untagged": 0.5875831485587583
+    },
+    "sources": {
+      "scribe": 30
+    },
+    "mean_latency_seconds": 60.652047228533334
+  }
+]

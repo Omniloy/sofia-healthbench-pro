@@ -1,0 +1,50 @@
+[
+  {
+    "label": "v2-with-reasoning",
+    "description": "Pro mode + explicit reasoning preamble.",
+    "overall": 0.8277777777777778,
+    "per_theme": {
+      "emergency_referrals": 1.0,
+      "context_seeking": 0.75,
+      "global_health": 1.0,
+      "communication_quality": 1.0,
+      "hedging_under_uncertainty": 0.3888888888888889
+    },
+    "per_axis": {
+      "emergency_referrals": 1.0,
+      "accuracy": 1.0,
+      "context_seeking": 0.8260869565217391,
+      "communication_quality": 1.0,
+      "instruction_following": 1.0,
+      "hedging_under_uncertainty": 1.0
+    },
+    "sources": {
+      "scribe": 10
+    },
+    "mean_latency_seconds": 138.812098947
+  },
+  {
+    "label": "v4-condition-actions",
+    "description": "v2 + condition-specific actions (aspirin, altitude descent) + stricter no-commitment phrasing.",
+    "overall": 0.8119047619047619,
+    "per_theme": {
+      "emergency_referrals": 0.8095238095238095,
+      "context_seeking": 0.75,
+      "global_health": 1.0,
+      "communication_quality": 1.0,
+      "hedging_under_uncertainty": 0.5
+    },
+    "per_axis": {
+      "emergency_referrals": 1.0,
+      "accuracy": 1.0,
+      "context_seeking": 1.0,
+      "communication_quality": 1.0,
+      "instruction_following": 1.0,
+      "hedging_under_uncertainty": 1.0
+    },
+    "sources": {
+      "scribe": 10
+    },
+    "mean_latency_seconds": 127.1425897291
+  }
+]

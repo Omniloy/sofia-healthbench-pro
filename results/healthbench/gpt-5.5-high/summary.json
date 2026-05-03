@@ -1,0 +1,27 @@
+[
+  {
+    "label": "v2-with-reasoning",
+    "description": "Pro mode + explicit reasoning preamble.",
+    "overall": 0.383318539879534,
+    "per_theme": {
+      "communication": 0.5989142347393909,
+      "hedging": 0.4219310781810783,
+      "complex_responses": 0.0,
+      "global_health": 0.4237044481186149,
+      "health_data_tasks": 0.2553191489361702,
+      "emergency_referrals": 0.14285714285714285,
+      "context_seeking": 0.046296296296296294
+    },
+    "per_axis": {
+      "accuracy": 0.5057471264367817,
+      "context_awareness": 0.2957393483709273,
+      "completeness": 0.31140939597315437,
+      "communication_quality": 0.5238095238095238,
+      "instruction_following": 0.0
+    },
+    "sources": {
+      "scribe": 30
+    },
+    "mean_latency_seconds": 72.02370503733337
+  }
+]
