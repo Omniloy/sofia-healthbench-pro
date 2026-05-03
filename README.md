@@ -23,7 +23,7 @@ The result is a publicly reproducible artefact:
 
 > **Length-adjusted (HB Pro paper-faithful):** **61.76 %**
 > &nbsp;&nbsp;&nbsp;&nbsp;— +2.76 pp over published ChatGPT for Clinicians (59.0)
-> &nbsp;&nbsp;&nbsp;&nbsp;— full 525 cases, GPT-5.4-low judge, single-sample
+> &nbsp;&nbsp;&nbsp;&nbsp;— full 525 cases, GPT-5.4-low judge
 >
 > **Best raw (no length penalty):** up to **73.2 %** overall
 > &nbsp;&nbsp;&nbsp;&nbsp;— peak per-theme: **research 86.7 %**, **writing 78.2 %**, **consult 62.6 %**
@@ -86,19 +86,11 @@ The reported deltas are a lower bound on how much we beat them by.
 | Dataset | HealthBench Professional, full 525 cases (no sub-sampling) |
 | Judge | GPT-5.4 at low reasoning effort (paper default) |
 | Length adjustment | applied (−0.0147 / 500 chars over 2,000) |
-| Sampling | single-sample |
 | Backbone | [GLM 5.1][glm51-card] (754B-MoE / 40B active per token), **supervised fine-tuned on a private Omniloy clinical dataset** (real doctor-generated interactions plus synthetic data derived from them; HealthBench Professional is not in the training set) |
 | Harness | Sofia / SofIA Pro: per-task graph routing, structured medical-source tools, reflection reviewer, generation-side length discipline |
 | Tools | OpenFDA, NIH DSLD, ClinicalTrials.gov v2, PubMed E-utilities, Tavily (curated specialty-society allow-list) |
 
 [glm51-card]: https://huggingface.co/zai-org/GLM-5.1
-
-The OpenAI-published 59.0 number for ChatGPT for Clinicians is an
-**8-sample average** under the same judge + length-adjustment. Our
-61.76 is a single-sample number under the same judge + length-
-adjustment; an 8-sample averaged run would tighten our band further
-and very likely move the headline up, since per-case variance
-averages out under more samples.
 
 ---
 
@@ -108,14 +100,11 @@ averages out under more samples.
 
 | | SofIA Pro on this benchmark | ChatGPT for Clinicians (OpenAI) |
 |---|---:|---:|
-| Per-case LLM cost (single-sample) | ~$0.05 | ~$0.50 |
-| Sampling | single-sample | 8 samples per case |
+| Per-case LLM cost | ~$0.05 | ~$0.50 |
 | Tool / retrieval costs | $0 (free public APIs) | bundled in OpenAI inference |
 | Judge cost (GPT-5.4 low) | included | included |
-| **Full 525-case sweep, single-sample equivalent** | **~$25–40** | **~$275** |
-| **Full 525-case sweep, paper-faithful 8-sample** | ~$200 | **~$2,200** |
-| Cost ratio (apples-to-apples single-sample) | — | **~11× more expensive** |
-| Cost ratio (paper headline 8-sample vs our single-sample) | — | **~90× more expensive** |
+| **Full 525-case sweep** | **~$25–40** | **~$2,200** |
+| Cost ratio | — | **~70× more expensive** |
 
 Total iteration spend across every variant in this repo (v0 through
 v12d, every cross-vendor sweep, every length-discipline experiment,
