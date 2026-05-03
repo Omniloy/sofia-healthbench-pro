@@ -15,7 +15,7 @@ Cost: ~$1.05/$3.50 per 1M tokens for GLM 5.1 vs $2.50/$15 for GPT-5.4.
 
 | System | Length-adj | Raw | Notes |
 |---|---:|---:|---|
-| **🟢 v12d + GLM 5.1 + Scribe (525-case FINAL)** | **61.76** | **67.22** | this work, full sweep |
+| **v12d + GLM 5.1 + Scribe (525-case FINAL)** | **61.76** | **67.22** | this work, full sweep |
 | v12d + GLM 5.1 + Scribe (80-109, n=30) | 63.6 | 69.6 | this work, single-slice validation |
 | v2 + GLM 5.1 + Scribe (0-29, lucky slice) | 59.7 | — | this work |
 | ChatGPT for Clinicians (published) | 59.0 | — | OpenAI harness + GPT-5.4, 525 cases × n=8 |
@@ -271,7 +271,7 @@ deepseek-v4-flash backing model** (length-adjusted unless noted).
 | openrouter/anthropic/claude-sonnet-4.6 | 3.00 / 15.00 | 32.1 | not run |
 | openrouter/google/gemini-3.1-pro-preview-customtools | 2.00 / 12.00 | 25.8 | not run |
 | openrouter/moonshotai/kimi-k2.6 | 0.74 / 3.49 | not run | 43.7 |
-| **openrouter/z-ai/glm-5.1** | **1.05 / 3.50** | **not run** | **59.7** ⭐ |
+| **openrouter/z-ai/glm-5.1** | **1.05 / 3.50** | **not run** | **59.7** |
 
 ---
 
@@ -328,7 +328,7 @@ deepseek-v4-flash backing model** (length-adjusted unless noted).
 | v11 + routing (50-79 baseline) | 62.7 | 49.3 | 8,481 | 47.4 | 77.8 | 78.2 | Mean 8.5K chars → bleeds 14 pp on length |
 | **v12** | 57.4 | 51.8 | **4,557** | 37.0 | 69.4 | 100.0 | Length discipline + per-task reviewers; Tavily was MISSING (research collapsed) |
 | **v12b** | 64.9 | 58.1 | 4,651 | 43.5 | **81.8** | 91.7 | + TAVILY_API_KEY + consult reviewer rules C8/C9/C10 (equipoise / individualised SDM / don't invent context) |
-| **🟢 v12d** | **69.6** | **63.6** | 4,742 | **59.5** | 78.0 | 80.6 | + C8/C9/C10 moved into gen prompt + guideline-currency rule + DSLD/CTgov/PubMed tools + auto-retry-on-timeout |
+| **v12d** | **69.6** | **63.6** | 4,742 | **59.5** | 78.0 | 80.6 | + C8/C9/C10 moved into gen prompt + guideline-currency rule + DSLD/CTgov/PubMed tools + auto-retry-on-timeout |
 
 **v12d on 80-109 = 63.6 % length-adjusted is +4.6 pp over the published
 ChatGPT for Clinicians 59.0**, on the same 525-case dataset and same
@@ -349,7 +349,7 @@ GPT-5.4-low judge methodology.
 | | 401 | 66.8 | 61.0 | 58.6 | 76.4 | 69.7 |
 | | 450 | 66.9 | 61.2 | 57.9 | 76.7 | 71.2 |
 | | 501 | 67.4 | 61.8 | 59.3 | 75.0 | 72.9 |
-| **🟢 FINAL 525** | **525** | **67.22** | **61.76** | **59.66 / adj 55.35** | **74.66 / adj 67.53** | **72.10 / adj 66.28** |
+| **FINAL 525** | **525** | **67.22** | **61.76** | **59.66 / adj 55.35** | **74.66 / adj 67.53** | **72.10 / adj 66.28** |
 
 Avg 25 s wall-clock per case at concurrency 2. Mean per-case latency
 49.1 s. Mean response length 4,306 chars (well below the 8,481-char

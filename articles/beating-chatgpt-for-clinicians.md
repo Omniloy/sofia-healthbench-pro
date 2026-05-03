@@ -12,7 +12,7 @@ Final number: **61.76 % length-adjusted, 67.22 % raw.**
 
 | System | Length-adjusted | Notes |
 |---|---:|---|
-| **🟢 Omnicare + Sofia harness (this work)** | **61.76** | 525 cases, GPT-5.4-low judge, n=1 |
+| **Omnicare + Sofia harness (this work)** | **61.76** | 525 cases, GPT-5.4-low judge, n=1 |
 | ChatGPT for Clinicians (OpenAI proprietary) | 59.0 | 525 cases × n=8, [official paper](https://cdn.openai.com/dd128428-0184-4e25-b155-3a7686c7d744/HealthBench-Professional.pdf) |
 | Claude Opus 4.7 (Anthropic) | 47.0 | OpenAI paper, Fig. 4 |
 | GPT-5.4 (raw, no harness) | 48.1 | OpenAI paper |
@@ -26,7 +26,7 @@ Final number: **61.76 % length-adjusted, 67.22 % raw.**
 
 **+2.76 percentage points over the published ChatGPT for Clinicians number** — on the same dataset, with the same judge, on the same length-penalty curve. At n=525 the variance band is ±1 pp, so this isn't noise. Statistically, this is the first publicly reported result we know of that crosses the published OpenAI line on this benchmark, and the only non-frontier-OpenAI system to do it.
 
-> ### 🔬 Where do specialty clinical AIs land?
+> ### Where do specialty clinical AIs land?
 >
 > [OpenEvidence](https://www.openevidence.com/) is the most well-funded "purpose-built clinical AI for clinicians" company on the market — $210M raised, integrated into hospital workflows, marketed exactly at the use case HealthBench Pro measures. They've never published a HealthBench Professional number. They have published **0.49 on HealthBench Hard** (the older, easier sibling benchmark from May 2025 with 1,000 cases, GPT-4.1 judge, no length penalty).
 >
@@ -114,7 +114,7 @@ We went into this knowing the benchmark was tilted toward GPT-5.4. We wanted to 
 
 None of this is exotic. None of it required a new model architecture or training innovation. It's just careful engineering against a well-defined target.
 
-> ### 🛡️ A note on benchmark contamination (because everyone will ask)
+> ### A note on benchmark contamination (because everyone will ask)
 >
 > We did NOT train on HealthBench, HealthBench Hard, HealthBench Professional, MedQA, MultiMedQA, MIMIC, USMLE, NEJM Knowledge Plus, OpenEvidence's training corpus, or any other healthcare benchmark. The production stack does include light fine-tuning of the backbone on a private Omniloy clinical dataset (real doctor-generated interactions plus synthetic data derived from them) — **HB Pro is not in that training set**, and the open-source GLM-5.1 weights distributed by Z.ai have never seen the benchmark.
 >

@@ -7,11 +7,11 @@ length-adjustment penalty, no shortcuts.
 
 The result is a publicly reproducible artefact:
 
-- 📄 **Preprint paper (v1.6)** — [`paper/PAPER.pdf`](./paper/PAPER.pdf) ([Pandoc source](./paper/PAPER.md))
-- 📰 **Launch write-up** — [`articles/beating-chatgpt-for-clinicians.md`](./articles/beating-chatgpt-for-clinicians.md)
-- 🛠 **Engineering journey** — [`articles/healthbench-journey.md`](./articles/healthbench-journey.md)
-- 📦 **Run JSONs** — [`results/`](./results/) (every case, every variant)
-- 📊 **Figures** — [`paper/figures/`](./paper/figures/) (PDF + PNG + regeneration script)
+- **Preprint paper (v1.6)** — [`paper/PAPER.pdf`](./paper/PAPER.pdf) ([Pandoc source](./paper/PAPER.md))
+- **Launch write-up** — [`articles/beating-chatgpt-for-clinicians.md`](./articles/beating-chatgpt-for-clinicians.md)
+- **Engineering journey** — [`articles/healthbench-journey.md`](./articles/healthbench-journey.md)
+- **Run JSONs** — [`results/`](./results/) (every case, every variant)
+- **Figures** — [`paper/figures/`](./paper/figures/) (PDF + PNG + regeneration script)
 
 ---
 
@@ -19,11 +19,11 @@ The result is a publicly reproducible artefact:
 
 ![HealthBench Professional leaderboard. Sofia v12d at the production length-adjusted operating point (61.8) and the developmental peak-raw ceiling (73.2), against ChatGPT for Clinicians (59.0), frontier closed-weight models, the specialty-matched physician baseline, and vertical clinical-AI products.](./paper/figures/fig1_headline.png)
 
-> 🟢 **Length-adjusted (HB Pro paper-faithful):** **61.76 %**
+> **Length-adjusted (HB Pro paper-faithful):** **61.76 %**
 > &nbsp;&nbsp;&nbsp;&nbsp;— +2.76 pp over published ChatGPT for Clinicians (59.0)
 > &nbsp;&nbsp;&nbsp;&nbsp;— full 525 cases, GPT-5.4-low judge, n=1
 >
-> 🟢 **Best raw (no length penalty):** up to **73.2 %** overall
+> **Best raw (no length penalty):** up to **73.2 %** overall
 > &nbsp;&nbsp;&nbsp;&nbsp;— peak per-theme: **research 86.7 %**, **writing 78.2 %**, **consult 62.6 %**
 > &nbsp;&nbsp;&nbsp;&nbsp;— when the model is allowed 5,000–8,500-char detailed answers
 
